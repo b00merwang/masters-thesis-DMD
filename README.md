@@ -2,6 +2,10 @@
 
 MATLAB experiments on Dynamic Mode Decomposition (DMD) and neural-network forecasting for scalar signals and velocity fields.
 
+## Use of ChatGPT Edu
+
+ChatGPT Edu was used to generate and revise MATLAB code for the experiments in this repository.
+
 ## Repository layout
 
 | Folder | Experiments | MATLAB scripts | Saved MAT files |
