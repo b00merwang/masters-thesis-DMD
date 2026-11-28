@@ -2992,7 +2992,7 @@ pbKeep = intersect(pbWanted,{pbMetadata.name},'stable');
 if ~isempty(pbKeep)
     load(pbPath,pbKeep{:});
 end
-baseline_values = baseline_table{:,2:end};
+baseline_values = table2array(baseline_table);
 
 figure
 
