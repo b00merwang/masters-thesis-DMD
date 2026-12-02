@@ -14,12 +14,17 @@ ChatGPT Edu was used to generate and revise MATLAB code for the experiments in t
 | [pulsating_flow/](pulsating_flow/) | Pulsating velocity field: SVD, DMD, and neural-network forecasting | 6 | 1 |
 | [kinematic_flow/](kinematic_flow/) | Kinematic flow with a rational frequency ratio: window comparisons, loss functions, diagnostics, and evaluation | 11 | 5 |
 | [kinematic_irrational/](kinematic_irrational/) | Kinematic flow with an irrational frequency ratio: SVD, DMD, neural networks, and diagnostics | 5 | 5 |
-| [kinematic_irrational_long/](kinematic_irrational_long/) | Longer-record irrational-frequency flow: training, validation, and fresh tests | 10 | 11 |
+| [kinematic_irrational_long/](kinematic_irrational_long/) | Longer-record irrational-frequency flow: training, validation, future tests, and a delay-DMD baseline | 11 | 11 |
 | [kolmogorov_flow/](kolmogorov_flow/) | Kolmogorov flow: POD, rank sweeps, ordinary and shift-constrained piDMD, neural-network forecasting, and diagnostics | 55 | 0 |
 
 Each folder keeps its scripts and saved results together. Counts above cover numbered experiment scripts. The Kolmogorov folder also includes `readdens.m`, `export_new_kolmogorov_plots.m`, replot helpers for Codes 44 and 52, and saved-run check/recovery helpers for Code 54.
 
 Kolmogorov Codes 30–41 cover the higher-rank and shift-constrained piDMD experiments. Codes 42–49 compare coefficient coupling, window length, linear controls, and recursive NN training. Code 50 consolidates the saved validation results without retraining. Code 51 audits regularization of the piDMD fits against fixed spectral references. Code 52 compares ordinary DMD with soft and exact shift constraints in one fixed basis and window. Code 53 prepares and checks a matched NN comparison of operator loss alone against operator plus flow loss. Code 54 trains those two arms with five paired seeds and selects budgets using validation field error. Code 55 consolidates saved choices, final-budget NN results and the improvement-battery controls without rerunning experiments. See the [Kolmogorov run order](kolmogorov_flow/README.md).
+
+Irrational-flow Code 11 compares delay-coordinate DMD with the existing
+validation field forecasts, using the same fitting cutoff and validation
+origins. It supplies no analytical frequencies and scores no test targets.
+See the [delay-baseline instructions and papers](kinematic_irrational_long/README.md).
 
 ## Running the experiments
 
