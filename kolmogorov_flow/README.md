@@ -195,3 +195,17 @@ remains unconfirmed until that check returns. Enable `allow_training` only
 for an intentionally authorized new or unfinished fit. Independent fault
 fixtures cover missing/corrupt/mismatched records and the no-refit guard.
 These checks do not reproduce MATLAB Drive's actual file failure.
+
+The user's file check subsequently loaded all ten checkpoints, each marked
+finished. Nine required a temporary local copy. The last in-memory run was
+also backed up and verified with Version 7. These observations establish
+readability, not the underlying cause of the failed direct reads.
+
+`kolmogorov_flow_54_finish_from_saved.m` completes the saved-run summary using
+the existing Code 54 source. It creates a separate
+`kolmogorov_flow_54_finish_saved.m`, routes MAT-file reads through temporary
+copies, validates run identities, and replaces optimizer entry points with
+an error. It then runs the existing summary and PDF code. It performs no
+downloads and leaves the original script and training checkpoints intact.
+The generator works with both the original and repaired Code 54 source.
+The generated finishing script has not yet been run by the user.
