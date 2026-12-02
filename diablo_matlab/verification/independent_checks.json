@@ -1,0 +1,32 @@
+{
+  "case1_initial_header": {
+    "nx": 256,
+    "nz": 256,
+    "step": 100000,
+    "time": 200.00000000022686
+  },
+  "case1_after_10_steps": {
+    "time": 200.02000000022696,
+    "step": 100010,
+    "forced_coefficient_power": 2.5000000000000004,
+    "omega_norm": 2.9800165080435868,
+    "stale_streamfunction_difference": 0.00022518146169150347,
+    "source_velocity_vs_current_omega": 0.00038813093192674545
+  },
+  "packed_transform_roundtrip": 4.5947664294029446e-18,
+  "parseval_error": 0.0,
+  "source_damping_axis_mode_one": true,
+  "source_pi": 3.1415927410125732,
+  "source_h_over_dt": [
+    0.5333333611488342,
+    0.13333334028720856,
+    0.3333333432674408
+  ],
+  "independent_C99_direct_DFT_3_step_errors": {
+    "omega": 5.551151725585205e-17,
+    "psi": 2.775580765583565e-17,
+    "u": 1.837062276488947e-16,
+    "w": 2.242228500079897e-16
+  },
+  "scope": "Independent numerical checks. Neither original Intel Fortran/FFTW2 nor MATLAB executed here."
+}

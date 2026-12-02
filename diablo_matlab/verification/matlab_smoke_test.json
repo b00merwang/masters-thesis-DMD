@@ -1,0 +1,30 @@
+{
+  "evidence": "MATLAB console output supplied by Brandon Wang in this conversation",
+  "validation_date_local": "2026-12-01",
+  "matlab_release": "not recorded",
+  "verification_passed": true,
+  "checks": {
+    "packed_roundtrip": 1.55e-16,
+    "parseval": 7.7716e-16,
+    "restart_byte_roundtrip": true,
+    "source_restart_1_step": 2.7643e-16,
+    "source_restart_10_steps": 5.6751e-16,
+    "forcing_power_error": 4.4409e-16,
+    "nonzero_scalar_step": 1.5184e-16,
+    "physical_bin_roundtrip": 0,
+    "final_restart_roundtrip": 0
+  },
+  "smoke_run": {
+    "case": "case1",
+    "nx": 256,
+    "nz": 256,
+    "dt": 0.002,
+    "initial_time": 200,
+    "initial_time_step": 100000,
+    "completed_steps": 20,
+    "final_time": 200.04,
+    "elapsed_seconds_reported": 58.6,
+    "completed_without_reported_errors": true
+  },
+  "scope": "The MATLAB checks compare independent translations. This is not a comparison against execution of the original Fortran solver."
+}
