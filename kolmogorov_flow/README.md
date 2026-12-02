@@ -1,6 +1,6 @@
 # Kolmogorov experiments
 
-Numbered MATLAB scripts continue through Code 54. Run earlier stages first
+Numbered MATLAB scripts continue through Code 55. Run earlier stages first
 when their saved inputs are missing. The BIN data and generated MAT files
 are supplied separately.
 
@@ -9,7 +9,7 @@ DMD with shift-constrained piDMD, and evaluate operator forecasts. Code 32
 checks spatial mean momentum. Shift commutation is a structural assumption
 and does not by itself establish momentum conservation.
 
-## Codes 42–54
+## Codes 42–55
 
 | Code | Purpose | Main saved output |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ and does not by itself establish momentum conservation.
 | 52 | Compare ordinary, soft-shift and exact piDMD at fixed rank 50 and window 200 | `window_audit_46/soft_shift_52/soft_shift_comparison.mat` |
 | 53 | Prepare and verify a matched operator-only versus operator-plus-flow NN loss comparison | `flow_loss_53/flow_loss_prepared.mat` |
 | 54 | Train the two matched Recursive-5 loss arms, five seeds each | `flow_loss_54/flow_loss_comparison.mat` |
+| 55 | Consolidate saved Codes 50–54, preserve selection labels, and export tables and PDFs | `summary_55/consolidated_results_55.mat` |
 
 These paths are relative to
 `kolmogorov_high_rank_results/pidmd_shift/rank_sweep_36/selected_windows_37/coupling_42`.
@@ -54,7 +55,7 @@ every final penalty and imports the original validation selections.
   spectral improvement against that window's own baseline.
 - Code 49 refits a matched reset control because overlapping target counts
   and initial-sequence noise differ from Code 48.
-- Codes 42–54 use the explored fitting/validation record. They add no fresh
+- Codes 42–55 use the explored fitting/validation record. They add no fresh
   test evidence. NN averages are means of five seed errors, not ensembles.
 
 MATLAB code was generated and revised with ChatGPT Edu. Independent local
@@ -173,39 +174,43 @@ files. Independent implementation checks cover budget ties, seed and metric
 indexing, rolling alignment, origin pooling, unchanged verified helpers and
 short synthetic optimizer runs.
 
-The user subsequently completed all ten training loops. The original script
-then failed while reopening `loss_1_seed_1.mat` to assemble its summary.
-The log does not establish whether that file is missing, inaccessible or
-damaged. No complete summary was produced by that run.
+All ten training runs and saved-result recovery have now completed in MATLAB.
+Both loss arms selected budget zero, retaining frozen exact piDMD. At budget
+80, mean standard field errors were 0.42815 (operator only) and 0.42857
+(operator plus flow), against 0.41387 for frozen exact piDMD and 0.39856 for
+field persistence. The joint loss lowered its fitting flow loss without
+improving autonomous validation field error. Neither arm met the stated goal.
+These are five-seed means on the explored validation record.
 
-The repaired Code 54 defaults to `allow_training=false`. It preserves the
-current workspace, checks record identities and settings, tries existing
-primary/checkpoint/partial files, and can load a temporary local copy if a
-direct read fails. Completed records are retained in memory for aggregation.
-New saves use Version 7, keep a second checkpoint copy and immediately verify
-both by loading and comparing the entire record. It no longer relies on a
-rename status as evidence of a readable checkpoint. The NN, losses, scoring,
-selection rules and experiment configuration are unchanged.
+Nine checkpoints required temporary local copies before loading. The saved
+records were readable and marked finished. The cause of the direct-read
+failure remains unknown. The repaired Code 54 preserves the workspace,
+defaults to `allow_training=false`, validates run identities, caches completed
+records, and verifies new Version-7 writes and backup copies.
+`kolmogorov_flow_54_check_saved.m` checks files without training.
+`kolmogorov_flow_54_finish_from_saved.m` creates a separate finishing script
+with temporary-copy reads and blocked optimizer entry points. The user ran
+that finishing script successfully and exported all four PDFs and the ZIP.
+Legacy status `active` at 80 updates does not mean a fit is still running.
 
-Before rerunning after the reported failure, run
-`kolmogorov_flow_54_check_saved.m` in the same workspace. This preserves the
-last in-memory run and reports checkpoint names, sizes and readability.
-It never trains or clears the workspace. Recovery of the user's saved files
-remains unconfirmed until that check returns. Enable `allow_training` only
-for an intentionally authorized new or unfinished fit. Independent fault
-fixtures cover missing/corrupt/mismatched records and the no-refit guard.
-These checks do not reproduce MATLAB Drive's actual file failure.
+## Code 55 consolidation
 
-The user's file check subsequently loaded all ten checkpoints, each marked
-finished. Nine required a temporary local copy. The last in-memory run was
-also backed up and verified with Version 7. These observations establish
-readability, not the underlying cause of the failed direct reads.
+Code 55 reads the four summary MAT files from Codes 50, 51, 52 and 54 through
+temporary local copies. It imports the existing policies and keeps final
+budget-80 results separate from selected policies. It preserves each window's
+own spectral reference and labels the selection criterion. No training,
+operator fitting, forecasts, new selection or test scoring occurs.
 
-`kolmogorov_flow_54_finish_from_saved.m` completes the saved-run summary using
-the existing Code 54 source. It creates a separate
-`kolmogorov_flow_54_finish_saved.m`, routes MAT-file reads through temporary
-copies, validates run identities, and replaces optimizer entry points with
-an error. It then runs the existing summary and PDF code. It performs no
-downloads and leaves the original script and training checkpoints intact.
-The generator works with both the original and repaired Code 54 source.
-The generated finishing script has not yet been run by the user.
+The script checks shared baselines, archives the original source tables as
+CSV, and writes a verified Version-7 summary, comparison CSVs and two LaTeX
+table fragments to `summary_55`. It writes five custom vector PDFs and the
+two table fragments to `/MATLAB Drive/Code55_Overleaf_Figures`, with ZIP
+`overleaf_plots_55.zip`. It opens no MATLAB graphics objects and makes no PNG
+or FIG files. Numeric summaries are saved before PDF export.
+
+The original 10% field-improvement target with three origin wins was not met
+by this improvement battery. Code 52's selected soft-shift fit gave a smaller
+pooled validation field error (0.39177), but only about 1.7% below persistence
+and one origin win. No new grid is added. Code 55 has independent source,
+indexing and PDF-layout checks. Execution against the user's saved MATLAB
+tables remains to be confirmed.

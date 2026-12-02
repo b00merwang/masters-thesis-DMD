@@ -15,11 +15,11 @@ ChatGPT Edu was used to generate and revise MATLAB code for the experiments in t
 | [kinematic_flow/](kinematic_flow/) | Kinematic flow with a rational frequency ratio: window comparisons, loss functions, diagnostics, and evaluation | 11 | 5 |
 | [kinematic_irrational/](kinematic_irrational/) | Kinematic flow with an irrational frequency ratio: SVD, DMD, neural networks, and diagnostics | 5 | 5 |
 | [kinematic_irrational_long/](kinematic_irrational_long/) | Longer-record irrational-frequency flow: training, validation, and fresh tests | 10 | 11 |
-| [kolmogorov_flow/](kolmogorov_flow/) | Kolmogorov flow: POD, rank sweeps, ordinary and shift-constrained piDMD, neural-network forecasting, and diagnostics | 54 | 0 |
+| [kolmogorov_flow/](kolmogorov_flow/) | Kolmogorov flow: POD, rank sweeps, ordinary and shift-constrained piDMD, neural-network forecasting, and diagnostics | 55 | 0 |
 
 Each folder keeps its scripts and saved results together. Counts above cover numbered experiment scripts. The Kolmogorov folder also includes `readdens.m`, `export_new_kolmogorov_plots.m`, replot helpers for Codes 44 and 52, and saved-run check/recovery helpers for Code 54.
 
-Kolmogorov Codes 30–41 cover the higher-rank and shift-constrained piDMD experiments. Codes 42–49 compare coefficient coupling, window length, linear controls, and recursive NN training. Code 50 consolidates the saved validation results without retraining. Code 51 audits regularization of the piDMD fits against fixed spectral references. Code 52 compares ordinary DMD with soft and exact shift constraints in one fixed basis and window. Code 53 prepares and checks a matched NN comparison of operator loss alone against operator plus flow loss. Code 54 trains those two arms with five paired seeds and selects budgets using validation field error. See the [Kolmogorov run order](kolmogorov_flow/README.md).
+Kolmogorov Codes 30–41 cover the higher-rank and shift-constrained piDMD experiments. Codes 42–49 compare coefficient coupling, window length, linear controls, and recursive NN training. Code 50 consolidates the saved validation results without retraining. Code 51 audits regularization of the piDMD fits against fixed spectral references. Code 52 compares ordinary DMD with soft and exact shift constraints in one fixed basis and window. Code 53 prepares and checks a matched NN comparison of operator loss alone against operator plus flow loss. Code 54 trains those two arms with five paired seeds and selects budgets using validation field error. Code 55 consolidates saved choices, final-budget NN results and the improvement-battery controls without rerunning experiments. See the [Kolmogorov run order](kolmogorov_flow/README.md).
 
 ## Running the experiments
 
@@ -39,7 +39,7 @@ cd('../kinematic_irrational_long')
 run('kinematic_irrational_long_02_dmd.m')
 ```
 
-The Kolmogorov folder contains the scripts only. Its BIN dataset and generated MAT files must be supplied separately when running those experiments. Code 54 currently defaults to recovering completed runs without refitting. Its checkpoint checks and recovery instructions are in the Kolmogorov README.
+The Kolmogorov folder contains the scripts only. Its BIN dataset and generated MAT files must be supplied separately when running those experiments. Code 54 defaults to recovering saved runs without refitting. Its ten runs and result recovery completed successfully. Code 55 reads the saved summary files and exports consolidated tables and PDFs. The Kolmogorov README lists inputs and output locations.
 
 Start with the lower-numbered scripts when generating results from scratch. Some later scripts load saved MAT files from earlier stages; the checked-in results can be used where those inputs are already available. Neural-network scripts require MATLAB Deep Learning Toolbox.
 
