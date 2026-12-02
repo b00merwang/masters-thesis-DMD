@@ -162,6 +162,10 @@ disp(forecast_table)
 disp(selected_table)
 disp(verification_table)
 disp(reproduction_table)
+% Print these before plotting, where a callback may have a different workspace.
+display_betas=[cfg.betas(best) Inf];
+disp(origin_table(ismember(origin_table.beta,display_betas),:))
+disp(horizon_table(ismember(horizon_table.beta,display_betas),:))
 save(fullfile(out,'soft_shift_comparison.mat'),'cfg','source','case_file', ...
     'source_stamp','result_files','benchmark_table','forecast_table','selected_table', ...
     'verification_table','origin_table','horizon_table','reproduction_table','-v7.3');
@@ -180,31 +184,7 @@ else
     fprintf('The field goal was not met. Do not automatically expand the grid.\n');
 end
 if make_plots
-    labels=["0: ordinary","0.01","1","100","Inf: exact"];
-    f=figure('Visible','off','Color','w','Position',[50 80 1000 480]);
-    ax=axes(f); plot(ax,1:nc,forecast_table.standard_Q,'o-'); hold(ax,'on');
-    yline(ax,strong,'k--','DisplayName','Stronger existing baseline');
-    yline(ax,field_goal,'k:','DisplayName','10% field-improvement goal');
-    xticks(ax,1:nc); xticklabels(ax,labels); xlabel(ax,'Shift penalty beta');
-    ylabel(ax,'20-step standard full-field error'); grid(ax,'on');
-    title(ax,'Fixed rank 50 and 200-pair windows'); saveNative(f,out,1);
-    f=figure('Visible','off','Color','w','Position',[50 80 1000 480]);
-    ax=axes(f); plot(ax,1:nc,forecast_table.reference_spectrum_RMSE,'o-'); hold(ax,'on');
-    yline(ax,hard_metrics(end,2),'k--'); yline(ax,spectrum_goal,'k:');
-    xticks(ax,1:nc); xticklabels(ax,labels); xlabel(ax,'Shift penalty beta');
-    ylabel(ax,'20-step spectral RMSE against fixed piDMD targets'); grid(ax,'on');
-    saveNative(f,out,2);
-    f=figure('Visible','off','Color','w','Position',[50 80 1000 480]);
-    ax=axes(f); hold(ax,'on');
-    plot(ax,cfg.origins,results{best}.origin_error,'o-','DisplayName','Field-selected case');
-    plot(ax,cfg.origins,results{ordinary}.origin_error,'d--','DisplayName','Ordinary DMD');
-    plot(ax,cfg.origins,hard_origins,'s--','DisplayName','Exact piDMD');
-    plot(ax,cfg.origins,persistence_origins,'k:','DisplayName','Field persistence');
-    xlabel(ax,'Origin snapshot'); ylabel(ax,'20-step standard full-field error');
-    title(ax,sprintf('Selected beta %.2g',cfg.betas(best)));
-    grid(ax,'on'); legend(ax,'Location','best'); saveNative(f,out,3);
-    files=dir(fullfile(out,'kolmogorov_flow_52_soft_shift__figure_*.pdf'));
-    if ~isempty(files), zip(fullfile(out,'overleaf_plots_52.zip'),{files.name},out); end
+    plotSaved52(out,cfg,forecast_table,selected_table,origin_table,benchmark_table);
 end
 
 function [T,groups]=complexCoordinates(C)
@@ -392,30 +372,115 @@ for j=1:no
 end
 end
 
-function saveNative(f,folder,index)
-prefix=fullfile(folder, ...
-    sprintf('kolmogorov_flow_52_soft_shift__figure_%02d',index));
-drawnow;
-savefig(f,[prefix '.fig']);
-for format={'pdf','png'}
-    g=[];
+function report=plotSaved52(folder,cfg,F,S,O,B)
+% Plot saved tables directly. No FIG reopening and no model calculations.
+labels=string(F.beta);
+labels(F.beta==0)="0: ordinary";
+labels(isinf(F.beta))="Inf: exact";
+rows=cell(0,5);
+for number=1:3
+    f=[];
     try
-        % Each export uses its own hidden copy of the saved MATLAB figure.
-        g=openfig([prefix '.fig'],'new','invisible');
-        set(g,'Units','inches'); position=get(g,'Position');
-        set(g,'PaperUnits','inches','PaperPosition',[0 0 position(3:4)], ...
-            'PaperSize',position(3:4));
-        drawnow;
-        if strcmp(format{1},'pdf')
-            print(g,[prefix '.pdf'],'-dpdf','-painters');
+        f=figure('Visible','off','HandleVisibility','off', ...
+            'Color','w','Position',[50 80 1000 480], ...
+            'MenuBar','none','ToolBar','none');
+        cleanup=onCleanup(@()deleteFigure52(f));
+        ax=axes('Parent',f); hold(ax,'on');
+        if number==1
+            plot(ax,1:height(F),F.standard_Q,'o-', ...
+                'DisplayName','Frozen fitted operator');
+            yline(ax,B.strong_existing_baseline_Q,'k--', ...
+                'DisplayName','Stronger existing baseline');
+            yline(ax,B.field_error_goal,'k:', ...
+                'DisplayName','10% field-improvement goal');
+            xticks(ax,1:height(F)); xticklabels(ax,labels);
+            xlabel(ax,'Shift penalty beta');
+            ylabel(ax,'20-step standard full-field error');
+            title(ax,sprintf('Rank %d, window %d',cfg.r,cfg.w));
+        elseif number==2
+            plot(ax,1:height(F),F.reference_spectrum_RMSE,'o-', ...
+                'DisplayName','Fixed-reference spectral error');
+            yline(ax,B.exact_reference_spectrum_RMSE,'k--', ...
+                'DisplayName','Exact piDMD baseline');
+            yline(ax,B.spectrum_error_goal,'k:', ...
+                'DisplayName','10% spectral-improvement goal');
+            xticks(ax,1:height(F)); xticklabels(ax,labels);
+            xlabel(ax,'Shift penalty beta');
+            ylabel(ax,'20-step spectral RMSE against fixed piDMD targets');
         else
-            print(g,[prefix '.png'],'-dpng','-r180');
+            selected=sortrows(O(O.beta==S.beta,:),'origin_snapshot');
+            ordinary=sortrows(O(O.beta==0,:),'origin_snapshot');
+            exact=sortrows(O(isinf(O.beta),:),'origin_snapshot');
+            plot(ax,selected.origin_snapshot,selected.standard_Q,'o-', ...
+                'DisplayName','Field-selected case');
+            plot(ax,ordinary.origin_snapshot,ordinary.standard_Q,'d--', ...
+                'DisplayName','Ordinary DMD');
+            plot(ax,exact.origin_snapshot,exact.standard_Q,'s--', ...
+                'DisplayName','Exact piDMD');
+            plot(ax,selected.origin_snapshot,selected.persistence_Q,'k:', ...
+                'DisplayName','Field persistence');
+            xlabel(ax,'Origin snapshot');
+            ylabel(ax,'20-step standard full-field error');
+            title(ax,sprintf('Selected beta %.2g',S.beta));
         end
-        fprintf('Saved %s.%s\n',prefix,format{1});
+        grid(ax,'on'); legend(ax,'Location','best');
+        rows=[rows;exportNative52(f,folder,number)]; %#ok<AGROW>
     catch ME
-        warning('Code52:PlotExport','Could not export %s: %s',format{1},ME.message);
+        rows(end+1,:)={number,'figure','',false,ME.message}; %#ok<AGROW>
+        fprintf(2,'Figure %d failed: %s\n',number,ME.message);
     end
-    if isgraphics(g,'figure'), close(g); end
+    deleteFigure52(f);
+    clear cleanup
 end
-if isgraphics(f,'figure'), set(f,'Visible','on'); end
+report=cell2table(rows,'VariableNames', ...
+    {'figure_index','format','filename','success','message'});
+pdfs=strcmp(report.format,'pdf') & report.success;
+if any(pdfs)
+    try
+        zip_file=fullfile(folder,'overleaf_plots_52.zip');
+        zip(zip_file,report.filename(pdfs),folder);
+        fprintf('Saved ZIP with %d of 3 PDFs: %s\n',sum(pdfs),zip_file);
+    catch ME
+        fprintf(2,'ZIP export failed: %s\n',ME.message);
+    end
+end
+writetable(report,fullfile(folder,'plot_export_log.csv'));
+disp(report(:,{'figure_index','format','success'}))
+fprintf('Figure files and export log: %s\n',folder);
+end
+
+function rows=exportNative52(f,folder,index)
+% Export the original hidden figure directly using MATLAB print/savefig.
+set(f,'Units','inches'); position=get(f,'Position');
+set(f,'PaperUnits','inches','PaperPosition',[0 0 position(3:4)], ...
+    'PaperSize',position(3:4));
+drawnow nocallbacks
+formats={'pdf','png','fig'};
+rows=cell(numel(formats),5);
+for k=1:numel(formats)
+    format=formats{k};
+    name=sprintf('kolmogorov_flow_52_soft_shift__figure_%02d.%s',index,format);
+    path=fullfile(folder,name); success=false; message='';
+    try
+        if strcmp(format,'pdf')
+            print(f,path,'-dpdf','-vector');
+        elseif strcmp(format,'png')
+            print(f,path,'-dpng','-r180');
+        else
+            savefig(f,path);
+        end
+        info=dir(path);
+        assert(~isempty(info) && info.bytes>0,'Export did not create a nonempty file.');
+        success=true;
+        fprintf('Saved %s\n',path);
+    catch ME
+        message=ME.message;
+        fprintf(2,'Could not export %s: %s\n',name,message);
+    end
+    rows(k,:)={index,format,name,success,message};
+end
+end
+
+function deleteFigure52(f)
+if ~isempty(f) && isgraphics(f,'figure'), delete(f); end
 end

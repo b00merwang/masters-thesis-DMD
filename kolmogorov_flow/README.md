@@ -32,7 +32,8 @@ missing inputs. Keep the result directories together. Training uses
 Deep Learning Toolbox's `lbfgsupdate` and `lbfgsState`.
 
 `kolmogorov_flow_44_replot.m` exports figures from saved Code 44 results
-without retraining. Codes 45, 46, 50, 51 and 52 do not train NNs.
+without retraining. `kolmogorov_flow_52_replot.m` reads the saved Code 52 tables
+and exports its figures without refitting or rerunning forecasts. Codes 45, 46, 50, 51 and 52 do not train NNs.
 
 Code 50 writes CSV tables, a LaTeX table, five native MATLAB figures in FIG,
 PDF and PNG formats, and `overleaf_plots_50.zip` containing the five PDFs.
@@ -94,3 +95,10 @@ or test scoring is added. Finite penalties can violate exact shift
 commutation. They establish no conservation law. All cases, origin scores
 and three native MATLAB figures are retained. PDFs are also collected in
 `overleaf_plots_52.zip`.
+
+Code 52 exports directly from hidden MATLAB figures with `print` and
+`savefig`. It does not reopen FIG files or display figures automatically.
+`plot_export_log.csv` records success or failure for each PDF, PNG and FIG.
+The PDF ZIP includes only successful exports from the current run. Selected
+and exact-constraint origin/horizon tables are printed before plotting.
+If numerical results are already saved, use `kolmogorov_flow_52_replot.m`.
