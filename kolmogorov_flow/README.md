@@ -171,4 +171,27 @@ vector charts and `overleaf_plots_54.zip` go to
 PDF writer and opens no graphics objects. It produces PDFs, not FIG or PNG
 files. Independent implementation checks cover budget ties, seed and metric
 indexing, rolling alignment, origin pooling, unchanged verified helpers and
-short synthetic optimizer runs. Actual Code 54 training results are pending.
+short synthetic optimizer runs.
+
+The user subsequently completed all ten training loops. The original script
+then failed while reopening `loss_1_seed_1.mat` to assemble its summary.
+The log does not establish whether that file is missing, inaccessible or
+damaged. No complete summary was produced by that run.
+
+The repaired Code 54 defaults to `allow_training=false`. It preserves the
+current workspace, checks record identities and settings, tries existing
+primary/checkpoint/partial files, and can load a temporary local copy if a
+direct read fails. Completed records are retained in memory for aggregation.
+New saves use Version 7, keep a second checkpoint copy and immediately verify
+both by loading and comparing the entire record. It no longer relies on a
+rename status as evidence of a readable checkpoint. The NN, losses, scoring,
+selection rules and experiment configuration are unchanged.
+
+Before rerunning after the reported failure, run
+`kolmogorov_flow_54_check_saved.m` in the same workspace. This preserves the
+last in-memory run and reports checkpoint names, sizes and readability.
+It never trains or clears the workspace. Recovery of the user's saved files
+remains unconfirmed until that check returns. Enable `allow_training` only
+for an intentionally authorized new or unfinished fit. Independent fault
+fixtures cover missing/corrupt/mismatched records and the no-refit guard.
+These checks do not reproduce MATLAB Drive's actual file failure.
