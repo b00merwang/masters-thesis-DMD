@@ -44,3 +44,16 @@ The Kolmogorov folder contains the scripts only. Its BIN dataset and generated M
 Start with the lower-numbered scripts when generating results from scratch. Some later scripts load saved MAT files from earlier stages; the checked-in results can be used where those inputs are already available. Neural-network scripts require MATLAB Deep Learning Toolbox.
 
 Rerunning a script can update its saved results or create additional plots and tables in its experiment folder. Keep the saved MAT files with their corresponding scripts.
+
+## MATLAB flow generator
+
+[diablo_matlab/](diablo_matlab/) contains the MATLAB translation of the supplied two-dimensional Diablo turbulence solver, the original inputs and restart files, verification references, and source attribution.
+
+From the repository root:
+
+```matlab
+cd('diablo_matlab')
+run('run_diablo_matlab.m')
+```
+
+The launcher runs verification and then a 20-step simulation with MATLAB figures. The MATLAB checks and short run passed. A comparison against execution of the original Fortran solver remains outstanding. Full-run settings and retained source conventions are documented in the [solver README](diablo_matlab/README.md). Generated simulation files under `diablo_matlab/runs/` are ignored by Git.

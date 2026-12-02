@@ -1,0 +1,148 @@
+# MATLAB port of the supplied Diablo turbulence case
+
+Open this folder in MATLAB and run:
+
+```matlab
+run('run_diablo_matlab.m')
+```
+
+This first runs `diablo_verify`, then advances the supplied 256 x 256 restart
+for **20 steps**. Figures appear in MATLAB. No separate FFTW installation or
+Deep Learning Toolbox is needed. MATLAB R2021a or later is recommended.
+
+## Scope
+
+This translates the active `Turb` / `diff` / `HD`, `NY=1`, `TIME_AD_METH=1`
+configuration from the supplied `code0.tar`. It is not a port of Diablo's
+unused channel, cavity, adjoint, moving-source, reaction, or MPI solvers.
+
+The original files and restarts for `case1` and `case3` are included unchanged.
+Both domains have lengths **6.2832**, as specified in the input files.
+The port reads those files instead of replacing the lengths with exact 2*pi.
+
+## Run the original number of steps
+
+```matlab
+cfg = diablo_config('case1');
+[state,history] = diablo_matlab(cfg);
+```
+
+Case 1 requests 10,100 steps with dt=0.002 and saves every step. This writes
+roughly **25 GB** when both original-format and added BIN output are enabled.
+For longer runs, choose the output you need explicitly:
+
+```matlab
+cfg = diablo_config('case1');
+cfg.write_fortran = false;  % Keep the MATLAB state and physical BIN files.
+cfg.save_every = 10;        % Deliberately change the snapshot output stride.
+[state,history] = diablo_matlab(cfg);
+```
+
+Changing `save_every` changes output sampling, not the solver time step.
+Do not infer the sampling of the existing BIN dataset from these new settings.
+
+To select the other supplied configuration:
+
+```matlab
+cfg = diablo_config('case3');
+cfg.n_steps = 20;
+[state,history] = diablo_matlab(cfg);
+```
+
+## Output
+
+Each run gets a new folder under `runs/`. Its path is printed in MATLAB.
+
+- `bin/bin00000`, etc.: physical double-precision fields `[u, omega, w]`,
+  enclosed in matching 4-byte little-endian Fortran record markers.
+- `snapshots.csv`: exact time and source time-step number for every new BIN.
+- `fortran/diablo.saved.*`: original packed Fourier restart records.
+- `fortran/diablo_th01.saved.*`: passive-scalar records.
+- `fortran/diablo.res` and `diablo_th01.res`: final Fortran-format restarts.
+- `last_state.mat`: complete MATLAB state, including the stored streamfunction.
+- `configuration.mat`, `history.csv`: configuration and diagnostic history.
+
+Use `read_diablo_bin(path)` to read a 256 x 256 BIN. Velocity components are
+fields **1 and 3**. Field 2 is vorticity. The conversion that produced the old
+physical BIN files was not included in the archive. This new writer matches
+the record structure used by the existing MATLAB reader.
+
+Continue a MATLAB run without reinitializing the streamfunction:
+
+```matlab
+R = load('PATH_TO_RUN/last_state.mat');
+cfg = R.cfg;
+cfg.output_folder = '';  % Create a separate output folder.
+cfg.n_steps = 100;
+[state,history] = diablo_matlab(cfg,R.state);
+```
+
+A Fortran-format restart recomputes the initial streamfunction, as the source
+does. A MATLAB-state continuation retains it. These are slightly different
+restart operations because the source leaves the streamfunction stale after
+its forcing update.
+
+## What is retained from the source
+
+| Operation | Source behavior retained |
+| --- | --- |
+| Spatial discretization | Fourier pseudospectral, packed nonnegative kx, retained kz=[0:NZ/3,-NZ/3:-1] |
+| FFT normalization | Forward divided by NX and NZ, unnormalized inverse |
+| Velocity convention | u=-psi_z, w=psi_x, Laplacian(psi)=omega |
+| Time integration | Three RKW3 stages with Crank-Nicolson viscosity |
+| Large-scale damping | Implicit integer `kkk=INT(SQRT(k_squared))`, including the default-REAL reciprocal |
+| Forcing | After stage 3, scale only the stored (kx index 2, kz index 2) vorticity coefficient to squared magnitude 2.5 |
+| Streamfunction | Not recomputed immediately after this forcing |
+| Saved velocity | Last RK-stage velocity, as stored by the source, not recomputed from the final forced omega |
+| Precision conventions | Default-REAL evaluation of PI and the 8/15, 2/15, 5/15 stage fractions |
+| Passive scalar | Uncoupled advection-diffusion, Pr=1, with the source's spectral filter |
+
+`kkk` is not explicitly declared. Fortran therefore makes it an INTEGER.
+The damping is **not** exactly 1/k_squared in this source. Modes whose
+truncated radius is zero have an infinite denominator and decay to zero.
+The zero streamfunction coefficient is explicitly set to zero.
+
+The supplied `diff`/`HD` scalar initialization has no assignment in
+`CREATE_TH_PER`. The port explicitly initializes this passive field to zero
+instead of relying on zero-filled COMMON storage. Ri=0, so it cannot affect
+the velocity solver. No undefined-memory behavior is reproduced.
+
+The source has no new forcing-dependent feedback from the scalar, and the
+random-phase expressions in the forcing block do not enter its active
+assignment. No random perturbation is added by this port.
+
+The `physical_fields_consistent` column is zero because the saved velocity
+and final forced vorticity are not synchronized in the source update order.
+This is retained deliberately. The displayed velocity energy and CFL refer
+to that stored velocity, not a newly reconstructed final velocity.
+
+## Verification and limits
+
+The package includes MATLAB checks for packed FFTs, Parseval's identity,
+byte-exact original restart roundtrips, nonzero passive-scalar transport,
+forcing, and 1- and 10-step reference values from the supplied restart.
+It also exercises the driver and both output formats.
+
+The numerical references were computed in NumPy and checked against an
+independent C99 implementation using scalar loops and direct DFTs on a small
+grid. Their results are in `verification/independent_checks.json`.
+
+The user ran the MATLAB verification and the 20-step case1 smoke run
+successfully. The largest reported relative difference in the 1- and 10-step
+reference comparisons was 5.6751e-16. Restart byte roundtrips and physical BIN
+roundtrips passed. The simulation advanced from time 200 to 200.04 without
+reported errors. See `verification/matlab_smoke_test.json` for the reported
+checks. The MATLAB release was not recorded.
+
+The original Intel Fortran/FFTW2 executable has not been run for comparison.
+The checks compare independent translations, not execution of the original
+Fortran. They do not establish bit-for-bit agreement or reproduction of the
+existing BIN trajectory. FFT libraries, compilers, and chaotic sensitivity
+can separate trajectories even when the numerical scheme matches.
+
+## Attribution
+
+Diablo was written by Thomas Bewley and John Taylor. Wenbo Tang supplied the
+2-D vorticity/streamfunction modifications. The original source states
+GPL-2.0-or-later. That license and the relevant original sources are retained
+in this package. The MATLAB translation was generated with ChatGPT Edu.
