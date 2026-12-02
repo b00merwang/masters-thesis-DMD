@@ -1,6 +1,6 @@
 # Kolmogorov experiments
 
-Numbered MATLAB scripts continue through Code 52. Run earlier stages first
+Numbered MATLAB scripts continue through Code 53. Run earlier stages first
 when their saved inputs are missing. The BIN data and generated MAT files
 are supplied separately.
 
@@ -9,7 +9,7 @@ DMD with shift-constrained piDMD, and evaluate operator forecasts. Code 32
 checks spatial mean momentum. Shift commutation is a structural assumption
 and does not by itself establish momentum conservation.
 
-## Codes 42–52
+## Codes 42–53
 
 | Code | Purpose | Main saved output |
 | --- | --- | --- |
@@ -24,16 +24,19 @@ and does not by itself establish momentum conservation.
 | 50 | Consolidate saved tables and create summary MATLAB figures | `summary_50/consolidated_results.mat` |
 | 51 | Regularize piDMD block fits at windows 20 and 50 | `window_audit_46/regularized_51/regularized_pidmd_comparison.mat` |
 | 52 | Compare ordinary, soft-shift and exact piDMD at fixed rank 50 and window 200 | `window_audit_46/soft_shift_52/soft_shift_comparison.mat` |
+| 53 | Prepare and verify a matched operator-only versus operator-plus-flow NN loss comparison | `flow_loss_53/flow_loss_prepared.mat` |
 
 These paths are relative to
 `kolmogorov_high_rank_results/pidmd_shift/rank_sweep_36/selected_windows_37/coupling_42`.
-The scripts default to MATLAB Drive and provide file-selection dialogs for
-missing inputs. Keep the result directories together. Training uses
+The scripts default to MATLAB Drive. Most earlier scripts provide file-selection
+dialogs for missing inputs. Code 53 requires the saved paths listed in its header.
+Keep the result directories together. Training uses
 Deep Learning Toolbox's `lbfgsupdate` and `lbfgsState`.
 
 `kolmogorov_flow_44_replot.m` exports figures from saved Code 44 results
 without retraining. `kolmogorov_flow_52_replot.m` reads the saved Code 52 tables
-and exports its figures without refitting or rerunning forecasts. Codes 45, 46, 50, 51 and 52 do not train NNs.
+and exports its figures without refitting or rerunning forecasts. Codes 45, 46,
+50, 51, 52 and 53 do not train NNs.
 
 Code 50 writes CSV tables, a LaTeX table, five native MATLAB figures in FIG,
 PDF and PNG formats, and `overleaf_plots_50.zip` containing the five PDFs.
@@ -50,7 +53,7 @@ every final penalty and imports the original validation selections.
   spectral improvement against that window's own baseline.
 - Code 49 refits a matched reset control because overlapping target counts
   and initial-sequence noise differ from Code 48.
-- Codes 42–52 use the explored fitting/validation record. They add no fresh
+- Codes 42–53 use the explored fitting/validation record. They add no fresh
   test evidence. NN averages are means of five seed errors, not ensembles.
 
 MATLAB code was generated and revised with ChatGPT Edu. Independent local
@@ -110,3 +113,34 @@ The PDF writer and drawing algorithm were checked with independent PDF
 parsing and rendering. The user then ran the rewrite successfully in MATLAB
 R2026b Update 2: all three PDFs and the ZIP were saved, and the numerical
 results were unchanged.
+
+## Code 53 matched loss preparation
+
+The final planned NN comparison keeps the existing rank-50 exact piDMD basis,
+200-pair window, five-operator history and 57-parameter shared scalar network.
+Both arms will feed back predicted operators and POD states for five fitting
+steps. One loss uses operator error. The other gives equal weight to operator
+and POD-state error after dividing each by its frozen-policy MSE on augmented
+fitting sequences. The common L2 coefficient is `1e-4`.
+
+Code 53 prepares 111 clean sequences and their existing clean/plus/minus
+history augmentation. This gives 333 sequences and 1,665 target pairs over
+115 unique fitting times, 206:320. States provide supervised training labels
+and forecast initial conditions. They are not NN features. No time or physical
+metadata are added to the predictor. The existing piDMD blocks remain fixed.
+
+The script checks all 57 derivatives, whole-sequence chunking, the packed
+matrix decoder, fitting-only normalization, target alignment, the frozen
+forecast and future-label isolation. It uses no MATLAB graphics. Independent
+Python finite-difference and complex-step checks passed, including the rank-50
+block layout. The script still needs to pass its checks on the saved MATLAB
+data. No optimization or new validation policy is executed in Code 53.
+
+The later training stage is limited to two losses and five paired seeds,
+with saved budgets through 80 updates and no new hyperparameter grid. Both
+arms must be refitted because loss normalization differs from older runs.
+One common budget per arm will be chosen by mean 20-step standard field error
+over five seeds, keeping budget zero eligible. Preserve the original 10%
+field target and origin-win requirement against persistence. Report Code 52's
+soft-shift model as an additional control. The existing explored test block
+cannot serve as a fresh confirmation set.
