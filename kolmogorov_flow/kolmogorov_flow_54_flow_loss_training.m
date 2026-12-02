@@ -2,7 +2,13 @@
 % Ten fits. Rank 50, window 200, 57 parameters, Recursive-5 in both arms.
 % Fitting labels: 206:320. Validation: 321:400. No test scoring.
 % PDFs use file I/O only. No MATLAB graphics objects are created.
-clear; clc;
+% Preserve any last completed run left by an earlier interrupted summary.
+if exist('run','var')==1 && isstruct(run) && isscalar(run) ...
+        && isfield(run,'checkpoints') && isfield(run,'training_id')
+    memory_run54=run;
+end
+clc;
+allow_training=false; % Completed-run recovery first. No automatic refitting.
 assert(exist('lbfgsupdate','file')~=0,'Deep Learning Toolbox lbfgsupdate is required.');
 base=pwd; if isfolder('/MATLAB Drive'), base='/MATLAB Drive'; end
 root=fullfile(base,'kolmogorov_high_rank_results','pidmd_shift', ...
@@ -47,7 +53,7 @@ fprintf('Ten fits: two losses x five paired seeds. No hyperparameter grid.\n');
 fprintf('Both arms use predicted operators and states for five fitting steps.\n');
 fprintf('Validation selects one common budget per arm by STANDARD field error.\n');
 fprintf('Finished runs are reused. Unfinished runs restart from their original initialization.\n');
-run_files=cell(2,5); nb=numel(cfg.budgets);
+run_files=cell(2,5); run_cache=cell(2,5); nb=numel(cfg.budgets);
 for arm=1:2
     fraction=cfg.flow_fractions(arm);
     loss_function=@(t) lossNN(t,Q,C,cfg,fraction,normalizers,cfg.lambda);
@@ -55,16 +61,26 @@ for arm=1:2
         seed=cfg.seeds(s);
         path=fullfile(out,sprintf('loss_%d_seed_%d.mat',arm,seed));
         run_files{arm,s}=path;
-        if isfile(path)
-            old=load(path,'run');
-            assert(isequaln(old.run.cfg,cfg) ...
-                && isequal(old.run.source_stamp,source_stamp), ...
-                'Cached settings or prepared data changed. Use a new output folder.');
-            if old.run.finished
+        memory_match=false;
+        if exist('memory_run54','var')==1 && isstruct(memory_run54) ...
+                && isscalar(memory_run54) && all(isfield(memory_run54, ...
+                {'cfg','source_stamp','training_id','seed','finished'}))
+            memory_match=memory_run54.finished && memory_run54.training_id==arm ...
+                && memory_run54.seed==seed && isequaln(memory_run54.cfg,cfg) ...
+                && isequal(memory_run54.source_stamp,source_stamp);
+        end
+        if memory_match, existing=memory_run54;
+        else, existing=readRun(path,cfg,source_stamp,arm,seed); end
+        if ~isempty(existing)
+            if existing.finished
+                run_cache{arm,s}=existing;
                 fprintf('Reusing %s, seed %d.\n',cfg.training_names(arm),seed);
                 continue
             end
         end
+        assert(allow_training, ...
+            ['No complete readable run at %s. Training is disabled. ' ...
+             'Recover the checkpoint before enabling any refit.'],path);
         t=initializeNN(cfg,seed); initial_theta=t;
         solver=lbfgsState(HistorySize=20);
         run=struct('cfg',cfg,'source_stamp',source_stamp,'training_id',arm, ...
@@ -112,7 +128,7 @@ for arm=1:2
         end
         fprintf('  Scoring final rolling one-step forecasts...\n');
         run.final_rolling=rollingScore(t,C,D,O,cfg);
-        run.finished=true; saveRun(path,run);
+        run.finished=true; saveRun(path,run); run_cache{arm,s}=run;
     end
 end
 
@@ -124,15 +140,14 @@ run_status_table=table(strings(10,1),zeros(10,1),zeros(10,1),strings(10,1), ...
     'VariableNames',{'training','seed','updates','status'});
 for arm=1:2
     for s=1:5
-        R=load(run_files{arm,s},'run'); run=R.run;
+        run=run_cache{arm,s};
         assert(run.finished && isequaln(run.cfg,cfg) ...
             && isequal(run.source_stamp,source_stamp));
         initial_weight_difference=max(initial_weight_difference, ...
             relative(run.initial_theta,initializeNN(cfg,cfg.seeds(s))));
         if arm==2
-            R1=load(run_files{1,s},'run');
             initial_weight_difference=max(initial_weight_difference, ...
-                relative(run.initial_theta,R1.run.initial_theta));
+                relative(run.initial_theta,run_cache{1,s}.initial_theta));
         end
         final_rolling(s,:,arm)=run.final_rolling;
         last=run.checkpoints{end};
@@ -198,7 +213,7 @@ row=0;
 for arm=1:2
     b=selected_table.budget_id(arm);
     for s=1:5
-        R=load(run_files{arm,s},'run'); cp=R.run.checkpoints{b};
+        cp=run_cache{arm,s}.checkpoints{b};
         selected_metrics(:,:,s,arm)=cp.metrics;
         [P,B]=rollNN(cp.theta,D.autonomous.history,D.autonomous.initial_state,C,cfg,20);
         [rolling,Pr,Br]=rollingScore(cp.theta,C,D,O,cfg);
@@ -300,8 +315,71 @@ end
 fprintf('Code 54 finished. Validation selection only. No test evaluation.\n');
 
 function saveRun(path,run)
-temporary=[path '.partial.mat']; save(temporary,'run','-v7.3');
-[ok,message]=movefile(temporary,path,'f'); assert(ok,message);
+% Keep a second copy. Read back BOTH writes before reporting success.
+% Small NN records do not need HDF5/Version 7.3.
+backup=[path '.checkpoint.mat'];
+save(backup,'run','-v7'); verifyRunWrite(backup,run);
+save(path,'run','-v7'); verifyRunWrite(path,run);
+end
+
+function verifyRunWrite(path,expected)
+S=load(path,'-mat','run');
+assert(isfield(S,'run') && isequaln(S.run,expected), ...
+    'Code54:CheckpointVerification','Checkpoint read-back failed: %s',path);
+end
+
+function record=readRun(path,cfg,stamp,arm,seed)
+record=[]; candidates={path,[path '.checkpoint.mat'],[path '.partial.mat']};
+errors={}; found=false;
+for j=1:numel(candidates)
+    file=candidates{j};
+    if ~isfile(file), continue; end
+    found=true;
+    for local_copy=[false true]
+        local_file='';
+        try
+            if local_copy
+                local_file=[tempname '.mat'];
+                [ok,message]=copyfile(file,local_file); assert(ok,message);
+                S=load(local_file,'-mat','run');
+            else
+                S=load(file,'-mat','run');
+            end
+            if ~isempty(local_file) && isfile(local_file), delete(local_file); end
+            assert(isfield(S,'run') && isstruct(S.run) && isscalar(S.run), ...
+                'Missing scalar run record.');
+            R=S.run;
+            assert(isequaln(R.cfg,cfg) && isequal(R.source_stamp,stamp), ...
+                'Checkpoint settings or prepared data changed.');
+            assert(R.training_id==arm && R.seed==seed,'Checkpoint identity changed.');
+            assert(iscell(R.checkpoints) && numel(R.checkpoints)==numel(cfg.budgets));
+            if R.finished
+                assert(all(~cellfun(@isempty,R.checkpoints)) ...
+                    && isequal(size(R.final_rolling),[1 7]));
+                for b=1:numel(cfg.budgets)
+                    cp=R.checkpoints{b};
+                    assert(cp.budget==cfg.budgets(b) && numel(cp.theta)==cfg.parameters ...
+                        && isequal(size(cp.metrics),[4 7]));
+                end
+            end
+            if isempty(record) || double(R.finished)>double(record.finished) ...
+                    || (R.finished==record.finished ...
+                    && sum(~cellfun(@isempty,R.checkpoints)) ...
+                    >sum(~cellfun(@isempty,record.checkpoints)))
+                record=R;
+            end
+            break
+        catch ME
+            if ~isempty(local_file) && isfile(local_file), delete(local_file); end
+            errors{end+1}=sprintf('%s: %s',file,ME.message); %#ok<AGROW>
+        end
+    end
+end
+if found && isempty(record)
+    error('Code54:UnreadableCheckpoint', ...
+        'Existing checkpoints could not be read. No refit was started.\n%s', ...
+        strjoin(errors,newline));
+end
 end
 
 function [m,Pr,Br]=rollingScore(t,C,D,O,cfg)
