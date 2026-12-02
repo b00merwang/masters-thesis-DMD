@@ -1,6 +1,6 @@
 # Kolmogorov experiments
 
-Numbered MATLAB scripts continue through Code 51. Run earlier stages first
+Numbered MATLAB scripts continue through Code 52. Run earlier stages first
 when their saved inputs are missing. The BIN data and generated MAT files
 are supplied separately.
 
@@ -9,7 +9,7 @@ DMD with shift-constrained piDMD, and evaluate operator forecasts. Code 32
 checks spatial mean momentum. Shift commutation is a structural assumption
 and does not by itself establish momentum conservation.
 
-## Codes 42–51
+## Codes 42–52
 
 | Code | Purpose | Main saved output |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ and does not by itself establish momentum conservation.
 | 49 | Matched one-step-reset versus Recursive-5 training at windows 20 and 50 | `window_audit_46/nn_49/recursive_window_comparison.mat` |
 | 50 | Consolidate saved tables and create summary MATLAB figures | `summary_50/consolidated_results.mat` |
 | 51 | Regularize piDMD block fits at windows 20 and 50 | `window_audit_46/regularized_51/regularized_pidmd_comparison.mat` |
+| 52 | Compare ordinary, soft-shift and exact piDMD at fixed rank 50 and window 200 | `window_audit_46/soft_shift_52/soft_shift_comparison.mat` |
 
 These paths are relative to
 `kolmogorov_high_rank_results/pidmd_shift/rank_sweep_36/selected_windows_37/coupling_42`.
@@ -31,7 +32,7 @@ missing inputs. Keep the result directories together. Training uses
 Deep Learning Toolbox's `lbfgsupdate` and `lbfgsState`.
 
 `kolmogorov_flow_44_replot.m` exports figures from saved Code 44 results
-without retraining. Codes 45, 46, 50 and 51 do not train NNs.
+without retraining. Codes 45, 46, 50, 51 and 52 do not train NNs.
 
 Code 50 writes CSV tables, a LaTeX table, five native MATLAB figures in FIG,
 PDF and PNG formats, and `overleaf_plots_50.zip` containing the five PDFs.
@@ -48,7 +49,7 @@ every final penalty and imports the original validation selections.
   spectral improvement against that window's own baseline.
 - Code 49 refits a matched reset control because overlapping target counts
   and initial-sequence noise differ from Code 48.
-- Codes 42–51 use the explored fitting/validation record. They add no fresh
+- Codes 42–52 use the explored fitting/validation record. They add no fresh
   test evidence. NN averages are means of five seed errors, not ensembles.
 
 MATLAB code was generated and revised with ChatGPT Edu. Independent local
@@ -70,3 +71,26 @@ itself. All strengths, diagnostics and origin scores are retained. No NN
 training or test scoring is performed. Confirm any improvement on untouched
 data after choices are frozen. Cap this improvement battery at three planned
 comparisons and consolidate the outcome if none clears the stated goals.
+
+## Code 52 soft-shift comparison
+
+Code 52 holds rank 50, the existing Fourier/POD basis, the 200-pair window
+and validation origins fixed. Five strengths (`0`, `0.01`, `1`, `100`, `Inf`)
+require only 20 origin-window fits. Zero is ordinary DMD. Infinity is the
+original exact piDMD class. Finite strengths penalize squared Frobenius
+distance to that class. This implements a soft-constraint idea discussed in
+section 5 of [Baddoo et al.](https://doi.org/10.1098/rspa.2022.0576).
+
+The script checks its optimizer against an independent solve and its exact
+endpoint against Code 46. Selection uses 20-step standard field error,
+favoring the more constrained fit in a numerical tie. The existing 10%
+field target and three-of-four-origin requirement remain fixed. Spectral
+scores always use saved Code 46 piDMD targets, which describe fitted models
+rather than a known governing evolution operator.
+
+The 200-pair window provides enough pairs for the unrestricted 50-state
+control. No window sweep, NN, rolling forecast, future-operator diagnostic
+or test scoring is added. Finite penalties can violate exact shift
+commutation. They establish no conservation law. All cases, origin scores
+and three native MATLAB figures are retained. PDFs are also collected in
+`overleaf_plots_52.zip`.
