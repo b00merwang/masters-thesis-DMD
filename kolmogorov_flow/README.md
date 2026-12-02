@@ -1,6 +1,6 @@
 # Kolmogorov experiments
 
-Numbered MATLAB scripts continue through Code 53. Run earlier stages first
+Numbered MATLAB scripts continue through Code 54. Run earlier stages first
 when their saved inputs are missing. The BIN data and generated MAT files
 are supplied separately.
 
@@ -9,7 +9,7 @@ DMD with shift-constrained piDMD, and evaluate operator forecasts. Code 32
 checks spatial mean momentum. Shift commutation is a structural assumption
 and does not by itself establish momentum conservation.
 
-## Codes 42–53
+## Codes 42–54
 
 | Code | Purpose | Main saved output |
 | --- | --- | --- |
@@ -25,11 +25,12 @@ and does not by itself establish momentum conservation.
 | 51 | Regularize piDMD block fits at windows 20 and 50 | `window_audit_46/regularized_51/regularized_pidmd_comparison.mat` |
 | 52 | Compare ordinary, soft-shift and exact piDMD at fixed rank 50 and window 200 | `window_audit_46/soft_shift_52/soft_shift_comparison.mat` |
 | 53 | Prepare and verify a matched operator-only versus operator-plus-flow NN loss comparison | `flow_loss_53/flow_loss_prepared.mat` |
+| 54 | Train the two matched Recursive-5 loss arms, five seeds each | `flow_loss_54/flow_loss_comparison.mat` |
 
 These paths are relative to
 `kolmogorov_high_rank_results/pidmd_shift/rank_sweep_36/selected_windows_37/coupling_42`.
 The scripts default to MATLAB Drive. Most earlier scripts provide file-selection
-dialogs for missing inputs. Code 53 requires the saved paths listed in its header.
+dialogs for missing inputs. Codes 53 and 54 require the saved paths listed in their headers.
 Keep the result directories together. Training uses
 Deep Learning Toolbox's `lbfgsupdate` and `lbfgsState`.
 
@@ -53,7 +54,7 @@ every final penalty and imports the original validation selections.
   spectral improvement against that window's own baseline.
 - Code 49 refits a matched reset control because overlapping target counts
   and initial-sequence noise differ from Code 48.
-- Codes 42–53 use the explored fitting/validation record. They add no fresh
+- Codes 42–54 use the explored fitting/validation record. They add no fresh
   test evidence. NN averages are means of five seed errors, not ensembles.
 
 MATLAB code was generated and revised with ChatGPT Edu. Independent local
@@ -133,8 +134,10 @@ The script checks all 57 derivatives, whole-sequence chunking, the packed
 matrix decoder, fitting-only normalization, target alignment, the frozen
 forecast and future-label isolation. It uses no MATLAB graphics. Independent
 Python finite-difference and complex-step checks passed, including the rank-50
-block layout. The script still needs to pass its checks on the saved MATLAB
-data. No optimization or new validation policy is executed in Code 53.
+block layout. The user then ran Code 53 successfully on the saved MATLAB data.
+Gradient errors ranged from `7.30e-10` to `1.33e-9`. Chunking and baseline
+checks passed to roundoff. No optimization or new validation policy is
+executed in Code 53.
 
 The later training stage is limited to two losses and five paired seeds,
 with saved budgets through 80 updates and no new hyperparameter grid. Both
@@ -144,3 +147,28 @@ over five seeds, keeping budget zero eligible. Preserve the original 10%
 field target and origin-win requirement against persistence. Report Code 52's
 soft-shift model as an additional control. The existing explored test block
 cannot serve as a fresh confirmation set.
+
+## Code 54 matched training
+
+Run Code 54 after Code 53 passes. The script performs ten fits, reuses completed
+runs, and saves budgets 0, 1, 10, 20, 40 and 80. An unfinished run restarts from
+its original paired initialization. Both arms use the exact loss definitions,
+decoder, gradients and forecast helper checked in Code 53. Only the supervised
+loss mixture differs. This adds no physical constraint to the existing piDMD
+class and supplies no new NN inputs.
+
+Each arm selects one budget by mean 20-step standard full-field error across
+all five seeds. Frozen and earlier budgets win numerical ties. Divergent
+forecasts remain in the averages. Report selected and final-budget results,
+each seed, each origin, horizons, rolling forecasts, optimizer status and all
+candidate budgets. Seed means are not matrix ensembles. The origin-win count
+compares mean seed errors with persistence at each origin. Both the original
+pooled error target and the three-origin requirement must pass.
+
+Numerical results and CSV tables are saved before PDF export. Four custom
+vector charts and `overleaf_plots_54.zip` go to
+`/MATLAB Drive/Code54_Overleaf_Figures`. The exporter reuses the working file-I/O
+PDF writer and opens no graphics objects. It produces PDFs, not FIG or PNG
+files. Independent implementation checks cover budget ties, seed and metric
+indexing, rolling alignment, origin pooling, unchanged verified helpers and
+short synthetic optimizer runs. Actual Code 54 training results are pending.
