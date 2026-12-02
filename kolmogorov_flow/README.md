@@ -107,5 +107,6 @@ If results are already saved, run `kolmogorov_flow_52_replot.m`. It loads
 only the saved tables. In MATLAB Online, PDFs, `plot_export_log.csv` and
 `overleaf_plots_52.zip` are written to `/MATLAB Drive/Code52_Overleaf_Figures`.
 The PDF writer and drawing algorithm were checked with independent PDF
-parsing and rendering. Actual execution of this rewrite in MATLAB remains
-to be confirmed.
+parsing and rendering. The user then ran the rewrite successfully in MATLAB
+R2026b Update 2: all three PDFs and the ZIP were saved, and the numerical
+results were unchanged.
