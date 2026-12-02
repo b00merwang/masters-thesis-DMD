@@ -15,9 +15,11 @@ ChatGPT Edu was used to generate and revise MATLAB code for the experiments in t
 | [kinematic_flow/](kinematic_flow/) | Kinematic flow with a rational frequency ratio: window comparisons, loss functions, diagnostics, and evaluation | 11 | 5 |
 | [kinematic_irrational/](kinematic_irrational/) | Kinematic flow with an irrational frequency ratio: SVD, DMD, neural networks, and diagnostics | 5 | 5 |
 | [kinematic_irrational_long/](kinematic_irrational_long/) | Longer-record irrational-frequency flow: training, validation, and fresh tests | 10 | 11 |
-| [kolmogorov_flow/](kolmogorov_flow/) | Kolmogorov flow: POD, windowed DMD, neural-network forecasting, and spectral diagnostics | 29 | 0 |
+| [kolmogorov_flow/](kolmogorov_flow/) | Kolmogorov flow: POD, rank sweeps, ordinary and shift-constrained piDMD, neural-network forecasting, and diagnostics | 41 | 0 |
 
-Each folder keeps its scripts and saved results together. Original filenames and numeric prefixes are preserved.
+Each folder keeps its scripts and saved results together. Counts above cover numbered experiment scripts. The Kolmogorov folder also includes `readdens.m` and `export_new_kolmogorov_plots.m`.
+
+Kolmogorov Codes 30–41 cover the higher-rank and shift-constrained piDMD experiments. Code 36 is named `kolmogorov_flow_36_rank_sweep.m`, without a download suffix.
 
 ## Running the experiments
 
