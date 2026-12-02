@@ -246,7 +246,7 @@ else
 end
 
 if make_plots
-    labels=compose('%.0e',cfg.alphas); labels(1)="0";
+    labels=string(compose('%.0e',cfg.alphas)); labels(1)="0";
     f=figure('Visible','off','Color','w','Position',[40 70 1200 470]);
     tiles=tiledlayout(f,1,nw,'TileSpacing','compact');
     for wi=1:nw
