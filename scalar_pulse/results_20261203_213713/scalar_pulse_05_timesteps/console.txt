@@ -1,0 +1,99 @@
+
+training_cutoff_time =
+
+    4.8000
+
+
+dt = 0.040, w = 5, history length = 13
+Training operators = 116, test operators = 30
+
+max_difference =
+
+   6.6613e-16
+
+Training dt = 0.040, seed 1 (1 of 5)...
+Training dt = 0.040, seed 2 (2 of 5)...
+Training dt = 0.040, seed 3 (3 of 5)...
+Training dt = 0.040, seed 4 (4 of 5)...
+Training dt = 0.040, seed 5 (5 of 5)...
+
+dt = 0.020, w = 10, history length = 25
+Training operators = 231, test operators = 60
+
+max_difference =
+
+   7.7716e-16
+
+Training dt = 0.020, seed 1 (1 of 5)...
+Training dt = 0.020, seed 2 (2 of 5)...
+Training dt = 0.020, seed 3 (3 of 5)...
+Training dt = 0.020, seed 4 (4 of 5)...
+Training dt = 0.020, seed 5 (5 of 5)...
+
+dt = 0.010, w = 20, history length = 49
+Training operators = 461, test operators = 120
+
+max_difference =
+
+   9.9920e-16
+
+Training dt = 0.010, seed 1 (1 of 5)...
+Training dt = 0.010, seed 2 (2 of 5)...
+Training dt = 0.010, seed 3 (3 of 5)...
+Training dt = 0.010, seed 4 (4 of 5)...
+Training dt = 0.010, seed 5 (5 of 5)...
+
+dt = 0.005, w = 40, history length = 97
+Training operators = 921, test operators = 240
+
+max_difference =
+
+   1.3323e-15
+
+Training dt = 0.005, seed 1 (1 of 5)...
+Training dt = 0.005, seed 2 (2 of 5)...
+Training dt = 0.005, seed 3 (3 of 5)...
+Training dt = 0.005, seed 4 (4 of 5)...
+Training dt = 0.005, seed 5 (5 of 5)...
+
+seed_table =
+
+  20×5 table
+
+     dt      seed     RMSE_NN      RMSE_NN_per_dt    RMSE_NN_no_overlap_per_dt
+    _____    ____    __________    ______________    _________________________
+
+     0.04     1        0.007337        0.18342                 0.20049        
+     0.04     2      0.00095176       0.023794                0.025879        
+     0.04     3       0.0015161       0.037902                0.040591        
+     0.04     4       0.0010839       0.027097                 0.02904        
+     0.04     5       0.0017366       0.043415                 0.04719        
+     0.02     1      7.0747e-05      0.0035374               0.0035923        
+     0.02     2      0.00023274       0.011637                0.011803        
+     0.02     3      8.7936e-05      0.0043968               0.0047202        
+     0.02     4       0.0007636        0.03818                0.041609        
+     0.02     5      0.00015628      0.0078139               0.0084522        
+     0.01     1      7.9089e-05      0.0079089               0.0082071        
+     0.01     2      7.4202e-05      0.0074202               0.0078409        
+     0.01     3      4.8807e-05      0.0048807               0.0051471        
+     0.01     4      4.3647e-05      0.0043647               0.0044052        
+     0.01     5      0.00027156       0.027156                0.029664        
+    0.005     1      0.00020783       0.041566                0.045224        
+    0.005     2      0.00014495       0.028991                0.031068        
+    0.005     3      5.1433e-05       0.010287                0.011244        
+    0.005     4        7.49e-05        0.01498                 0.01581        
+    0.005     5       0.0020114        0.40228                 0.43833        
+
+
+results_table =
+
+  4×9 table
+
+     dt      w     history_length    mean_RMSE_NN_per_dt    std_RMSE_NN_per_dt    RMSE_persistence_per_dt    mean_RMSE_NN_no_overlap_per_dt    std_RMSE_NN_no_overlap_per_dt    RMSE_persistence_no_overlap_per_dt
+    _____    __    ______________    ___________________    __________________    _______________________    ______________________________    _____________________________    __________________________________
+
+     0.04     5          13               0.063126               0.067716                  1.358                        0.068639                          0.07421                             1.4768              
+     0.02    10          25               0.013113               0.014373                 1.3543                        0.014035                          0.01575                             1.4723              
+     0.01    20          49               0.010346              0.0095228                 1.3526                        0.011053                         0.010534                             1.4702              
+    0.005    40          97                0.09962                0.16964                 1.3518                         0.10833                          0.18496                             1.4693              
+

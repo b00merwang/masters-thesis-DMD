@@ -1,0 +1,87 @@
+
+training_cutoff_time =
+
+    4.8200
+
+
+n_test =
+
+    59
+
+
+no_overlap_start_time =
+
+    5.3400
+
+
+w = 1, training operators = 241, test operators = 59
+
+max_difference =
+
+   2.2204e-16
+
+Training w = 1, seed 1 (1 of 5)...
+Training w = 1, seed 2 (2 of 5)...
+Training w = 1, seed 3 (3 of 5)...
+Training w = 1, seed 4 (4 of 5)...
+Training w = 1, seed 5 (5 of 5)...
+
+w = 10, training operators = 232, test operators = 59
+
+max_difference =
+
+   7.7716e-16
+
+Training w = 10, seed 1 (1 of 5)...
+Training w = 10, seed 2 (2 of 5)...
+Training w = 10, seed 3 (3 of 5)...
+Training w = 10, seed 4 (4 of 5)...
+Training w = 10, seed 5 (5 of 5)...
+
+w = 25, training operators = 217, test operators = 59
+
+max_difference =
+
+   6.6613e-16
+
+Training w = 25, seed 1 (1 of 5)...
+Training w = 25, seed 2 (2 of 5)...
+Training w = 25, seed 3 (3 of 5)...
+Training w = 25, seed 4 (4 of 5)...
+Training w = 25, seed 5 (5 of 5)...
+
+seed_table =
+
+  15×4 table
+
+    w     seed     RMSE_NN      RMSE_NN_no_overlap
+    __    ____    __________    __________________
+
+     1     1       0.0001828         0.0002248    
+     1     2      0.00070629        0.00088274    
+     1     3      6.8565e-05        6.8388e-05    
+     1     4      0.00012219        0.00015603    
+     1     5      0.00021708        0.00025279    
+    10     1      6.4684e-05        7.8057e-05    
+    10     2      0.00016029        0.00013008    
+    10     3      0.00015895         0.0002053    
+    10     4      0.00069788        0.00081529    
+    10     5      0.00014137        0.00016208    
+    25     1      0.00026138        0.00031476    
+    25     2       0.0011378         0.0014308    
+    25     3      0.00031799        0.00039249    
+    25     4        0.003017          0.003621    
+    25     5      0.00020687        0.00026682    
+
+
+results_table =
+
+  3×9 table
+
+    w     window_duration    n_train    mean_RMSE_NN    std_RMSE_NN    RMSE_persistence    mean_RMSE_NN_no_overlap    std_RMSE_NN_no_overlap    RMSE_persistence_no_overlap
+    __    _______________    _______    ____________    ___________    ________________    _______________________    ______________________    ___________________________
+
+     1         0.02            241       0.00025939     0.00025623         0.033223              0.00031695                 0.00032419                   0.042602          
+    10          0.2            232       0.00024464     0.00025638         0.027239              0.00027816                 0.00030383                   0.033462          
+    25          0.5            217       0.00098821      0.0011965         0.020373               0.0012052                  0.0014336                   0.023135          
+

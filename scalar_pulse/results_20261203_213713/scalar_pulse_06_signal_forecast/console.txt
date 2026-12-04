@@ -1,0 +1,131 @@
+
+r =
+
+     1
+
+
+training_singular_value =
+
+   34.7949
+
+
+n_train =
+
+   232
+
+
+n_test =
+
+    59
+
+
+window_duration =
+
+    0.2000
+
+
+training_cutoff_time =
+
+    4.8200
+
+
+max_difference =
+
+   7.7716e-16
+
+
+max_training_fit_error =
+
+    0.0110
+
+
+period_error =
+
+   8.8818e-16
+
+Training seed 1 (1 of 5)...
+Finished seed 1.
+Training seed 2 (2 of 5)...
+Finished seed 2.
+Training seed 3 (3 of 5)...
+Finished seed 3.
+Training seed 4 (4 of 5)...
+Finished seed 4.
+Training seed 5 (5 of 5)...
+Finished seed 5.
+
+RMSE_persistence =
+
+    0.0272
+
+
+max_error_persistence =
+
+    0.0502
+
+
+RMSE_persistence_no_overlap =
+
+    0.0297
+
+
+results_table =
+
+  5×4 table
+
+    seed     RMSE_NN      max_error_NN    RMSE_NN_no_overlap
+    ____    __________    ____________    __________________
+
+     1      6.4684e-05     0.00015757          6.702e-05    
+     2      0.00016029     0.00034996         0.00012222    
+     3      0.00015895     0.00033065         0.00017378    
+     4      0.00069788      0.0011824         0.00076029    
+     5      0.00014137     0.00029703         0.00015242    
+
+
+mean_RMSE_NN =
+
+   2.4464e-04
+
+
+std_RMSE_NN =
+
+   2.5638e-04
+
+
+n_better_than_persistence =
+
+     5
+
+
+signal_seed_table =
+
+  5×5 table
+
+    seed    RMSE_signal_NN    relative_signal_error_NN    max_signal_error_NN    RMSE_difference_from_diagnostic
+    ____    ______________    ________________________    ___________________    _______________________________
+
+     1         0.18554                0.11905                   0.39563                     0.0008639           
+     2         0.18712                0.12006                   0.39756                     0.0030794           
+     3         0.18212                0.11686                   0.38725                     0.0040694           
+     4         0.16693                 0.1071                   0.33502                      0.025604           
+     5         0.18347                0.11772                   0.39108                     0.0030899           
+
+
+signal_summary =
+
+  4×4 table
+
+                     method                     RMSE_signal    relative_signal_error    max_signal_error
+    ________________________________________    ___________    _____________________    ________________
+
+    {'NN (mean over seeds)'                }      0.18104             0.11616               0.38131     
+    {'Frozen DMD'                          }       0.4603             0.29534               0.89894     
+    {'Signal persistence'                  }       1.1232             0.72068                1.5358     
+    {'Actual future operators (diagnostic)'}      0.18585             0.11925               0.39698     
+
+
+std_RMSE_signal_NN =
+
+    0.0081
+
