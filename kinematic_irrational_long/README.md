@@ -39,8 +39,27 @@ Independent Python checks cover chronological delay stacking, prediction
 alignment, future-label isolation, retained-rank inference, coordinate
 rotation invariance and a separate linear-system fixture. The frozen and
 persistence scores also reproduce the archived Code 9 values to their
-printed precision. These checks do not replace running the script in MATLAB
-against the user's saved files. MATLAB execution remains unconfirmed.
+printed precision. The user then ran Code 11 in MATLAB against the saved
+files. All four delay models fitted, delay 5 was selected (retained rank 5,
+mean validation field error 4.2e-13), and every verification check passed
+(independent solve difference 1.5e-14; future-input, first-step and Code 9
+baseline differences zero). The saved delay-5 model's latent eigenvalues
+correspond to angular frequencies π and √2·π to ten digits, recovered from
+data alone.
+
+## Naming of Code 10
+
+`kinematic_irrational_long_10_fresh_test.m` was written as a fresh test, and
+the file name is kept so saved results still match. Its four future origins
+(t = 12, 13.5, 15, 16.5) have since been examined, so they are previously
+explored evaluation data, not an untouched test set.
+
+## Running on desktop MATLAB
+
+Code 11 looks for its inputs beside the script, in the Current Folder, and
+under the MATLAB Drive folder returned by `thesis_drive_root`. That folder is
+`/MATLAB Drive` unless the environment variable `THESIS_DRIVE_ROOT` names
+another, e.g. `setenv('THESIS_DRIVE_ROOT','/Users/<you>/MATLAB-Drive')`.
 
 ## Papers
 
