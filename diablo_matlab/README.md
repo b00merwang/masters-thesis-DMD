@@ -209,7 +209,7 @@ Fortran.
 
 **The MATLAB port reproduces the compiled code0 Fortran to machine
 precision, and code0 itself does not reproduce the 2015 BIN record.** The
-port record of Code 62 is therefore exactly what code0 produces; the
+port-generated record (Codes 62–65, since removed) was therefore exactly what code0 produces; the
 original record came from a different code version or settings.
 
 ### The commented-out random-phase forcing reproduces the record (`build_randphase.sh`)
