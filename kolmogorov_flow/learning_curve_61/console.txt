@@ -1,0 +1,17 @@
+N =  50: linear 0.4896 (grid best 0.4888), quadratic 0.4884 (grid best 0.4884)
+N =  75: linear 0.4907 (grid best 0.4907), quadratic 0.4955 (grid best 0.4955)
+N = 100: linear 0.5055 (grid best 0.5055), quadratic 0.5115 (grid best 0.5084)
+N = 150: linear 0.5141 (grid best 0.5141), quadratic 0.5124 (grid best 0.4936)
+N = 200: linear 0.4802 (grid best 0.4802), quadratic 0.4761 (grid best 0.4761)
+N = 275: linear 0.4703 (grid best 0.4703), quadratic 0.4341 (grid best 0.4341)
+    n_snapshots    linear_fixed    linear_grid_best    quadratic_fixed    quadratic_grid_best    state_persistence
+    ___________    ____________    ________________    _______________    ___________________    _________________
+
+         50          0.48956           0.48877             0.48836              0.48836               0.29797     
+         75           0.4907            0.4907             0.49553              0.49553               0.29797     
+        100          0.50546           0.50546             0.51146               0.5084               0.29797     
+        150          0.51411           0.51411             0.51241              0.49357               0.29797     
+        200          0.48016           0.48016             0.47609              0.47609               0.29797     
+        275          0.47027           0.47027              0.4341               0.4341               0.29797     
+
+Code 61 finished (fitting data only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/kolmogorov_high_rank_results/pidmd_shift/rank_sweep_36/selected_windows_37/coupling_42/window_audit_46/learning_curve_61

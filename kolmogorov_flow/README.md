@@ -349,3 +349,11 @@ the change tested is training the same model on 10-step rollouts.
 Reading: with about 300 fitting snapshots, better training of the quadratic
 model gains little; the limit is the amount of data for a 50-mode state
 model.
+
+## Code 61: learning curve (`learning_curve_61`, fitting data only)
+
+Linear and quadratic state models fitted on the 50–275 most recent
+snapshots before 280, scored on the Code 58 holdout. Errors stay between
+0.47 and 0.51 up to 200 snapshots; the quadratic model improves only at 275
+(0.434). State persistence is 0.298 throughout. More data helps the
+quadratic model a little, with no sign it would reach persistence soon.
