@@ -260,3 +260,34 @@ Findings, explored validation record only:
   flow the refits are well determined.
 - The operator-history Hankel matrix has sigma_2/sigma_1 = 0.10 and full
   numerical rank (115 for 115 fitting histories).
+
+## Code 57: state-conditioned NN operator forecasts (`state_conditioned_57`)
+
+Protocol `PROTOCOL_57_state_conditioned.md` (`1fd00fe`), committed before the
+run. Validation record only: the BIN record has no untouched snapshots
+(1:400 explored by Codes 42–56, 401:501 scored in Code 41), so nothing here
+can confirm a result.
+
+Same case as Code 56 (exact piDMD, r = 50, w = 50, q = 246). Two matched
+dense NNs (width 8, residual output, One-step operator + flow loss, five
+seeds) differ only in input: the current standardized coefficients plus the
+six latest POD states (state arm), or plus four past scaled changes
+(history arm). Each checkpoint was scored by mean 20-step standard field
+error, with frozen DMD eligible.
+
+Result: **every one of the ten fits kept frozen DMD**. Training loss fell
+(about 3.85 to 2.9) while every validation checkpoint, from the first
+iteration on, was worse than frozen DMD (0.545–0.625 at iteration 1, then
+1.2–28). Both ensembles are therefore frozen DMD (standard_Q 0.541,
+spectral RMSE 0.0343); persistence is 0.399 and measured operators 0.354.
+
+The training run first stopped at the table-building step (a 9-column
+preallocation for 10 columns), after all models were saved. The script
+was corrected and rerun; it reloaded the saved models without retraining.
+Both consoles are kept.
+
+Reading: on 115 fitting examples, neither input lets a 246-output network
+improve on the latest window operator. The horizon table also shows why the
+field target is hard here: at one step every forecast in the rank-50 basis
+is above the projection floor (0.184), while persistence, which keeps the
+full field, is at 0.092.
