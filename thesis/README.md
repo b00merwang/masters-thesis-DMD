@@ -10,11 +10,10 @@ kept beside the MATLAB experiments it reports.
   with the script that produced them, e.g.
   `kolmogorov_flow_55_consolidated__figure_01.pdf` comes from Kolmogorov Code 55.
 
-The working copy is edited in Overleaf. This folder is a snapshot of that
-project, updated by downloading the Overleaf source (Menu, Download, Source)
-and replacing `text/` and `images/` here. Overleaf's own GitHub sync is a
-premium feature and cannot attach an existing Overleaf project to an
-existing repository, so it is not used for this folder.
+The GitHub copy in this folder is the master version. Edits are made here
+and then carried into Overleaf. Overleaf's GitHub sync cannot attach an
+existing Overleaf project to an existing repository, so this folder is not
+linked to Overleaf automatically.
 
 Compile from `text/` with `latexmk -pdf main.tex`. Figure paths in the
 source are relative to `text/`.
