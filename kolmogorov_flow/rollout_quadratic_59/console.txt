@@ -1,0 +1,29 @@
+Refit reproduces saved operators to 2.15e-15; affine identity holds to 1.37e-16.
+Holdout: iteration 0 (Code 58 model) 0.433; best iteration 0, 0.433.
+    iteration    holdout_10step_state_error    training_loss
+    _________    __________________________    _____________
+
+        0                 0.43295                 337.13    
+
+                      method                       operator_RMSE    spectrum_RMSE    standard_Q_operator_driven    preserved_Q_operator_driven    standard_Q_state_model    preserved_Q_state_model    field_gap_closed_pct    spectrum_gap_closed_pct    persistence_Q
+    ___________________________________________    _____________    _____________    __________________________    ___________________________    ______________________    _______________________    ____________________    _______________________    _____________
+
+    "Quadratic OpInf, one-step (Code 58)"            0.023115          0.032231               0.44006                        0.44398                     0.42755                    0.43157                   54.135                   6.0033                0.39856   
+    "Quadratic, rollout-trained (0 iterations)"      0.023115          0.032231               0.44006                        0.44398                     0.42755                    0.43157                   54.135                   6.0033                0.39856   
+    "Frozen DMD"                                     0.025157           0.03429               0.54129                        0.54448                         NaN                        NaN                        0                        0                0.39856   
+    "Measured future operators (diagnostic)"                0        1.1215e-15                0.3543                        0.35915                         NaN                        NaN                      100                      100                0.39856   
+
+    steps    one_step_quadratic_state_Q    rollout_quadratic_state_Q    frozen_Q    measured_operator_Q    persistence_Q    projection_Q
+    _____    __________________________    _________________________    ________    ___________________    _____________    ____________
+
+      1               0.21297                       0.21297             0.19436            0.1917            0.091955         0.18372   
+      5               0.30637                       0.30637             0.28369           0.24308             0.23563         0.18968   
+     10               0.38028                       0.38028             0.39883           0.29633             0.31729          0.1922   
+     20               0.42755                       0.42755             0.54129            0.3543             0.39856         0.19829   
+
+    window_refit_vs_saved    affine_identity    future_input_difference    code58_reproduction    persistence_holdout_error
+    _____________________    _______________    _______________________    ___________________    _________________________
+
+         2.1504e-15            1.3707e-16                  0                        0                      0.29797         
+
+Code 59 finished (validation record only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/kolmogorov_high_rank_results/pidmd_shift/rank_sweep_36/selected_windows_37/coupling_42/window_audit_46/rollout_quadratic_59
