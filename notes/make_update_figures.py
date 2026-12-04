@@ -77,7 +77,9 @@ colors = colors[::-1]
 ax.barh(labels, values, color=colors, height=0.6, zorder=2)
 ax.set_ylim(-1.1, len(values) - 0.5)
 for yv, v in enumerate(values):
-    ax.text(v + 0.006 if abs(v + 0.006 - persistence) > 0.05 else v - 0.006, yv, f"{v:.3f}", ha="left" if abs(v + 0.006 - persistence) > 0.05 else "right", va="center", fontsize=9, color=TEXT)
+    inside = v < persistence
+    ax.text(v - 0.006 if inside else v + 0.006, yv, f"{v:.3f}", va="center",
+            ha="right" if inside else "left", fontsize=9, color=TEXT)
 ax.axvline(persistence, color=TEXT, ls="--", lw=1.2, zorder=3)
 ax.text(persistence + 0.005, -0.75, f"persistence {persistence:.3f}", fontsize=9,
         color=TEXT, va="center", ha="left")
