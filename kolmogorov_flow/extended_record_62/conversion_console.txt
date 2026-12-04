@@ -1,0 +1,6 @@
+>> convert_saved_to_bin(fullfile(dm,'diff_ext_run'),fullfile(dm,'diff_ext'),1501,fullfile(dm,'diff'))
+Wrote 3000 BIN files bin01501-bin04500; files with nonfinite values: 0
+Start state vs original bin01500 (omega): 3.50e-16
+Relative omega change: 1499->1500 (original) 2.650e-01 | 1500->1501 (seam) 2.629e-01 | 1501->1502 (new) 2.610e-01
+Count 3000, all sizes 1572872 bytes: 1
+Elapsed time is 19.485249 seconds.

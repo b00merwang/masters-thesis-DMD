@@ -1,0 +1,126 @@
+== input.dat + input_per.dat ==
+C A data file for diablo.  This is a generic, easy method of data
+C input, as long as you don't change the number of comment lines.
+C Note that the grid size is defined in the file grid_def.
+C  FLAVOR  FLAVORS FLAVORI VERSION  Bick,Gyre,Gyr2,Turb,Beta,NFlo/FKPP,NPZ,chmo,diff,NPZ2,BSTA/HD,PR
+   'Turb'  'diff'   'HD'    1.0        
+C   USE_MPI      USE_LES   (note, also change these flags in Makefile):
+    .TRUE.       .FALSE.               
+C Parameters:         NU,          LX,    LY,    LZ  With Bick/Gyr2, change x,z coord
+                     1D-3          6.2832      1     6.2832
+C Method:     NUM_PER_DIR, CREATE_NEW_FLOW
+                  3            .FALSE.        
+C Time March:  N_TIME_STEPS, DELTA_T, RESET_TIME, VARIABLE_DT, CFL, UPDATE_DT
+                 300000        0.002     .FALSE.     .FALSE.    0.5      1
+C I/O:         VERBOSITY, SAVE_FLOW_INT, SAVE_STATS_INT,  MOVIE
+                   2           100          100000       .FALSE. 
+C Here include 6*N_TH lines, see below for format
+C         CREATE_FLOW_TH(1)  Create new field or Read from DIABLO_TH.START
+               .TRUE.
+C         FILTER_TH(1)         FILTER_INT(1)     (If and how often to filter)
+             .TRUE.                 10 
+C         RI_TAU(1)      PR(1)       REACTION(1)
+             0.0         1D0           0.0
+C         CREATE_FLOW_TH(2)  Create new field or Read from DIABLO_TH.START
+               .TRUE.
+C         FILTER_TH(2)         FILTER_INT(2)     (If and how often to filter)
+               .TRUE.                10
+C         RI_TAU(2)      PR(2)       REACTION(2)
+             0.0         1D0       0.
+C         CREATE_FLOW_TH(3)  Create new field or Read from DIABLO_TH.START
+               .TRUE.
+C         FILTER_TH(3)         FILTER_INT(3)     (If and how often to filter)
+               .TRUE.                10
+C         RI_TAU(3)      PR(3)       REACTION(3)
+             0.0         1D0        0.
+
+
+C When including scalar advection, include 6 lines like the following for each scalar
+
+C         CREATE_FLOW_TH(1)  Create new field or Read from DIABLO_TH.START
+               .TRUE.
+C         FILTER_TH(1)         FILTER_INT(1)     (If and how often to filter)
+               .TRUE.                10
+C         RI_TAU(1)      PR(1)       BACKGROUND_TH(N)
+             0.0             1.0          .FALSE.
+
+C A data file for diablo.  This is a generic, easy method of data
+C input, as long as you don't change the number of comment lines.
+C Note that the grid size is defined in the file grid_def.
+C VERSION
+    1.0
+C TIME_AD_METH
+      1              
+C LES:   LES_MODEL_TYPE
+               2            
+C ICs:    IC_TYPE,    KICK
+              0       0.01
+C FLAGS:   TRUCK,    GUST,    
+           .FALSE.    .FALSE.   
+C BACKGROUND_GRAD(N): Include this and the next three lines for each scalar
+           .FALSE.          
+C BACTERIAL MOTILITY CHI(N), Uptake C0(N), Saturation velocity:
+            0.0                0.0          0.0 
+C BACKGROUND_GRAD(N): Include this and the next three lines for each scalar
+           .FALSE.          
+C BACTERIAL MOTILITY CHI(N), Uptake C0(N), Saturation velocity:
+            0.0                0.0          0.0 
+C BACKGROUND_GRAD(N): Include this and the next three lines for each scalar
+           .FALSE.          
+C BACTERIAL MOTILITY CHI(N), Uptake C0(N), Saturation velocity:
+            0.0                0.0          0.0 
+
+
+
+
+
+            0.001            0.0628         0.0
+
+
+
+
+
+C Description
+C For triply-periodic flows (NUM_PER_DIR=3):
+C IC_TYPE specifies the functional form for the initial velocity
+C KICK is a scale factor on the noise added when creating a new flow.
+C BACKGROUND_GRAD(N) specifies if the scalar should be considered as a perturbation to a linear background gradient. This is designed to allow simulations of stratified flows in the triply periodic flow geometry.
+== run.log head ==
+
+
+
+              ****** WELCOME TO DIABLO ******
+
+ Note that this code is distributed under the GNU General Public License.
+ No warranty is expressed or implied.
+
+
+
+ Fourier in X, Z, Y
+ Flavor of flow: Turb    Flavor of scalar: diff  
+ Grid size: NX = 256, NY =   1, NZ = 256.
+ Viscosity =    1.0000000000000000E-003
+ Scalar number:                     1
+ Ri=   0.0000000000000000      Pr=   1.0000000000000000     
+ Initializing FFTW package.
+ FFTW package initialized.
+ Blob center coordinate                  100                   88
+ Reading flow...
+ Reading flow from diablo.start                       
+Grid size: NX = 256, NY =   1, NZ = 256.
+ Time Step =                     0
+ READING FLOW
+ Done reading flow
+ ****Removing mean flow****
+ Saving to file diablo.saved.0000000  
+ Saving to file diablo.saved.0000100  
+ Saving to file diablo.saved.0000200  
+ Saving to file diablo.saved.0000300  
+...
+== run.log tail ==
+ Seconds per Iteration:    3.29033211E-02
+ Saving to file diablo.res            
+
+         ****** Hello world!  Have a nice day! ******
+
+save files: 3001
