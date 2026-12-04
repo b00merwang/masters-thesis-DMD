@@ -1,0 +1,11 @@
+method,operator_RMSE,spectrum_RMSE,relative_field_error,origins_beating_persistence,origins_beating_frozen_field
+State NN One-step: mean of 5 seeds,0.444501345323936,0.196381223117034,12.1857190098434,0,0
+State NN One-step: ensemble,0.40996585970421,0.185676189854225,0.232272601344135,8,8
+State NN Recursive-5: mean of 5 seeds,0.459110349011362,0.201868831681423,13.6134608104955,2,1
+State NN Recursive-5: ensemble,0.426731030726291,0.205400245178474,0.854116623219406,2,8
+Operator-history NN Recursive-5: ensemble (Code 10),0.428163918931676,0.196660545799967,1.34819869557864,3,6
+Frozen sliding-window DMD,0.448272465577252,0.221242843936712,2.65347587533131,2,0
+Fitting-mean operator,0.414723029699533,0.185764206307279,0.535621554778336,3,6
+Operators refitted from delay-5 state forecast (reference),4.22164598359248e-12,2.01412853031445e-12,0.0642407405279512,8,8
+Actual future operators (diagnostic),0,0,0.0642407405276321,8,8
+Field persistence,NaN,NaN,0.506719696243737,NaN,NaN

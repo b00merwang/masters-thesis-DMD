@@ -314,3 +314,32 @@ Fresh test (origins t = 30, 32, 34, 36; 59 steps; data from t = 29.42):
 - Refitting window operators from a linear delay-5 state forecast reproduces
   the measured operators to 3e-12: in this flow the operator sequence is
   exactly determined by a linear state forecast.
+
+## Code 18: confirmatory test of the state-conditioned One-step ensemble (`confirm_18`)
+
+Protocol `PROTOCOL_18_confirmatory.md`, committed (`20b7870`) before the
+script ran and before its data existed. Uses the Code 17 checkpoints
+unchanged; no training or selection. Code 17's fresh-test metrics were
+reproduced exactly; no forecast depends on data after its origin.
+
+Pre-declared criterion (both required): mean field error below persistence,
+and beating persistence at no fewer than 6 of 8 origins (t = 40, 42, …, 54;
+59 steps; data from t = 39.42). **Confirmed**: 0.232 against 0.507,
+8 of 8 origins.
+
+| Method | Operator RMSE | Spectral RMSE | Field error | Beats persistence |
+| --- | --- | --- | --- | --- |
+| Field persistence | – | – | 0.507 | – |
+| **State NN, One-step ensemble (primary)** | 0.410 | 0.186 | **0.232** | **8** |
+| State NN, R5 ensemble | 0.427 | 0.205 | 0.854 | 2 |
+| Operator-history NN, R5 ensemble (Code 10) | 0.428 | 0.197 | 1.35 | 3 |
+| Fitting-mean operator | 0.415 | 0.186 | 0.536 | 3 |
+| Frozen DMD | 0.448 | 0.221 | 2.65 | 2 |
+| Delay-5 state refit (reference) | 4e-12 | 2e-12 | 0.064 | 8 |
+
+- Over 59 steps the ensemble's operator and spectral errors match the
+  fitting-mean operator; its advantage is in the field. At 5 steps it is
+  ahead on all three (operator 0.094, spectral 0.070, field 0.0026, against
+  0.110, 0.087, 0.017 for frozen DMD).
+- Individual seeds still diverge (seed-mean field error 12.2); the result
+  holds for the five-seed ensemble only.
