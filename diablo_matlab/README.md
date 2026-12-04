@@ -165,3 +165,19 @@ files. Results on desktop MATLAB:
 
 Data generated with the port should therefore not be appended to the
 original record as if it were the same system.
+
+### Where the mismatch comes from (`bin_variant_check.m`, `bin_error_spectrum.m`)
+
+- Changing the source conventions does not close the gap: exact 1/k^2
+  damping makes it worse (2.4% per interval), exact pi and stage fractions
+  and a fresh streamfunction change nothing, viscosity ±10% changes little,
+  and forcing target ±5% makes it worse. The forced coefficient's magnitude
+  matches the record exactly (|omega|^2 = 2.5).
+- After one interval, 76% of the vorticity error energy is in the |k| ≈ 3
+  shell, which holds the forced (2,2) mode, against 50% of the vorticity
+  energy there; the rest is mostly at |k| > 8.
+- The supplied `periodic.f` contains commented-out alternatives (random-phase
+  additive forcing and band forcing at 3 < |k| ≤ 5). The concentration of
+  error at the forcing scale suggests the 2015 BIN record may have been
+  produced with a different forcing version than the supplied source. This
+  is unconfirmed; it needs the original run settings.
