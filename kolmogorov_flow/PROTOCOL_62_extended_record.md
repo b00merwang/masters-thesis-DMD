@@ -28,3 +28,16 @@ bin01501–bin04500.
 The conversion to BIN is checked against the original files: the same
 conversion applied to the Fortran state at bin01500 must reproduce the
 original bin01500.
+
+## Outcome (recorded after generation)
+
+Run finished 2026-12-04: 3000 saves (steps 100–300000), normal exit, no
+errors. Converted with `diablo_matlab/convert_saved_to_bin.m` from the
+stored CU1, COm, CU3 coefficients. Console and run log:
+`extended_record_62/`.
+
+- Start state vs original bin01500: 3.5e-16 (conversion check passed).
+- Seam: relative omega change 1500→1501 is 0.263, against 0.265 for the
+  original 1499→1500 and 0.261 for 1501→1502 (no jump).
+- 3000 files, all 1,572,872 bytes, none with nonfinite values. Nothing else
+  was computed from bin03601–bin04500.
