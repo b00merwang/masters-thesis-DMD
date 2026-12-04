@@ -1,0 +1,5 @@
+method,selection_score_20
+"Hankel-DMD, rank 2",2073.72174485921
+"Frozen sliding-window DMD",2466.34704544021
+"One-step NN: mean of 5 seeds",704.992631674976
+"Recursive-5 NN: mean of 5 seeds",764.032815376054

@@ -80,3 +80,50 @@ disambiguation optimization*, Proceedings of the Royal Society A 478(2260),
 LANDO is a nonlinear kernel-regression alternative. Code 11 does not use it.
 
 BibTeX entries are in `hankel_lando_references.bib`.
+
+# Code 12: Hankel-DMD on the operator sequence
+
+`kinematic_irrational_long_12_operator_hankel.m` forecasts the original
+sliding-window operators, not the POD states. It reads the saved Code 2, 8
+and 9 results, trains no NN, scores no test data and supplies no frequency
+or time value. Outputs go to `hankel_12`.
+
+- Each history stacks vec(Atilde) for the 25 most recent operators, the
+  Code 8 observation budget. Fitting pairs end at operator 434 (snapshot
+  439, t = 8.76): 409 pairs, 100-by-409 Hankel matrix, no mean subtraction.
+- Ranks 2, 5, 10, 15, 20, 30, 50 and 100 were declared before fitting.
+  Selection uses the Code 8 combined standardized operator/state score over
+  20 autonomous steps from origins 439, 449 and 460; the lower rank wins
+  ties. Full 42-, 32- and 21-step rollouts are reported for every rank.
+- Controls: frozen DMD (reproduces Code 9 to 4e-16), the fitting-mean
+  operator, field persistence, the measured future operators (diagnostic)
+  and operators recomputed from a Code 11-style delay-5 state forecast
+  (diagnostic; it forecasts states, not operators). NN results are imported
+  from Codes 8 and 9 with their original labels. Rolling one-step forecasts
+  from observed histories are reported separately.
+- Spectral errors compare eig(predicted Atilde_k) with eig(reference
+  Atilde_k). Eigenvalues of the history map K are saved but never scored.
+
+Run in MATLAB R2026b Update 1 (desktop) on 2026-12-03. All checks passed:
+independent solve difference 9.2e-16, future-input and first-step
+differences zero, Code 9 frozen difference 3.9e-16. An independent Python
+implementation reproduces the candidate, rolling and per-entry tables.
+
+Findings, validation data only:
+
+- The operator-history matrix has no low-rank structure: sigma_2/sigma_1 =
+  0.21, numerical rank 100, and 99% energy needs rank 28. Even rank 100
+  leaves 7.5% one-step fitting error, so the operator history does not
+  evolve linearly at delay 25.
+- Rank 2 was selected (score 2074; frozen DMD 2466; NN seed means 705 and
+  764 under the same rule). Its full-rollout operator RMSE 0.391 and
+  spectral RMSE 0.204 match the fitting-mean operator (0.389, 0.204); its
+  field error 0.499 is worse than persistence (0.428) and the NNs
+  (0.33-0.41). Field error varies non-monotonically across ranks
+  (0.36-0.71).
+- The error is dominated by entry A12 (validation standard deviation
+  0.85), which spikes where windows are ill-conditioned.
+- Operators recomputed from the delay-5 state forecast match the reference
+  operators to 1.7e-11. The operator sequence is therefore fully determined
+  by a five-dimensional linear latent state, but it is a nonlinear function
+  of that state, so a linear model in operator coordinates cannot forecast it.
