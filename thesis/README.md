@@ -18,11 +18,11 @@ linked to Overleaf automatically.
 Compile from `text/` with `latexmk -pdf main.tex`. Figure paths in the
 source are relative to `text/`.
 
-Known issues in the 2026-12-03 snapshot:
+Notes:
 
-- Three figure files are empty (0 bytes) and are not yet referenced:
+- Three figure files exported empty (0 bytes) were removed:
   `kolmogorov_flow_32_momentum_audit__figure_01.pdf`,
   `kolmogorov_flow_33_shift_pidmd__figure_02.pdf`,
-  `kolmogorov_flow_37_selected_windows__figure_01.pdf`.
-- `\nocite{*}` prints every entry in `references.bib`, including ones the
-  text does not cite.
+  `kolmogorov_flow_37_selected_windows__figure_01.pdf`. Regenerate them from
+  the saved Code 32, 33 and 37 results if the thesis needs them.
+- The bibliography lists only cited entries (`\nocite{*}` removed).
