@@ -209,7 +209,7 @@ Fortran.
 
 **The MATLAB port reproduces the compiled code0 Fortran to machine
 precision, and code0 itself does not reproduce the 2015 BIN record.** The
-port-generated record (Codes 62–65, since removed) was therefore exactly what code0 produces; the
+earlier port-generated record (since removed) was therefore exactly what code0 produces; the
 original record came from a different code version or settings.
 
 ### The commented-out random-phase forcing reproduces the record (`build_randphase.sh`)
@@ -231,5 +231,5 @@ The error stays near 3e-4 instead of growing, and the forced-mode phase
 error drops below 1e-3 rad. **The 2015 record was almost certainly produced
 with the random-phase forcing**, not the rescaling active in code0. The
 remaining 3e-4 is consistent with different random-number streams or
-compilers. The port record (Codes 62–65) is code0's rescaling flow, a
-different forcing.
+compilers. The earlier port-generated record used code0's rescaling forcing
+and has been removed.

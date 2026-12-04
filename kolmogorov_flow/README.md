@@ -358,11 +358,12 @@ snapshots before 280, scored on the Code 58 holdout. Errors stay between
 (0.434). State persistence is 0.298 throughout. More data helps the
 quadratic model a little, with no sign it would reach persistence soon.
 
-## Codes 62–65: removed
+## Earlier Codes 62–65: removed and renumbered
 
-Codes 62–65 generated a record with the MATLAB Diablo port and trained and
-tested on it. That record used code0's active forcing (rescaling of the (2,2)
+The first Codes 62–65 generated a record with the MATLAB Diablo port and
+trained and tested on it. That record used code0's active forcing (rescaling of the (2,2)
 mode), which is not the random-phase forcing that produced the original BIN
 files (see `diablo_matlab/README.md`), so the scripts, protocols and results
 were removed on 2026-12-04. They remain in the git history (last at
-`4dc1a97`). The extension of the original record is in Protocol 66.
+`4dc1a97`). Codes 62–65 now refer to the Fortran extension of the original
+record (Protocol 62).

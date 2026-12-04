@@ -1,6 +1,8 @@
-# Code 66 protocol: extending the original Kolmogorov record with the Fortran
+# Code 62 protocol: extending the original Kolmogorov record with the Fortran
 
-Written and committed before any extension snapshot was generated.
+Written and committed before any extension snapshot was generated
+(first committed as Protocol 66, `8a2d049`; renumbered to 62 when the
+earlier Codes 62–65 were removed).
 
 ## Generation
 
