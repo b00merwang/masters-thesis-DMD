@@ -146,3 +146,22 @@ Diablo was written by Thomas Bewley and John Taylor. Wenbo Tang supplied the
 2-D vorticity/streamfunction modifications. The original source states
 GPL-2.0-or-later. That license and the relevant original sources are retained
 in this package. The MATLAB translation was generated with ChatGPT Edu.
+
+## Check against the existing BIN record (Dec 2026)
+
+`bin_stride_check.m`, `bin_mismatch_check.m` and `bin_dt_check.m` start the
+port from existing BIN files (bin01496–bin01500) and compare with the next
+files. Results on desktop MATLAB:
+
+- The best match is always **100 steps of dt = 0.002** (0.2 time units) between
+  consecutive BIN files, measured from the data rather than assumed.
+- The match is not exact: relative vorticity error about 1% after one
+  interval, growing to 2.8%, 5.1% and 7.8% after two to four intervals.
+- Two port runs started 1e-10 apart stay within about 1.3e-10 over four
+  intervals, and dt = 0.001 or 0.0005 gives the same 0.95% error. So the gap
+  is neither chaos, start-up, nor time-step error: the port with case1
+  settings evolves slightly differently from the solver that wrote the BIN
+  record.
+
+Data generated with the port should therefore not be appended to the
+original record as if it were the same system.
