@@ -358,87 +358,11 @@ snapshots before 280, scored on the Code 58 holdout. Errors stay between
 (0.434). State persistence is 0.298 throughout. More data helps the
 quadratic model a little, with no sign it would reach persistence soon.
 
-## Code 63: preparation of the port-generated record (`port_record_63`)
+## Codes 62–65: removed
 
-Protocol `PROTOCOL_63_port_prepare.md`. Port files 101–2100 (analysis
-snapshots 1–2000): fitting 1–1600, validation 1601–2000; files 2101–3000
-untouched. Same construction as Codes 1, 30, 36, 37 and 46 (uncentered
-velocity, Fourier/POD along dimension 2, real rank 50, exact piDMD on
-50-pair windows). The case file is
-`drive_mirror/port_record_63/window_050.mat` (C layout as Code 46).
-
-The run saved all outputs, then stopped on a display line (transposing a
-table); the line was fixed and the saved tables were read without rerunning.
-
-- Rank 50 captures 95.3% of fitting energy and 94.8% on validation; five
-  wavenumber blocks (k = 0–4 with 4, 7, 7, 6, 3 POD modes); window
-  conditions at most 97; all structure checks at 1e-16.
-- Validation baselines over 20 origins (1600, 1620, …, 1980), 20 steps:
-
-| Steps | Frozen DMD | Measured operators | Persistence | Projection floor |
-| --- | --- | --- | --- | --- |
-| 1 | 0.244 | 0.238 | 0.119 | 0.230 |
-| 5 | 0.389 | 0.289 | 0.332 | 0.230 |
-| 10 | 0.657 | 0.350 | 0.507 | 0.230 |
-| 20 | 1.477 | 0.419 | 0.726 | 0.229 |
-
-Unlike the original record (measured operators 0.354 against persistence
-0.399), the measured future operators here beat persistence by a wide
-margin at 20 steps (0.419 against 0.726), so operator forecasting has
-real room on this record.
-
-## Code 64: operator forecasters on the port record (`port_forecasters_64`)
-
-Protocol `PROTOCOL_64_port_forecasters.md`. Code 58's methods, re-selected
-on a holdout inside the port fitting record (fit ≤ 1400, 20-step state
-error from origins 1400–1580); validation origins 1600–1980 (20 origins,
-20 steps) scored once. Identity and refit checks at 1e-16. The selection
-table header says "10step" (inherited name); the holdout used 20 steps.
-
-| Method (20 steps) | Spectral RMSE | Field, operator-driven | Gap closed | Beats persistence |
-| --- | --- | --- | --- | --- |
-| Frozen DMD | 0.0407 | 1.477 | 0% | 3 / 20 |
-| Innovation zero | 0.0513 | 1.455 | 2% | 6 / 20 |
-| Linear delay (d = 2, λ = 0.1) | 0.0366 | **0.605** | 82% | **18 / 20** |
-| Quadratic (λ₁ = 1, λ₂ = 1e3) | 0.0388 | 0.655 | 78% | 15 / 20 |
-| NN state step (kept at persistence) | 0.0578 | 0.656 | 78% | 17 / 20 |
-| Measured future operators | 0 | 0.419 | 100% | 20 / 20 |
-| Persistence | – | 0.726 | – | – |
-
-- First Kolmogorov operator forecasts that beat persistence on average
-  (validation). The linear delay model is best on field and spectrum.
-- Several quadratic settings diverged on the holdout; the selected one did
-  not.
-- Forecasts driven by the refitted operators are better than the state
-  models' own forecasts (0.605 against 0.662 for the linear model).
-
-## Code 65: untouched test on the port record (`port_test_65`)
-
-Protocol `PROTOCOL_65_port_test.md` (`d308d8c`), committed before any test
-file was read. Code 64 fits unchanged; port files 2101–3000; 45 origins,
-20 steps; run once. Projection reproduces Code 63 at the boundary to 6e-16;
-no forecast uses data after its origin.
-
-Pre-declared criterion for the linear delay model (both required): mean
-field error below persistence **and** wins at ≥ 30 of 45 origins.
-**Not confirmed:** 0.680 against 0.730 (mean below persistence) but only
-27 of 45 wins.
-
-| Method (20 steps) | Spectral RMSE | Field, operator-driven | Beats persistence |
-| --- | --- | --- | --- |
-| Linear delay (primary) | 0.0367 | 0.680 | 27 / 45 |
-| Quadratic | 0.0395 | 0.730 | 19 / 45 |
-| NN state step (kept at persistence) | 0.0552 | 0.674 | 32 / 45 |
-| Innovation zero | 0.0491 | 1.102 | 11 / 45 |
-| Frozen DMD | 0.0402 | 1.157 | 9 / 45 |
-| Measured future operators | 0 | 0.459 | 44 / 45 |
-| Persistence | – | 0.730 | – |
-
-- The validation gain shrank on untouched data (linear: 0.605 → 0.680;
-  persistence 0.726 → 0.730) but did not disappear: the mean stays below
-  persistence, and the linear model keeps the best spectral error.
-- The NN arm (which never moved from POD-state persistence as its next-state
-  guess) met both thresholds, 0.674 and 32 of 45, but it was not the
-  pre-declared primary, so this is a secondary observation.
-- Measured future operators reach 0.459, so most of the possible gain
-  (0.730 → 0.459) remains uncaptured.
+Codes 62–65 generated a record with the MATLAB Diablo port and trained and
+tested on it. That record used code0's active forcing (rescaling of the (2,2)
+mode), which is not the random-phase forcing that produced the original BIN
+files (see `diablo_matlab/README.md`), so the scripts, protocols and results
+were removed on 2026-12-04. They remain in the git history (last at
+`4dc1a97`). The extension of the original record is in Protocol 66.
