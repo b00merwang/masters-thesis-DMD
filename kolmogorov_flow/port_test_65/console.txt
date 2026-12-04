@@ -1,0 +1,30 @@
+Projecting test snapshots 2001-2900 (files 2101-3000)...
+    linear_field_error    persistence_field_error    origins_beating_persistence    n_origins    mean_below_persistence    at_least_30_of_45    confirmed
+    __________________    _______________________    ___________________________    _________    ______________________    _________________    _________
+
+         0.68018                  0.72977                        27                    45                true                    false            false  
+
+                        method                         operator_RMSE    spectrum_RMSE    standard_Q_operator_driven    origins_beating_persistence    standard_Q_state_model    state_model_origins_beating_persistence    persistence_Q
+    _______________________________________________    _____________    _____________    __________________________    ___________________________    ______________________    _______________________________________    _____________
+
+    "Linear delay (d = 2, lambda = 0.1) [primary]"       0.035951         0.036681                0.68018                          27                        0.71029                               23                         0.72977   
+    "Quadratic OpInf (lambda1 = 1, lambda2 = 1000)"      0.038246         0.039542                 0.7304                          19                        0.81456                               13                         0.72977   
+    "NN state step, ensemble of 5"                       0.043677         0.055178                0.67362                          32                        0.70929                               43                         0.72977   
+    "Innovation zero (e = 0)"                            0.038707         0.049097                 1.1016                          11                          1.102                               11                         0.72977   
+    "Frozen DMD"                                         0.040071         0.040172                  1.157                           9                            NaN                              NaN                         0.72977   
+    "Measured future operators (diagnostic)"                    0                0                0.45898                          44                            NaN                              NaN                         0.72977   
+
+    steps    linear_Q    quadratic_Q    nn_state_step_Q    innovation_zero_Q    frozen_Q    measured_operator_Q    persistence_Q    projection_Q
+    _____    ________    ___________    _______________    _________________    ________    ___________________    _____________    ____________
+
+      1      0.24458       0.24695          0.24669             0.24895         0.24908           0.24357             0.12498         0.23377   
+      5      0.33289       0.35557          0.34795             0.39333         0.39534           0.30081             0.34003         0.23295   
+     10       0.4751       0.51082          0.48572             0.64311         0.65301           0.36967             0.51349         0.23283   
+     20      0.68018        0.7304          0.67362              1.1016           1.157           0.45898             0.72977         0.23194   
+
+    projection_vs_code63    future_input_difference
+    ____________________    _______________________
+
+         5.5582e-16                    0           
+
+Code 65 finished (untouched test, run once). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/port_record_63/test_65

@@ -411,3 +411,34 @@ table header says "10step" (inherited name); the holdout used 20 steps.
   not.
 - Forecasts driven by the refitted operators are better than the state
   models' own forecasts (0.605 against 0.662 for the linear model).
+
+## Code 65: untouched test on the port record (`port_test_65`)
+
+Protocol `PROTOCOL_65_port_test.md` (`d308d8c`), committed before any test
+file was read. Code 64 fits unchanged; port files 2101–3000; 45 origins,
+20 steps; run once. Projection reproduces Code 63 at the boundary to 6e-16;
+no forecast uses data after its origin.
+
+Pre-declared criterion for the linear delay model (both required): mean
+field error below persistence **and** wins at ≥ 30 of 45 origins.
+**Not confirmed:** 0.680 against 0.730 (mean below persistence) but only
+27 of 45 wins.
+
+| Method (20 steps) | Spectral RMSE | Field, operator-driven | Beats persistence |
+| --- | --- | --- | --- |
+| Linear delay (primary) | 0.0367 | 0.680 | 27 / 45 |
+| Quadratic | 0.0395 | 0.730 | 19 / 45 |
+| NN state step (kept at persistence) | 0.0552 | 0.674 | 32 / 45 |
+| Innovation zero | 0.0491 | 1.102 | 11 / 45 |
+| Frozen DMD | 0.0402 | 1.157 | 9 / 45 |
+| Measured future operators | 0 | 0.459 | 44 / 45 |
+| Persistence | – | 0.730 | – |
+
+- The validation gain shrank on untouched data (linear: 0.605 → 0.680;
+  persistence 0.726 → 0.730) but did not disappear: the mean stays below
+  persistence, and the linear model keeps the best spectral error.
+- The NN arm (which never moved from POD-state persistence as its next-state
+  guess) met both thresholds, 0.674 and 32 of 45, but it was not the
+  pre-declared primary, so this is a secondary observation.
+- Measured future operators reach 0.459, so most of the possible gain
+  (0.730 → 0.459) remains uncaptured.
