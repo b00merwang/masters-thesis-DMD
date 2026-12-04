@@ -38,3 +38,7 @@ size and that each file reads as finite numbers.
   streamfunction from vorticity, the same restart operation as at file 0.
   Files 1102 onward are in `diff_port/part2/bin`. The restart point lies in
   the fitting block. Later runs use `caffeinate -i` to prevent idle sleep.
+- 11:35 (approx.): the resumed run finished. Files 1–3000 are contiguous
+  (1–1101 in `diff_port/bin`, 1102–3000 in `diff_port/part2/bin`), all
+  1,572,872 bytes and all finite. No other look at the data has been taken.
+  Consoles and the part-2 snapshot list are in `kolmogorov_flow/port_record_62`.
