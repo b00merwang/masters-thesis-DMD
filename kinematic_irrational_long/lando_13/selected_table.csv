@@ -1,0 +1,2 @@
+kernel,parameter,nu,dictionary_size,fit_relative_error,gram_condition,selection_score_20,operator_RMSE,spectrum_RMSE,relative_field_error
+gaussian,2.88120304918145,0.1,97,0.710100213529895,2052.25774780445,4162.39475339696,0.43888468079451,0.208315773329235,0.587026203330937
