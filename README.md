@@ -28,7 +28,7 @@ See the [delay-baseline instructions and papers](kinematic_irrational_long/READM
 
 ## Running the experiments
 
-In MATLAB, set **Current Folder** to the experiment folder before running a script. Most early scripts use relative filenames and write outputs under the Current Folder. Later Kolmogorov scripts look under `/MATLAB Drive/kolmogorov_high_rank_results` and provide file-selection dialogs when saved inputs are elsewhere.
+In MATLAB, set **Current Folder** to the experiment folder before running a script. Most early scripts use relative filenames and write outputs under the Current Folder. Later Kolmogorov scripts look under `/MATLAB Drive/kolmogorov_high_rank_results` and provide file-selection dialogs when saved inputs are elsewhere. On desktop MATLAB, run `setenv('THESIS_DRIVE_ROOT','/Users/<you>/MATLAB-Drive')` first so those scripts and Code 1's BIN reader use the synced MATLAB Drive folder instead (see `thesis_drive_root.m`).
 
 For example, starting from the repository root:
 

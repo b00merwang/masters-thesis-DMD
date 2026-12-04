@@ -197,8 +197,8 @@ end
 
 function path=locate11(name,folder)
 candidates={fullfile(folder,name),fullfile(pwd,name), ...
-    fullfile('/MATLAB Drive','kinematic_irrational_long',name), ...
-    fullfile('/MATLAB Drive',name)};
+    fullfile(thesis_drive_root(),'kinematic_irrational_long',name), ...
+    fullfile(thesis_drive_root(),name)};
 path='';
 for k=1:numel(candidates)
     if isfile(candidates{k}), path=candidates{k}; return; end

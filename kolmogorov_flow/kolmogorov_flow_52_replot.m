@@ -1,7 +1,7 @@
 % Code 52 replot: saved tables only. No fitting or forecasts are rerun.
 clear; clc;
 base=pwd;
-if isfolder('/MATLAB Drive'), base='/MATLAB Drive'; end
+if isfolder(thesis_drive_root()), base=thesis_drive_root(); end
 source=fullfile(base,'kolmogorov_high_rank_results','pidmd_shift', ...
     'rank_sweep_36','selected_windows_37','coupling_42', ...
     'window_audit_46','soft_shift_52','soft_shift_comparison.mat');
@@ -14,8 +14,8 @@ fprintf('Code 52 replot finished. Saved numerical results were not changed.\n');
 
 function report=plotSaved52(folder,cfg,F,S,O,B)
 % Write vector PDFs using file I/O only. No MATLAB graphics objects.
-if isfolder('/MATLAB Drive')
-    folder=fullfile('/MATLAB Drive','Code52_Overleaf_Figures');
+if isfolder(thesis_drive_root())
+    folder=fullfile(thesis_drive_root(),'Code52_Overleaf_Figures');
 else
     folder=fullfile(folder,'Code52_Overleaf_Figures');
 end

@@ -4,7 +4,7 @@
 clear; clc;
 make_plots=true;
 base=pwd;
-if isfolder('/MATLAB Drive'), base='/MATLAB Drive'; end
+if isfolder(thesis_drive_root()), base=thesis_drive_root(); end
 file44=fullfile(base,'kolmogorov_high_rank_results','pidmd_shift', ...
     'rank_sweep_36','selected_windows_37','coupling_42','nn_44','neural_comparison.mat');
 file44=locateFile(file44,'Select neural_comparison.mat from Code 44');
