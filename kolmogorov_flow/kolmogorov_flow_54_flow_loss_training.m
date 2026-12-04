@@ -10,7 +10,7 @@ end
 clc;
 allow_training=false; % Completed-run recovery first. No automatic refitting.
 assert(exist('lbfgsupdate','file')~=0,'Deep Learning Toolbox lbfgsupdate is required.');
-base=pwd; if isfolder('/MATLAB Drive'), base='/MATLAB Drive'; end
+base=pwd; if isfolder(thesis_drive_root()), base=thesis_drive_root(); end
 root=fullfile(base,'kolmogorov_high_rank_results','pidmd_shift', ...
     'rank_sweep_36','selected_windows_37','coupling_42');
 source=fullfile(root,'flow_loss_53','flow_loss_prepared.mat');
@@ -402,7 +402,7 @@ end
 
 function exportPDFs(out,cfg,T,H,O)
 folder=fullfile(fileparts(out),'Code54_Overleaf_Figures');
-if isfolder('/MATLAB Drive'), folder='/MATLAB Drive/Code54_Overleaf_Figures'; end
+if isfolder(thesis_drive_root()), folder=fullfile(thesis_drive_root(),'Code54_Overleaf_Figures'); end
 if ~isfolder(folder), mkdir(folder); end
 names=cell(4,1);
 for j=1:4, names{j}=sprintf('kolmogorov_flow_54_flow_loss__figure_%02d.pdf',j); end

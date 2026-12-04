@@ -30,7 +30,12 @@ and does not by itself establish momentum conservation.
 
 These paths are relative to
 `kolmogorov_high_rank_results/pidmd_shift/rank_sweep_36/selected_windows_37/coupling_42`.
-The scripts default to MATLAB Drive. Most earlier scripts provide file-selection
+The scripts default to MATLAB Drive. On desktop MATLAB, point them at the
+synced copy with `setenv('THESIS_DRIVE_ROOT','/Users/<you>/MATLAB-Drive')`
+before running; `thesis_drive_root.m` in this folder returns that location,
+or `/MATLAB Drive` when the variable is unset. Saved source stamps record
+file sizes and dates, so a sync that changes file dates can trigger the
+scripts' cache checks. Most earlier scripts provide file-selection
 dialogs for missing inputs. Codes 53 and 54 require the saved paths listed in their headers.
 Keep the result directories together. Training uses
 Deep Learning Toolbox's `lbfgsupdate` and `lbfgsState`.
@@ -212,5 +217,7 @@ The original 10% field-improvement target with three origin wins was not met
 by this improvement battery. Code 52's selected soft-shift fit gave a smaller
 pooled validation field error (0.39177), but only about 1.7% below persistence
 and one origin win. No new grid is added. Code 55 has independent source,
-indexing and PDF-layout checks. Execution against the user's saved MATLAB
-tables remains to be confirmed.
+indexing and PDF-layout checks. It has since run against the user's saved
+MATLAB tables: `summary_55` holds its consolidated MAT file, CSV tables and
+verification table (maximum saved-value error 2.5e-17 to 1.9e-14 across
+Codes 50–54).

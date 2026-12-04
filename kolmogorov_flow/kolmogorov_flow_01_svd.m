@@ -1,6 +1,6 @@
 clear; clc; close all;
 
-data_folder = '/MATLAB Drive/diff';
+data_folder = fullfile(thesis_drive_root(),'diff');
 snapshot_file = 'kolmogorov_velocity_snapshots.mat';
 
 k = 256;

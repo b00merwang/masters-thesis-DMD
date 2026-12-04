@@ -3,7 +3,7 @@
 clear; clc;
 make_plots=true;
 base=pwd;
-if isfolder('/MATLAB Drive'), base='/MATLAB Drive'; end
+if isfolder(thesis_drive_root()), base=thesis_drive_root(); end
 file49=fullfile(base,'kolmogorov_high_rank_results','pidmd_shift', ...
     'rank_sweep_36','selected_windows_37','coupling_42','window_audit_46', ...
     'nn_49','recursive_window_comparison.mat');
