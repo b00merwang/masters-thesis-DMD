@@ -181,3 +181,33 @@ original record as if it were the same system.
   error at the forcing scale suggests the 2015 BIN record may have been
   produced with a different forcing version than the supplied source. This
   is unconfirmed; it needs the original run settings.
+
+## Compiled Fortran check (Dec 4, 2026; `fortran_check/`)
+
+code0 was compiled and run on the Mac to test the port against the real
+Fortran.
+
+- **Toolchain:** gfortran 16.2 (conda-forge, env `diablo`) and FFTW 2.1.5
+  built from source (`build_fftw2.sh`; `--build=arm-apple-darwin` because the
+  2003 config scripts predate Apple Silicon). Flags `-fdefault-integer-8`
+  match the original `ifort -i8`.
+- **Build-copy edits only** (`build_code0.sh`; originals unchanged): Intel
+  extensions gfortran rejects. `open(...,name=)` becomes `file=` in a debug
+  write every 10^7 steps. Two `IF (0)` (dead blocks; Intel treats 0 as false)
+  and `IF (FLAVRS.eq.'BSTA')` (an undeclared typo in passive-scalar set-up)
+  become `.FALSE.`. None touch the flow equations.
+- **Run:** case1 inputs with N_TIME_STEPS = 400 and SAVE_FLOW_INT = 100,
+  started from bin01496 written as `diablo.start` (round trip exact),
+  12.8 s.
+
+| Intervals from bin01496 | Fortran vs record | Port vs record | Fortran vs port |
+| --- | --- | --- | --- |
+| 1 | 1.15e-2 | 1.15e-2 | 7.7e-16 |
+| 2 | 2.82e-2 | 2.82e-2 | 9.8e-16 |
+| 3 | 5.14e-2 | 5.14e-2 | 1.1e-15 |
+| 4 | 7.89e-2 | 7.89e-2 | 1.2e-15 |
+
+**The MATLAB port reproduces the compiled code0 Fortran to machine
+precision, and code0 itself does not reproduce the 2015 BIN record.** The
+port record of Code 62 is therefore exactly what code0 produces; the
+original record came from a different code version or settings.

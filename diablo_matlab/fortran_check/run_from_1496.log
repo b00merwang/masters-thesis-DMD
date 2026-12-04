@@ -1,0 +1,37 @@
+
+
+
+              ****** WELCOME TO DIABLO ******
+
+ Note that this code is distributed under the GNU General Public License.
+ No warranty is expressed or implied.
+
+
+
+ Fourier in X, Z, Y
+ Flavor of flow: Turb    Flavor of scalar: diff  
+ Grid size: NX = 256, NY =   1, NZ = 256.
+ Viscosity =    1.0000000000000000E-003
+ Scalar number:                     1
+ Ri=   0.0000000000000000      Pr=   1.0000000000000000     
+ Initializing FFTW package.
+ FFTW package initialized.
+ Blob center coordinate                  100                   88
+ Reading flow...
+ Reading flow from diablo.start                       
+Grid size: NX = 256, NY =   1, NZ = 256.
+ Time Step =                     0
+ READING FLOW
+ Done reading flow
+ ****Removing mean flow****
+ Saving to file diablo.saved.0000000  
+ Saving to file diablo.saved.0000100  
+ Saving to file diablo.saved.0000200  
+ Saving to file diablo.saved.0000300  
+ Saving to file diablo.saved.0000400  
+ Elapsed Time (sec):    12.7617188    
+ Seconds per Iteration:    3.19042951E-02
+ Saving to file diablo.res            
+
+         ****** Hello world!  Have a nice day! ******
+
