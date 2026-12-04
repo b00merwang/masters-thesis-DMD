@@ -1,0 +1,45 @@
+
+r =
+
+     1
+
+
+training_singular_value =
+
+   34.7949
+
+
+n_train =
+
+   232
+
+
+n_test =
+
+    59
+
+
+window_duration =
+
+    0.2000
+
+
+training_cutoff_time =
+
+    4.8200
+
+
+max_difference =
+
+   7.7716e-16
+
+
+max_training_fit_error =
+
+    0.0110
+
+
+period_error =
+
+   8.8818e-16
+

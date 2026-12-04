@@ -1,0 +1,87 @@
+
+r =
+
+     1
+
+
+training_singular_value =
+
+   34.7949
+
+
+n_train =
+
+   232
+
+
+n_test =
+
+    59
+
+
+window_duration =
+
+    0.2000
+
+
+training_cutoff_time =
+
+    4.8200
+
+
+max_difference =
+
+   7.7716e-16
+
+
+max_training_fit_error =
+
+    0.0110
+
+
+period_error =
+
+   8.8818e-16
+
+
+n_fit =
+
+   165
+
+
+n_validation =
+
+    42
+
+Training neural network...
+Training complete.
+
+RMSE_NN =
+
+   6.4684e-05
+
+
+RMSE_persistence =
+
+    0.0272
+
+
+max_error_NN =
+
+   1.5757e-04
+
+
+max_error_persistence =
+
+    0.0502
+
+
+RMSE_NN_no_overlap =
+
+   6.7020e-05
+
+
+RMSE_persistence_no_overlap =
+
+    0.0297
+
