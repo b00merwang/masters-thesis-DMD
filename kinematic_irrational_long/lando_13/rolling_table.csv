@@ -1,0 +1,4 @@
+method,operator_RMSE,spectrum_RMSE,relative_field_error
+"LANDO, Gaussian sigma 2.88, nu 1e-01",0.376936446221412,0.170861445718407,0.0348518265146924
+"Previous operator",0.489120848734375,0.178388722330176,0.00435799966545915
+"Field persistence",NaN,NaN,0.0422297966519874

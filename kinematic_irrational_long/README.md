@@ -127,3 +127,47 @@ Findings, validation data only:
   operators to 1.7e-11. The operator sequence is therefore fully determined
   by a five-dimensional linear latent state, but it is a nonlinear function
   of that state, so a linear model in operator coordinates cannot forecast it.
+
+# Code 13: LANDO on the operator sequence
+
+`kinematic_irrational_long_13_operator_lando.m` fits LANDO kernel models
+(Baddoo et al. 2022, doi:10.1098/rspa.2021.0830) that map the standardized
+history of 25 operators to the next operator, then forecasts by feeding
+predictions back. It is an independent implementation of the authors'
+batch algorithm (ALD dictionary with Cholesky updates, per-feature
+rescaling, shuffled samples, pinv least squares at tolerance 1e-10); the
+authors' repository has no licence file, so their code is not copied.
+Outputs go to `lando_13`. No NN training, test scoring or frequency input.
+
+- Inputs are standardized with the Code 8 fitting scales. Only the next
+  operator is learned; the rest of the next history is a known shift.
+- Grid declared from fitting data alone (dictionary size and conditioning)
+  before any validation forecast: Gaussian kernels at 0.5, 1 and 2 times the
+  median rescaled history distance with nu = 1e-4, 1e-2, 1e-1; a quadratic
+  kernel 1 + x'y + 0.1(x'y)^2 with nu = 1e-2, 1e-1; and a linear kernel.
+- Selection uses the Code 8 20-step score; the smaller dictionary wins ties.
+  Controls and imported NN and Code 12 results match Code 12.
+- LANDO's local linear operator is not computed; its Jacobian is a
+  different object from the 2-by-2 window operators.
+
+Run in MATLAB R2026b Update 1 (desktop) on 2026-12-03. All checks passed
+(independent lsqminnorm fit difference 3.1e-14, future-input and first-step
+differences zero, Code 9 frozen difference 3.9e-16). An independent Python
+implementation reproduces the selected model (dictionary 97, score 4162.4)
+and its full-rollout metrics.
+
+Findings, validation data only:
+
+- No LANDO candidate beats frozen DMD under the selection rule: the best
+  score is 4162 (Gaussian, sigma = 2.88, nu = 0.1) against 2466 for frozen
+  DMD and 705-764 for the NN seed means. Under the Code 8 convention, where
+  the frozen policy stays eligible, frozen DMD would be retained.
+- Small thresholds fit the training pairs closely (fitting error down to
+  2.8%) but diverge when forecasts are fed back (field errors 1.7 to
+  5.1e4). Both quadratic models diverge to non-finite values.
+- The selected model's full-rollout errors (operator 0.439, spectrum 0.208,
+  field 0.587) are worse than the fitting-mean operator and Code 12.
+- From observed histories, one-step operator RMSE improves from 0.489
+  (previous operator) to 0.377, and spectral RMSE from 0.178 to 0.171; the
+  one-step field error (0.035) stays worse than applying the previous
+  operator (0.0044).
