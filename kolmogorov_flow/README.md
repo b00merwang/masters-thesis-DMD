@@ -325,3 +325,27 @@ refitted on observed plus predicted states.
 - On the fitting holdout every learned state model is worse than state
   persistence over 10 steps (0.43–0.47 against 0.30): the limiting step is
   forecasting the POD state itself.
+
+## Codes 59–60: rollout-trained quadratic model (`rollout_quadratic_59`, `rollout_quadratic_60`)
+
+Protocol `PROTOCOL_59_rollout_quadratic.md` (`aae75cc`). The stability-biased
+operator-inference penalty (Tikhonov on H) is already Code 58's λ₂ = 1e3, so
+the change tested is training the same model on 10-step rollouts.
+
+- **Code 59 did not train.** Its first L-BFGS step used the raw gradient
+  (norm about 1e4), the rollouts diverged and the line search failed, so it
+  only reproduced Code 58. Console kept in `rollout_quadratic_59`.
+- `diag59.m` (fitting data only) showed that `InitialInverseHessianFactor =
+  1e-7` lets L-BFGS train. **Code 60** is Code 59 with that one change,
+  reported as a deviation.
+- Code 60: the 10-step training loss fell from 337 to 140, but the fitting
+  holdout barely moved (0.433 to 0.4325, best at 200 iterations, then
+  rising). On the validation origins (scored once) the operator-driven field
+  error moved from 0.440 to 0.435 (57% of the gap closed against 54%) and
+  the spectral gain from 6.0% to 5.4%. Still above persistence (0.399).
+- In the final retraining log the printed "holdout" values are in-sample
+  (the holdout lies inside the ≤ 320 fit range) and carry no information.
+
+Reading: with about 300 fitting snapshots, better training of the quadratic
+model gains little; the limit is the amount of data for a 50-mode state
+model.
