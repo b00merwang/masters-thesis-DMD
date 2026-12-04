@@ -1,0 +1,99 @@
+
+r =
+
+     1
+
+
+training_singular_value =
+
+   34.7949
+
+
+n_train =
+
+   232
+
+
+n_test =
+
+    59
+
+
+window_duration =
+
+    0.2000
+
+
+training_cutoff_time =
+
+    4.8200
+
+
+max_difference =
+
+   7.7716e-16
+
+
+max_training_fit_error =
+
+    0.0110
+
+
+period_error =
+
+   8.8818e-16
+
+Training seed 1 (1 of 5)...
+Finished seed 1.
+Training seed 2 (2 of 5)...
+Finished seed 2.
+Training seed 3 (3 of 5)...
+Finished seed 3.
+Training seed 4 (4 of 5)...
+Finished seed 4.
+Training seed 5 (5 of 5)...
+Finished seed 5.
+
+RMSE_persistence =
+
+    0.0272
+
+
+max_error_persistence =
+
+    0.0502
+
+
+RMSE_persistence_no_overlap =
+
+    0.0297
+
+
+results_table =
+
+  5×4 table
+
+    seed     RMSE_NN      max_error_NN    RMSE_NN_no_overlap
+    ____    __________    ____________    __________________
+
+     1      6.4684e-05     0.00015757          6.702e-05    
+     2      0.00016029     0.00034996         0.00012222    
+     3      0.00015895     0.00033065         0.00017378    
+     4      0.00069788      0.0011824         0.00076029    
+     5      0.00014137     0.00029703         0.00015242    
+
+
+mean_RMSE_NN =
+
+   2.4464e-04
+
+
+std_RMSE_NN =
+
+   2.5638e-04
+
+
+n_better_than_persistence =
+
+     5
+
