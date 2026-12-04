@@ -216,3 +216,50 @@ reproduced exactly by an independent Python implementation):
   changes), the multi-step operator-plus-state training loss, and checkpoint
   selection over hundreds of iterations on the same 20-step validation
   score, which also raises the risk of optimistic validation scores.
+
+# Code 16: untouched test (pre-registered)
+
+`kinematic_irrational_long_16_untouched_test.m` follows
+`PROTOCOL_16_fresh_test.md`, committed (35353bc) before any test data was
+generated. New analytic data from t = 19.42 to 27.18 (later than anything
+examined before), origins t = 20, 22, 24, 26, 59 steps each. Every method was
+fixed beforehand; nothing was refitted, retrained or selected, and the test
+was run once. Outputs go to `test_16`.
+
+Deviations from a clean single pass, none involving test results: the first
+attempt stopped on a vector-shape error after generating data and before any
+forecast; the second stopped at the future-isolation assertion, which had
+compared single-origin with batched NN forecasts. The check was corrected to
+compare like with like and to report the batching difference separately
+(2.2e-16). No forecast or score was displayed or saved before the final run.
+
+Checks: Code 10 NN ensemble metrics reproduced to 4.4e-13 before scoring;
+future-input difference zero for every method; 236 distinct scored targets.
+
+Results (means over the four origins, 59 steps):
+
+| Method | Operator RMSE | Spectral RMSE | Field error | Origins beating persistence |
+| --- | --- | --- | --- | --- |
+| Field persistence | – | – | 0.584 | – |
+| Fitting-mean operator | 0.398 | 0.189 | 0.663 | 1 |
+| Frozen DMD | 0.503 | 0.276 | 4.1e11 | 1 |
+| One-step NN, ensemble | 0.427 | 0.194 | 15.5 | 0 |
+| Recursive-5 NN, ensemble | 0.451 | 0.223 | 1.2e4 | 1 |
+| Hankel-DMD, rank 2 | 0.414 | 0.195 | 4.74 | 1 |
+| LANDO (Code 13) | 0.535 | 0.219 | 64.6 | 1 |
+| LANDO on changes (Code 15) | 0.763 | 0.263 | 1.4e9 | 0 |
+| Feedback DMD | 0.492 | 0.257 | 1.1e10 | 1 |
+| Actual future operators (diagnostic) | 0 | 0 | 0.061 | 4 |
+| Delay-5 state forecast (state reference) | – | – | 8.1e-13 | 4 |
+
+- Origin t = 22 starts from an operator with an unstable eigenvalue; methods
+  that keep or refine it diverge there, and it dominates several means.
+  Per-origin values are in `test_16/origin_table.csv`.
+- No operator forecaster beats persistence on average or at more than one of
+  four origins. The validation advantage of the Recursive-5 NN (field error
+  0.314 against 0.428 for persistence) does not hold on untouched data.
+- The fitting-mean operator has the lowest operator and spectral errors of
+  all forecasters, as on validation.
+- Measured future operators reach 0.061 and the delay-5 state forecast is
+  exact, so the window-operator representation itself is adequate; what is
+  not achieved is forecasting the operator sequence.
