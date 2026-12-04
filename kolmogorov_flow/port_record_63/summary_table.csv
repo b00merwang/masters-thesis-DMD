@@ -1,0 +1,2 @@
+energy_captured_fit,energy_captured_validation,parseval_error,shift_error,packing_error,max_condition_fit,max_condition_all,frozen_spectrum_RMSE,frozen_standard_Q,measured_operator_standard_Q,persistence_Q,projection_Q
+0.953150623362183,0.947756975628532,5.13339782098477e-16,2.19839201814847e-17,1.23364300197193e-16,97.4773919725729,97.4773919725729,0.0406548004433852,1.47657297442091,0.419078390802802,0.725944234390926,0.228567330061555

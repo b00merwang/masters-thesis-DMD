@@ -357,3 +357,32 @@ snapshots before 280, scored on the Code 58 holdout. Errors stay between
 0.47 and 0.51 up to 200 snapshots; the quadratic model improves only at 275
 (0.434). State persistence is 0.298 throughout. More data helps the
 quadratic model a little, with no sign it would reach persistence soon.
+
+## Code 63: preparation of the port-generated record (`port_record_63`)
+
+Protocol `PROTOCOL_63_port_prepare.md`. Port files 101–2100 (analysis
+snapshots 1–2000): fitting 1–1600, validation 1601–2000; files 2101–3000
+untouched. Same construction as Codes 1, 30, 36, 37 and 46 (uncentered
+velocity, Fourier/POD along dimension 2, real rank 50, exact piDMD on
+50-pair windows). The case file is
+`drive_mirror/port_record_63/window_050.mat` (C layout as Code 46).
+
+The run saved all outputs, then stopped on a display line (transposing a
+table); the line was fixed and the saved tables were read without rerunning.
+
+- Rank 50 captures 95.3% of fitting energy and 94.8% on validation; five
+  wavenumber blocks (k = 0–4 with 4, 7, 7, 6, 3 POD modes); window
+  conditions at most 97; all structure checks at 1e-16.
+- Validation baselines over 20 origins (1600, 1620, …, 1980), 20 steps:
+
+| Steps | Frozen DMD | Measured operators | Persistence | Projection floor |
+| --- | --- | --- | --- | --- |
+| 1 | 0.244 | 0.238 | 0.119 | 0.230 |
+| 5 | 0.389 | 0.289 | 0.332 | 0.230 |
+| 10 | 0.657 | 0.350 | 0.507 | 0.230 |
+| 20 | 1.477 | 0.419 | 0.726 | 0.229 |
+
+Unlike the original record (measured operators 0.354 against persistence
+0.399), the measured future operators here beat persistence by a wide
+margin at 20 steps (0.419 against 0.726), so operator forecasting has
+real room on this record.

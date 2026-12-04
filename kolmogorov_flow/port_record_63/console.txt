@@ -1,0 +1,20 @@
+Pass 1: fitting snapshots 1-1600...
+  through 400
+  through 800
+  through 1200
+  through 1600
+Pass 2: projecting snapshots 1-2000...
+  through 400
+  through 800
+  through 1200
+  through 1600
+  through 2000
+Fitting 1950 window operators...
+{Error using ' (line 265)
+Undefined function 'ctranspose' for input arguments of type 'table'. Use the
+ROWS2VARS function instead.
+
+Error in kolmogorov_flow_63_port_prepare (line 137)
+disp(block_table'); disp(summary_table); disp(horizon_table);
+                ^
+} 
