@@ -221,3 +221,42 @@ indexing and PDF-layout checks. It has since run against the user's saved
 MATLAB tables: `summary_55` holds its consolidated MAT file, CSV tables and
 verification table (maximum saved-value error 2.5e-17 to 1.9e-14 across
 Codes 50–54).
+
+## Code 56 operator-history methods
+
+`kolmogorov_flow_56_operator_history_methods.m` carries the irrational-flow
+Codes 12-15 to Kolmogorov flow on the Code 46 case with exact piDMD, rank 50
+and a 50-pair window. That is the only saved case where the measured future
+operators reach the 10% field goal (0.354 < 0.359) while frozen DMD stays
+finite (0.541), and its 246 coefficients per operator suit history models.
+Everything else matches Codes 47-49: fitting targets 206:320, five-operator
+histories, origins 320, 340, 360 and 380 with 20 steps, rolling targets
+321:400, the Code 47 scoring functions, and selection by 20-step autonomous
+spectral RMSE with frozen DMD eligible.
+
+Methods: Hankel-DMD on raw coefficient histories (ranks 2, 5, 10, 20, 50,
+100); LANDO on standardized histories learning the next operator or its
+scaled change, with the Code 13 kernel grid; and feedback DMD refitting the
+shift-constrained block operator on the latest 50 observed or predicted state
+pairs. Results go to `operator_history_56` beside the case file; the CSV
+tables and PDFs are also committed in `kolmogorov_flow/operator_history_56`.
+
+Run in desktop MATLAB R2026b Update 1 on 2026-12-03, with
+`THESIS_DRIVE_ROOT` pointing at a local copy of `window_050.mat`. Checks:
+frozen and measured-operator baselines reproduce Code 46 to 1.8e-16, the
+previous-operator rolling control to 1.4e-17, future-input difference zero,
+feedback step 1 equals frozen DMD (2.2e-15), Hankel independent solve 8e-13.
+
+Findings, explored validation record only:
+
+- No Hankel or LANDO candidate beats frozen DMD's 20-step spectral RMSE
+  (0.0343), so all three families retain frozen DMD, as Codes 47-49 did.
+- The best field errors among candidates (Hankel rank 2: 0.534; LANDO
+  level, Gaussian sigma 11.5, nu 0.1: 0.539) are within 1.5% of frozen DMD
+  (0.541) and of the budget-80 NNs (0.539-0.544), and all remain worse than
+  persistence (0.399). LANDO on changes diverges for most settings.
+- Feedback DMD: field error 0.557 and spectral RMSE 0.0383 (12% worse than
+  frozen). Window conditioning stays at most 81, so unlike the irrational
+  flow the refits are well determined.
+- The operator-history Hankel matrix has sigma_2/sigma_1 = 0.10 and full
+  numerical rank (115 for 115 fitting histories).
