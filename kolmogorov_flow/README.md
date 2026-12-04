@@ -291,3 +291,37 @@ improve on the latest window operator. The horizon table also shows why the
 field target is hard here: at one step every forecast in the rank-50 basis
 is above the projection floor (0.184), while persistence, which keeps the
 full field, is at 0.092.
+
+## Code 58: innovation-structured operator forecasts (`innovation_58`)
+
+Protocol `PROTOCOL_58_innovation_forecasters.md` (`75ba632`), committed
+before the run; theory in `notes/operator_update_identity.md`. Validation
+record only, but **every hyperparameter was chosen on a holdout inside the
+fitting record** (fit ≤ 280, 10-step state error from origins 280–310);
+the validation origins were scored once.
+
+The next window operator is affine in the next POD state (verified to
+1e-16; the window refit reproduces the saved operators to 2e-15). Each
+model therefore predicts the next state, and the exact piDMD window is
+refitted on observed plus predicted states.
+
+| Method | Operator RMSE | Spectral RMSE | Field (operator-driven) | Field gap closed | Spectral gap closed |
+| --- | --- | --- | --- | --- | --- |
+| Frozen DMD | 0.0252 | 0.0343 | 0.541 | 0% | 0% |
+| Innovation zero (e = 0) | 0.0224 | 0.0385 | 0.560 | −10% | −12% |
+| Linear delay (d = 1, λ = 10) | 0.0226 | 0.0328 | 0.477 | 34% | 4% |
+| Quadratic OpInf (λ₁ = 1, λ₂ = 1e3) | 0.0231 | 0.0322 | 0.440 | 54% | 6% |
+| NN state step (kept at persistence) | 0.0251 | 0.0405 | 0.435 | 57% | −18% |
+| Measured future operators | 0 | 0 | 0.354 | 100% | 100% |
+| Persistence | – | – | 0.399 | – | – |
+
+- The quadratic (operator-inference) model is the first Kolmogorov method to
+  improve on frozen DMD in both spectrum and field, and the best earlier
+  result was 0.534 (Code 56). It does not beat persistence.
+- All five NN seeds kept their zero-initialized output (POD-state
+  persistence) because no checkpoint beat it on the holdout. Using state
+  persistence as the predicted next state still closes 57% of the field gap
+  but worsens the spectrum.
+- On the fitting holdout every learned state model is worse than state
+  persistence over 10 steps (0.43–0.47 against 0.30): the limiting step is
+  forecasting the POD state itself.

@@ -1,0 +1,4 @@
+model,holdout_10step_relative_state_error
+"Linear delay (d = 1, lambda = 10)",0.469544772542995
+"Quadratic OpInf (lambda1 = 1, lambda2 = 1000)",0.432952092714502
+"NN state step, ensemble of 5",0.297969843590207
