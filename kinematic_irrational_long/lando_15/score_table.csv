@@ -1,0 +1,5 @@
+method,selection_score_20
+"LANDO on changes, Gaussian sigma 5.76, nu 1e-01",3502.88571628468
+"Frozen sliding-window DMD",2466.34704544021
+"One-step NN: mean of 5 seeds",704.992631674976
+"Recursive-5 NN: mean of 5 seeds",764.032815376054

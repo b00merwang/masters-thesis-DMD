@@ -1,0 +1,5 @@
+method,operator_RMSE,spectrum_RMSE,relative_field_error
+Feedback DMD,0.755495796646625,0.31811337919134,0.617295451921777
+Frozen sliding-window DMD,0.498256036118003,0.215327279810177,0.670631435872994
+Field persistence,NaN,NaN,0.428311986672066
+Actual future operators (diagnostic),0,0,0.0497740708995911

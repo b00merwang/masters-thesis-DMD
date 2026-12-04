@@ -171,3 +171,48 @@ Findings, validation data only:
   (previous operator) to 0.377, and spectral RMSE from 0.178 to 0.171; the
   one-step field error (0.035) stays worse than applying the previous
   operator (0.0044).
+
+# Code 14: feedback DMD baseline
+
+`kinematic_irrational_long_14_feedback_dmd.m` applies the "feedback DMD"
+idea from Oakley's report in the fixed POD coordinates: at each step the
+2-by-2 operator is refitted (Y/X) to the latest five snapshot pairs, which
+include predicted states after the origin, and advances the state one step.
+Nothing is trained or selected. Step 1 equals frozen DMD (checked to 1e-14).
+Outputs go to `feedback_14`.
+
+Validation results (run 2026-12-03, desktop MATLAB R2026b Update 1; field
+errors reproduced by an independent Python implementation):
+
+- Mean field error 0.617 against 0.671 for frozen DMD (about 8% lower) and
+  0.428 for persistence. Operator RMSE 0.756 and spectral RMSE 0.318 are
+  worse than frozen DMD (0.498, 0.215).
+- From origin t = 8.76 the predicted states collapse onto nearly one
+  direction (window condition up to 7.2e9). The 2-by-2 fit is then not
+  unique: field forecasts are unaffected, but that origin's operator and
+  spectral errors depend on the least-squares solver (MATLAB Y/X gives
+  1.57; a pseudoinverse gives 3.26). Its conditioning is recorded in
+  `origin_table.csv`.
+
+# Code 15: LANDO on operator changes
+
+`kinematic_irrational_long_15_lando_changes.m` repeats Code 13 with one
+change: the learned target is the standardized operator change
+(z_{k+1} - z_k)./delta used by the Code 8 NNs, so a zero output reproduces
+frozen DMD. Inputs, grid, rescaling, dictionary order, solver, selection
+rule and controls are unchanged. Outputs go to `lando_15`.
+
+Validation results (run 2026-12-03; all checks passed; the selected model is
+reproduced exactly by an independent Python implementation):
+
+- The best 20-step score improves from 4162 (Code 13) to 3503 (Gaussian,
+  sigma = 5.76, nu = 0.1) but remains worse than frozen DMD (2466), so the
+  frozen policy would again be retained. Its full-rollout field error is
+  1.31; most other candidates diverge.
+- From observed histories, one-step spectral RMSE improves to 0.167 (previous
+  operator 0.178); operator RMSE 0.449 against 0.489.
+- The target parameterization alone does not explain the NN advantage.
+  Remaining differences include the NN features (last operator plus scaled
+  changes), the multi-step operator-plus-state training loss, and checkpoint
+  selection over hundreds of iterations on the same 20-step validation
+  score, which also raises the risk of optimistic validation scores.
