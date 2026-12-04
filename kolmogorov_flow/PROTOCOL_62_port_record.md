@@ -28,3 +28,13 @@ case1 settings (dt = 0.002), one BIN file every 100 steps, 3000 files
 
 The only checks allowed on the test block before then are file count, file
 size and that each file reads as finite numbers.
+
+## Generation log
+
+- 2026-12-04 09:56: generation started.
+- 10:38: the Mac restarted and the run stopped after file 1101 (all 1101
+  files complete and the right size). Resumed with
+  `generate_port_record_resume.m` from file 1101, which recomputes the
+  streamfunction from vorticity, the same restart operation as at file 0.
+  Files 1102 onward are in `diff_port/part2/bin`. The restart point lies in
+  the fitting block. Later runs use `caffeinate -i` to prevent idle sleep.
