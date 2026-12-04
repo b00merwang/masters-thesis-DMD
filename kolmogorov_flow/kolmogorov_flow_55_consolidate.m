@@ -2,7 +2,7 @@
 % No training, forecasts, operator fitting, or new model selection.
 % MAT files are read through temporary local copies. No graphics objects.
 clc;
-base=pwd; if isfolder('/MATLAB Drive'), base='/MATLAB Drive'; end
+base=pwd; if isfolder(thesis_drive_root()), base=thesis_drive_root(); end
 root=fullfile(base,'kolmogorov_high_rank_results','pidmd_shift', ...
     'rank_sweep_36','selected_windows_37','coupling_42');
 codes=[50 51 52 54];
@@ -277,7 +277,7 @@ end
 
 function export55(out,cfg,M51,M52,M54,T)
 folder=fullfile(fileparts(out),'Code55_Overleaf_Figures');
-if isfolder('/MATLAB Drive'), folder='/MATLAB Drive/Code55_Overleaf_Figures'; end
+if isfolder(thesis_drive_root()), folder=fullfile(thesis_drive_root(),'Code55_Overleaf_Figures'); end
 if ~isfolder(folder), mkdir(folder); end
 names=cell(5,1);
 for j=1:5, names{j}=sprintf('kolmogorov_flow_55_consolidated__figure_%02d.pdf',j); end

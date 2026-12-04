@@ -5,7 +5,7 @@ clear; clc;
 make_plots = true;
 
 base = pwd;
-if isfolder('/MATLAB Drive'), base = '/MATLAB Drive'; end
+if isfolder(thesis_drive_root()), base = thesis_drive_root(); end
 source = fullfile(base,'kolmogorov_high_rank_results','pidmd_shift', ...
     'rank_sweep_36','selected_windows_37','selected_window_comparison.mat');
 source = locateFile(source,'Select selected_window_comparison.mat from Code 37');
