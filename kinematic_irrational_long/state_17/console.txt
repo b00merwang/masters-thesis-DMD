@@ -1,0 +1,165 @@
+Training One-step, seed 1...
+  Iteration 1, score 1642, field error 0.2117
+  Iteration 50, score 747.9, field error 0.1454
+  Iteration 100, score 333.2, field error 0.09725
+  Iteration 150, score 1300, field error 0.1803
+  Stopped after 100 iterations without validation improvement.
+Training One-step, seed 2...
+  Iteration 1, score 1662, field error 0.2149
+  Iteration 50, score 1744, field error 0.2284
+  Iteration 100, score 2164, field error 0.2375
+  Iteration 150, score 873.5, field error 0.1496
+  Iteration 200, score 803.3, field error 0.1375
+  Iteration 250, score 679.9, field error 0.1352
+  Iteration 300, score 530.5, field error 0.118
+  Iteration 350, score 753, field error 0.1412
+  Iteration 400, score 518.7, field error 0.1076
+  Stopped after 100 iterations without validation improvement.
+Training One-step, seed 3...
+  Iteration 1, score 1772, field error 0.2194
+  Iteration 50, score 445.7, field error 0.1153
+  Iteration 100, score 467, field error 0.1128
+  Iteration 150, score 1020, field error 0.1624
+  Stopped after 100 iterations without validation improvement.
+Training One-step, seed 4...
+  Iteration 1, score 1736, field error 0.217
+  Iteration 50, score 892.9, field error 0.1663
+  Iteration 100, score 829, field error 0.134
+  Iteration 150, score 1238, field error 0.1694
+  Stopped after 100 iterations without validation improvement.
+Training One-step, seed 5...
+  Iteration 1, score 1659, field error 0.2123
+  Iteration 50, score 316.1, field error 0.09936
+  Iteration 100, score 410.9, field error 0.09425
+  Stopped after 100 iterations without validation improvement.
+Training Recursive-5, seed 1...
+  Iteration 1, score 2996, field error 0.308
+  Iteration 50, score 691.1, field error 0.137
+  Iteration 100, score 373.6, field error 0.1055
+  Iteration 150, score 304.4, field error 0.09655
+  Iteration 200, score 315.7, field error 0.09994
+  Iteration 250, score 313, field error 0.09671
+  Stopped after 100 iterations without validation improvement.
+Training Recursive-5, seed 2...
+  Iteration 1, score 2657, field error 0.2908
+  Iteration 50, score 920.2, field error 0.1562
+  Iteration 100, score 1071, field error 0.1812
+  Iteration 150, score 1017, field error 0.1777
+  Stopped after 100 iterations without validation improvement.
+Training Recursive-5, seed 3...
+  Iteration 1, score 3187, field error 0.318
+  Iteration 50, score 1005, field error 0.1708
+  Iteration 100, score 505.7, field error 0.1233
+  Iteration 150, score 695.2, field error 0.1408
+  Iteration 200, score 699.9, field error 0.1396
+  Stopped after 100 iterations without validation improvement.
+Training Recursive-5, seed 4...
+  Iteration 1, score 3684, field error 0.3395
+  Iteration 50, score 928.9, field error 0.1557
+  Iteration 100, score 417.1, field error 0.1129
+  Iteration 150, score 462.6, field error 0.1173
+  Iteration 200, score 756.4, field error 0.1379
+  Stopped after 100 iterations without validation improvement.
+Training Recursive-5, seed 5...
+  Iteration 1, score 3453, field error 0.3283
+  Iteration 50, score 694.9, field error 0.1478
+  Iteration 100, score 361.1, field error 0.1022
+  Iteration 150, score 269, field error 0.09174
+  Iteration 200, score 280, field error 0.08578
+  Stopped after 100 iterations without validation improvement.
+Validation (20 steps, Code 2 origins):
+                           method                           operator_RMSE    spectrum_RMSE    relative_field_error
+    ____________________________________________________    _____________    _____________    ____________________
+
+    "State NN One-step: mean of 5 seeds"                       0.44953          0.20929             0.099847      
+    "State NN One-step: ensemble"                              0.42235          0.20294              0.10993      
+    "State NN Recursive-5: mean of 5 seeds"                    0.49821          0.22083              0.10848      
+    "State NN Recursive-5: ensemble"                           0.49537           0.2202              0.10286      
+    "Operator-history NN Recursive-5: ensemble (Code 8)"       0.48045          0.20367              0.13764      
+    "Frozen DMD"                                                0.5532          0.22261              0.26319      
+    "Field persistence"                                            NaN              NaN              0.42171      
+    "Actual operators (diagnostic)"                                  0                0             0.018209      
+
+      training       seed    selected_iteration    validation_score    operator_RMSE    spectrum_RMSE    relative_field_error
+    _____________    ____    __________________    ________________    _____________    _____________    ____________________
+
+    "One-step"        1              90                 304.84            0.43474          0.20204             0.089949      
+    "One-step"        2             310                 481.44            0.41388          0.21086              0.11399      
+    "One-step"        3              80                 292.98            0.46882          0.20316             0.095894      
+    "One-step"        4              90                 600.51            0.41532          0.20299              0.11862      
+    "One-step"        5              40                 208.88            0.51486          0.22741             0.080785      
+    "Recursive-5"     1             160                 273.65            0.48661          0.20944             0.092825      
+    "Recursive-5"     2              70                 703.92            0.50604          0.22565              0.14083      
+    "Recursive-5"     3             110                 472.83            0.52779          0.22557               0.1192      
+    "Recursive-5"     4             110                 396.18            0.46872          0.21851              0.11211      
+    "Recursive-5"     5             130                  193.4            0.50186          0.22499             0.077466      
+
+Code 16 operator-history ensemble reproduced to 2.19e-15 (relative).
+Fresh test data: t = 29.42 to 37.18; origins [30 32 34 36].
+Fresh test (59 steps, origins t = 30, 32, 34, 36):
+                               method                               operator_RMSE    spectrum_RMSE    relative_field_error    origins_beating_persistence    origins_beating_frozen_field
+    ____________________________________________________________    _____________    _____________    ____________________    ___________________________    ____________________________
+
+    "State NN One-step: mean of 5 seeds"                                0.37415          0.18907              76.969                        0                              2             
+    "State NN One-step: ensemble"                                       0.29708          0.17599             0.21449                        4                              4             
+    "State NN Recursive-5: mean of 5 seeds"                             0.44217          0.20756               38903                        0                              2             
+    "State NN Recursive-5: ensemble"                                    0.40087          0.20919              101.69                        1                              4             
+    "Operator-history NN Recursive-5: ensemble (Code 10)"               0.43397          0.19064              20.153                        1                              3             
+    "Frozen sliding-window DMD"                                         0.48286          0.20416               68734                        0                              0             
+    "Fitting-mean operator"                                             0.31716          0.17795             0.61934                        1                              3             
+    "Operators refitted from delay-5 state forecast (reference)"     3.1501e-12       1.6759e-12            0.067214                        4                              4             
+    "Actual future operators (diagnostic)"                                    0                0            0.067214                        4                              4             
+    "Field persistence"                                                     NaN              NaN             0.55561                      NaN                            NaN             
+
+Previously explored Code 16 origins (t = 20-26), reported separately:
+                               method                               operator_RMSE    spectrum_RMSE    relative_field_error    origins_beating_persistence    origins_beating_frozen_field
+    ____________________________________________________________    _____________    _____________    ____________________    ___________________________    ____________________________
+
+    "State NN One-step: mean of 5 seeds"                                0.44494          0.21775           1.5624e+05                       0                              1             
+    "State NN One-step: ensemble"                                       0.40049            0.183               0.5211                       3                              4             
+    "State NN Recursive-5: mean of 5 seeds"                             0.46372          0.23714            5.606e+07                       1                              2             
+    "State NN Recursive-5: ensemble"                                    0.44167          0.24454               9282.8                       2                              4             
+    "Operator-history NN Recursive-5: ensemble (Code 10)"               0.45072            0.223                11612                       1                              2             
+    "Frozen sliding-window DMD"                                         0.50284          0.27631           4.1315e+11                       1                              0             
+    "Fitting-mean operator"                                             0.39806          0.18904              0.66281                       1                              3             
+    "Operators refitted from delay-5 state forecast (reference)"     2.7215e-12       1.5857e-12              0.06131                       4                              4             
+    "Actual future operators (diagnostic)"                                    0                0              0.06131                       4                              4             
+    "Field persistence"                                                     NaN              NaN              0.58399                     NaN                            NaN             
+
+                               method                               steps    operator_RMSE    spectrum_RMSE    relative_field_error
+    ____________________________________________________________    _____    _____________    _____________    ____________________
+
+    "State NN One-step: mean of 5 seeds"                              5          0.16563          0.11568            0.011458      
+    "State NN One-step: mean of 5 seeds"                             20            0.206          0.13883             0.40352      
+    "State NN One-step: mean of 5 seeds"                             59          0.37415          0.18907              76.969      
+    "State NN One-step: ensemble"                                     5          0.10372         0.099786           0.0081343      
+    "State NN One-step: ensemble"                                    20          0.10783          0.12067            0.092014      
+    "State NN One-step: ensemble"                                    59          0.29708          0.17599             0.21449      
+    "State NN Recursive-5: mean of 5 seeds"                           5          0.16917          0.10593           0.0094874      
+    "State NN Recursive-5: mean of 5 seeds"                          20          0.25587          0.15793              1.1707      
+    "State NN Recursive-5: mean of 5 seeds"                          59          0.44217          0.20756               38903      
+    "State NN Recursive-5: ensemble"                                  5          0.16767          0.10543           0.0088206      
+    "State NN Recursive-5: ensemble"                                 20          0.25208          0.15381             0.75631      
+    "State NN Recursive-5: ensemble"                                 59          0.40087          0.20919              101.69      
+    "Operator-history NN Recursive-5: ensemble (Code 10)"             5           0.1816          0.10395            0.025986      
+    "Operator-history NN Recursive-5: ensemble (Code 10)"            20           0.2752          0.14799              1.1891      
+    "Operator-history NN Recursive-5: ensemble (Code 10)"            59          0.43397          0.19064              20.153      
+    "Frozen sliding-window DMD"                                       5          0.18619          0.11309            0.027872      
+    "Frozen sliding-window DMD"                                      20          0.30979          0.18414              2.0431      
+    "Frozen sliding-window DMD"                                      59          0.48286          0.20416               68734      
+    "Fitting-mean operator"                                           5          0.21831          0.14102            0.086747      
+    "Fitting-mean operator"                                          20          0.17234          0.13145             0.39406      
+    "Fitting-mean operator"                                          59          0.31716          0.17795             0.61934      
+    "Operators refitted from delay-5 state forecast (reference)"      5       8.6329e-14       4.7691e-14            0.002591      
+    "Operators refitted from delay-5 state forecast (reference)"     20        7.721e-13       8.4853e-13            0.022864      
+    "Operators refitted from delay-5 state forecast (reference)"     59       3.1501e-12       1.6759e-12            0.067214      
+    "Actual future operators (diagnostic)"                            5                0                0            0.002591      
+    "Actual future operators (diagnostic)"                           20                0                0            0.022864      
+    "Actual future operators (diagnostic)"                           59                0                0            0.067214      
+
+    code16_history_nn_reproduction    future_input_difference    first_observed_time
+    ______________________________    _______________________    ___________________
+
+              2.1933e-15                         0                      29.42       
+
+Code 17 finished. Results in /Users/brandonwang/Documents/MATLAB/masters-thesis-DMD/kinematic_irrational_long/state_17

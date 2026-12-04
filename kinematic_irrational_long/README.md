@@ -263,3 +263,54 @@ Results (means over the four origins, 59 steps):
 - Measured future operators reach 0.061 and the delay-5 state forecast is
   exact, so the window-operator representation itself is adequate; what is
   not achieved is forecasting the operator sequence.
+
+## Code 17: state-conditioned NN operator forecasts (`state_17`)
+
+Protocol `PROTOCOL_17_state_conditioned.md`, committed (`e50f414`) before the
+script ran and before its test data existed. Run once on desktop MATLAB
+R2026b; console in `state_17/console.txt`.
+
+The network still outputs the next operator. The only change from Code 8 is
+the input: the current standardized operator plus the six POD states of the
+current DMD window (scaled by fitting-snapshot standard deviations), with
+predicted states fed back. Training, loss, seeds, fitting sequences and
+checkpoint selection are those of Code 8. Checks: Code 16's operator-history
+ensemble reproduced to 2.2e-15 (relative); altering data after an origin
+changes no forecast.
+
+Validation (20 steps, Code 2 origins): state-conditioned ensembles reach
+field errors 0.110 (One-step) and 0.103 (Recursive-5), against 0.138 for
+the Code 8 Recursive-5 ensemble, 0.263 for frozen DMD and 0.422 for
+persistence. All ten models were selected over frozen DMD.
+
+Fresh test (origins t = 30, 32, 34, 36; 59 steps; data from t = 29.42):
+
+| Method | Operator RMSE | Spectral RMSE | Field error | Beats persistence | Beats frozen (field) |
+| --- | --- | --- | --- | --- | --- |
+| Field persistence | – | – | 0.556 | – | – |
+| Frozen DMD | 0.483 | 0.204 | 6.9e4 | 0 | – |
+| Fitting-mean operator | 0.317 | 0.178 | 0.619 | 1 | 3 |
+| Operator-history NN, R5 ensemble (Code 10) | 0.434 | 0.191 | 20.2 | 1 | 3 |
+| **State NN, R5 ensemble (pre-declared primary)** | 0.401 | 0.209 | 101.7 | 1 | 4 |
+| State NN, R5, mean of seeds | 0.442 | 0.208 | 3.9e4 | 0 | 2 |
+| State NN, One-step ensemble | 0.297 | 0.176 | 0.214 | 4 | 4 |
+| State NN, One-step, mean of seeds | 0.374 | 0.189 | 77.0 | 0 | 2 |
+| Operators refitted from delay-5 state forecast (reference) | 3e-12 | 2e-12 | 0.067 | 4 | 4 |
+| Actual future operators (diagnostic) | 0 | 0 | 0.067 | 4 | 4 |
+
+- The pre-declared primary result is negative: the Recursive-5 ensemble
+  diverges over 59 steps and beats persistence at one origin of four.
+- Short horizons improve clearly. At 5 steps every state-conditioned row has
+  field error 0.008–0.011, against 0.026 for the operator-history NN and 0.028
+  for frozen DMD. At 20 steps the One-step ensemble is at 0.092.
+- The One-step ensemble is the only operator forecaster here that beats
+  persistence at all four origins, and it has the lowest operator and
+  spectral errors of any forecaster. It was not the pre-declared primary and
+  validation would not have preferred it (0.110 against 0.103), so this is a
+  secondary finding. On the previously explored Code 16 origins it gives 0.52
+  against persistence 0.58 (3 of 4 origins).
+- Individual seeds diverge at long horizons; only the ensemble average stays
+  bounded.
+- Refitting window operators from a linear delay-5 state forecast reproduces
+  the measured operators to 3e-12: in this flow the operator sequence is
+  exactly determined by a linear state forecast.
