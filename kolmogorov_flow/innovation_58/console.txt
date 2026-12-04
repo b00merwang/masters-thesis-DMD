@@ -1,0 +1,61 @@
+Refit reproduces saved operators to 2.15e-15; affine identity holds to 1.37e-16.
+Selecting linear delay models on the fitting holdout...
+Selecting quadratic models on the fitting holdout...
+Selecting NN iteration counts on the fitting holdout...
+  NN seed 1: iteration 0, holdout 0.298
+  NN seed 2: iteration 0, holdout 0.298
+  NN seed 3: iteration 0, holdout 0.298
+  NN seed 4: iteration 0, holdout 0.298
+  NN seed 5: iteration 0, holdout 0.298
+                         model                         holdout_10step_relative_state_error
+    _______________________________________________    ___________________________________
+
+    "Linear delay (d = 1, lambda = 10)"                              0.46954              
+    "Quadratic OpInf (lambda1 = 1, lambda2 = 1000)"                  0.43295              
+    "NN state step, ensemble of 5"                                   0.29797              
+
+Persistence holdout error: 0.298
+             lambda_1e-06    lambda_0.0001    lambda_0.01    lambda_0.1    lambda_1    lambda_10
+             ____________    _____________    ___________    __________    ________    _________
+
+    d = 1      0.65777           0.6577         0.65131       0.61539      0.51092      0.46954 
+    d = 2      0.90131          0.89534         0.77149       0.62926      0.53352      0.48176 
+    d = 3        1.078           1.0513         0.86455       0.72485      0.57731      0.50225 
+    d = 5       1.6207           1.3253         0.97687       0.81325      0.65408       0.5501 
+
+                   l2_0.01     l2_1       l2_10     l2_100     l2_1000
+                   _______    _______    _______    _______    _______
+
+    l1 = 0.0001    0.49817    0.58144    0.56373    0.56875     0.5741
+    l1 = 0.01      0.84134    0.51273    0.47954    0.53489    0.56085
+    l1 = 1            0.85    0.83338    0.73754    0.52635    0.43295
+
+                        method                         operator_RMSE    spectrum_RMSE    standard_Q_operator_driven    preserved_Q_operator_driven    standard_Q_state_model    preserved_Q_state_model    field_gap_closed_pct    spectrum_gap_closed_pct    persistence_Q    projection_Q
+    _______________________________________________    _____________    _____________    __________________________    ___________________________    ______________________    _______________________    ____________________    _______________________    _____________    ____________
+
+    "Linear delay (d = 1, lambda = 10)"                  0.022569          0.032775               0.47697                        0.48058                     0.47568                     0.4793                   34.396                    4.4174               0.39856         0.19829   
+    "Quadratic OpInf (lambda1 = 1, lambda2 = 1000)"      0.023115          0.032231               0.44006                        0.44398                     0.42755                    0.43157                   54.135                    6.0033               0.39856         0.19829   
+    "NN state step, ensemble of 5"                        0.02511          0.040541               0.43458                        0.43854                      0.3942                    0.39856                   57.066                    -18.23               0.39856         0.19829   
+    "Innovation zero (e = 0)"                            0.022401          0.038466               0.55978                        0.56286                     0.55669                    0.55979                   -9.889                   -12.181               0.39856         0.19829   
+    "Frozen DMD"                                         0.025157           0.03429               0.54129                        0.54448                         NaN                        NaN                        0                         0               0.39856         0.19829   
+    "Measured future operators (diagnostic)"                    0        1.1215e-15                0.3543                        0.35915                         NaN                        NaN                      100                       100               0.39856         0.19829   
+
+                 method                  operator_RMSE    spectrum_RMSE    relative_B_error    standard_Q    preserved_Q    persistence_Q    projection_Q    spectrum_gain_pct
+    _________________________________    _____________    _____________    ________________    __________    ___________    _____________    ____________    _________________
+
+    "Hankel-DMD: frozen DMD retained"      0.025157          0.03429           0.51387          0.54129        0.54448         0.39856         0.19829               0        
+
+    steps    linear_state_Q    quadratic_state_Q    nn_state_Q    innovation_zero_state_Q    frozen_Q    measured_operator_Q    persistence_Q    projection_Q
+    _____    ______________    _________________    __________    _______________________    ________    ___________________    _____________    ____________
+
+      1         0.22658             0.21297          0.19417              0.19436            0.19436            0.1917            0.091955         0.18372   
+      5         0.31284             0.30637          0.26054              0.28392            0.28369           0.24308             0.23563         0.18968   
+     10          0.3974             0.38028          0.32219              0.39869            0.39883           0.29633             0.31729          0.1922   
+     20         0.47568             0.42755           0.3942              0.55669            0.54129            0.3543             0.39856         0.19829   
+
+    window_refit_vs_saved    affine_identity    future_input_difference    persistence_holdout_error
+    _____________________    _______________    _______________________    _________________________
+
+         2.1504e-15            1.3707e-16                  0                        0.29797         
+
+Code 58 finished (validation record only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/kolmogorov_high_rank_results/pidmd_shift/rank_sweep_36/selected_windows_37/coupling_42/window_audit_46/innovation_58
