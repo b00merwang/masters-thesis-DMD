@@ -211,3 +211,25 @@ Fortran.
 precision, and code0 itself does not reproduce the 2015 BIN record.** The
 port record of Code 62 is therefore exactly what code0 produces; the
 original record came from a different code version or settings.
+
+### The commented-out random-phase forcing reproduces the record (`build_randphase.sh`)
+
+The 2015 record has no mean flow, and code0's forced-mode phase error against
+it is small, one-signed and smooth (−0.034 ± 0.013 rad per interval over
+bin01481–bin01500). Switching code0's forcing to the commented-out line
+`COm(I,K,J)=COm(I,K,J)+rrth*alph` (and commenting out the rescaling line)
+gives, from bin01496:
+
+| Intervals | Random-phase forcing vs record | code0 rescaling vs record |
+| --- | --- | --- |
+| 1 | 3.6e-4 | 1.1e-2 |
+| 2 | 5.8e-4 | 2.8e-2 |
+| 3 | 2.9e-4 | 5.1e-2 |
+| 4 | 2.9e-4 | 7.9e-2 |
+
+The error stays near 3e-4 instead of growing, and the forced-mode phase
+error drops below 1e-3 rad. **The 2015 record was almost certainly produced
+with the random-phase forcing**, not the rescaling active in code0. The
+remaining 3e-4 is consistent with different random-number streams or
+compilers. The port record (Codes 62–65) is code0's rescaling flow, a
+different forcing.
