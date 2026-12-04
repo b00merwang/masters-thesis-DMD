@@ -1,0 +1,8 @@
+script,status,seconds,figures,message
+scalar_pulse_01_dmd.m,finished,4.53852104166667,3,
+scalar_pulse_02_nn.m,finished,24.5676722916667,5,
+scalar_pulse_03_seeds.m,finished,39.1220185416667,4,
+scalar_pulse_04_windows.m,finished,92.3213785416667,1,
+scalar_pulse_05_timesteps.m,finished,107.630945416667,1,
+scalar_pulse_06_signal_forecast.m,finished,30.7188136666667,2,
+scalar_pulse_07_w1_signal.m,finished,32.8567814166667,2,

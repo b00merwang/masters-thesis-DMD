@@ -1,0 +1,82 @@
+
+r =
+
+     1
+
+
+n_train =
+
+   241
+
+
+n_test =
+
+    59
+
+
+window_duration =
+
+    0.0200
+
+
+training_cutoff_time =
+
+    4.8200
+
+
+max_difference_from_ratios =
+
+   2.2204e-16
+
+
+n_fit =
+
+   172
+
+
+n_validation =
+
+    44
+
+Training w = 1, seed 1 (1 of 5)...
+Training w = 1, seed 2 (2 of 5)...
+Training w = 1, seed 3 (3 of 5)...
+Training w = 1, seed 4 (4 of 5)...
+Training w = 1, seed 5 (5 of 5)...
+
+diagnostic_relative_error =
+
+   4.3301e-16
+
+
+seed_table =
+
+  5×5 table
+
+    seed    RMSE_operator_NN    RMSE_signal_NN    relative_signal_error_NN    max_signal_error_NN
+    ____    ________________    ______________    ________________________    ___________________
+
+     1          0.0001828         0.0042604               0.0027336                0.0092126     
+     2         0.00070629            0.0171                0.010972                 0.037091     
+     3         6.8565e-05         0.0015524              0.00099604                0.0029227     
+     4         0.00012219         0.0036953                0.002371                 0.010208     
+     5         0.00021708         0.0039777               0.0025522                0.0078075     
+
+
+signal_summary =
+
+  4×4 table
+
+                     method                     RMSE_signal    relative_signal_error    max_signal_error
+    ________________________________________    ___________    _____________________    ________________
+
+    {'NN (mean over seeds)'                }     0.0061171           0.0039249               0.013448   
+    {'Frozen DMD'                          }       0.44158             0.28333                 1.2337   
+    {'Signal persistence'                  }        1.1232             0.72068                 1.5358   
+    {'Actual future operators (diagnostic)'}    6.7486e-16          4.3301e-16             1.7764e-15   
+
+
+std_RMSE_signal_NN =
+
+    0.0062
+
