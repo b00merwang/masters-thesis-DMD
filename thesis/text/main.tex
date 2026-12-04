@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\title{Neural Network Forecasting of Sliding-Window DMD Operators}
+\author{Brandon Wang}
+\date{Draft}
+
+\usepackage{etoolbox}
+\makeatletter
+\apptocmd{\@afterheading}{\leavevmode\par}{}{}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+\subsection{Motivation and Research Goal}
+
+Dynamic mode decomposition (DMD) approximates the time evolution of a dynamical system using a linear operator fitted to snapshot data \cite{schmid}. Sliding-window DMD performs DMD on overlapping time windows, producing a sequence of reduced operators $\tilde{A}_k$ that describes changes in the fitted dynamics.
+
+With Oakley as a motivation \cite{oakley}, we use neural networks to learn how these operators change over time. Our goal is to predict future operators and use them to forecast future flow states. We examine whether accurate operator and eigenvalue predictions also lead to accurate flow predictions by checking operator, eigenvalue, and field errors.
+
+\subsection{Scope and Contribution}
+
+We study synthetic scalar, pulsating, periodic, irrational-frequency, and turbulent examples, defined in Section~\ref{sec:flows}. We compare rolling one-step forecasts with autonomous forecasts, which receive no new observations after the forecast origin in our neural network training.
+
+We check operator, spectral, and field errors against persistence and frozen-DMD baselines. We also examine the effects of retained rank, window length, and training procedure. Section~\ref{sec:methods} describes these comparisons, and Appendix~\ref{app:code} provides the source code.
+
+\subsection{Related Work}
+
+Schmid develops DMD for numerical and experimental data \cite{schmid}, while Kutz et al.\ describe its theory, implementation, and extensions \cite{kutz2016}. Dylewsky et al.\ use windowed DMD to study systems with multiple time scales \cite{dylewsky}. Baddoo et al.\ introduce physics-informed constraints into the fitted DMD operator through physics-informed DMD \cite{baddoo}. Oakley's research report on DMD motivates our own research question \cite{oakley}.
+
+\section{Mathematical Background}
+\label{sec:background}
+
+\subsection{Proper Orthogonal Decomposition}
+\subsection{Dynamic Mode Decomposition}
+\subsection{Sliding-Window DMD}
+\subsection{Physics-Informed DMD}
+\subsection{Neural Forecasting of Operators}
+
+\section{Flow Definitions and Governing Equations}
+\label{sec:flows}
+
+The synthetic examples are prescribed directly by the formulas below.
+
+\subsection{Scalar Signal}
+
+We use
+\[
+v(t)=\sin(\pi t)+2.
+\]
+The signal has period $T=2$.
+
+\subsection{Pulsating Flow}
+
+On $[1,2]\times [1,2]$, the velocity field is
+\[
+\begin{aligned}
+a(t)&=0.5+0.4\sin(\pi t),\\
+u(x,y,t)&=-a(t)(x-1.5),\\
+v(x,y,t)&=a(t)(y-1.5).
+\end{aligned}
+\]
+The amplitude varies with period $T=2$, and $u_x+v_y=0$.
+
+\subsection{Periodic Kinematic flow}
+
+On the periodic domain $[0,2\pi)^2$, define
+\[
+\begin{aligned}
+\Psi(x,y,t)
+&=\sin x\cos y\,(\cos(\pi t)+2)\\
+&\quad+\sin(3x)\cos(2y)\,(\cos(2\pi t)+2),\\
+u&=\frac{\partial\Psi}{\partial y},\qquad
+v=-\frac{\partial\Psi}{\partial x}.
+\end{aligned}
+\]
+The field is divergence free and has period $T=2$.
+
+\subsection{Irrational-Frequency Kinematic Flow}
+
+We use the same domain and velocity definitions with
+\[
+\begin{aligned}
+\Psi(x,y,t)
+&=\sin x\cos y\,(\cos(\pi t)+2)\\
+&\quad+\sin(3x)\cos(2y)\,(\cos(\sqrt{2}\pi t)+2).
+\end{aligned}
+\]
+The irrational frequency ratio is $\sqrt{2}$ so that the two components have no common period.
+
+\subsection{Kolmogorov Flow}
+
+The supplied Fortran code generates forced, damped two-dimensional turbulence in the $(x,z)$-plane. Its streamfunction convention is
+\[
+u=-\psi_z,\qquad w=\psi_x,\qquad
+\omega=w_x-u_z=\Delta\psi,
+\]
+where $\Delta=\partial_{xx}+\partial_{zz}$ and $u_x+w_z=0$. Between forcing updates, the vorticity equation is
+\[
+\omega_t+u\omega_x+w\omega_z
+=\nu\Delta\omega-\mathcal D\omega.
+\]
+The supplied inputs use $\nu=10^{-3}$ and periodic boundary conditions on $[0,L_x)\times[0,L_z)$, with $L_x=L_z=6.2832$.
+
+The damping operator $\mathcal D$ multiplies each Fourier coefficient by
+\[
+d(k_x,k_z)=\frac{1}{\lfloor\sqrt{k_x^2+k_z^2}\rfloor^2}
+\]
+when the denominator is nonzero. Here $k_x,k_z$ are the spatial wavenumbers. The implemented update suppresses modes with zero integer radius.
+
+After each full time step, the code rescales the nonzero vorticity coefficient with integer Fourier indices $(2,2)$:
+\[
+\widehat\omega_{2,2}\leftarrow
+\widehat\omega_{2,2}
+\sqrt{\frac{2.5}{|\widehat\omega_{2,2}|^2}}.
+\]
+This fixes its squared magnitude at $2.5$ while preserving its phase. The initial state is supplied by a numerical restart.
+
+\subsection{Flow Details}
+
+The synthetic examples use $\Delta t=0.02$. The synthetic velocity fields use $10\times10$ grids, with the repeated endpoint omitted on the periodic domains.
+
+The turbulent solver uses a $256\times256$ Fourier pseudospectral grid, the two-thirds dealiasing rule, three Runge--Kutta stages, and Crank--Nicolson viscous updates. The supplied \texttt{case1} configuration uses solver step $\delta t=0.002$. The MATLAB port retains the source's forcing and output order, including its stored last-stage velocities.
+
+The physical sampling interval of the supplied BIN record has not been confirmed, so we report the turbulent-flow forecast horizons in snapshot steps.
+
+\section{Experimental Methods}
+\label{sec:methods}
+\subsection{Fitting, Train, and Test Splits}
+\subsection{Spatial Bases, Retained Ranks, and Window Lengths}
+\subsection{Operator Histories and Normalization}
+\subsection{Network Architectures}
+\subsection{Training Losses and Optimization}
+\subsection{One-Step and Recursive Training}
+\subsection{Checkpoint Selection}
+\subsection{Random Seeds and Ensembles}
+\subsection{Rolling One-Step and Autonomous Forecasts}
+\subsection{Baselines and Diagnostic Reconstructions}
+\subsection{Operator, Spectral, and Field errors}
+
+\section{Synthetic-Flow Results}
+\subsection{Scalar Signal}
+\subsection{Pulsating Flow}
+\subsection{Periodic Kinematic Flow}
+\subsection{Irrational-Frequency Kinematic Flow}
+
+\section{Kolmogorov Flow Results}
+\subsection{Spatial Projection and Rank Selection}
+\subsection{Window Length and Conditioning}
+\subsection{Ordinary DMD and Shift-Constrained piDMD}
+\subsection{One-step NN Predictions}
+\subsection{Autonomous NN Forecasts}
+\subsection{One-Step versus Recursive Training}
+\subsection{Spectral Accuracy and Field Reconstruction}
+
+\section{Discussion}
+\subsection{Flow Findings}
+\subsection{Periodicity and Generalization}
+\subsection{Effects of Spatial Structure}
+\subsection{Accumulation of Forecast Errors}
+\subsection{Limitations}
+
+\section{Conclusion}
+
+\nocite{*}
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{Source code}
+\label{app:code}
+
+MATLAB scripts are available at
+\url{https://github.com/b00merwang/masters-thesis-DMD}.
+
+\section{Supplementary material}
+\subsection{Network and training settings}
+\subsection{Additional tables and MATLAB figures}
+\subsection{Numerical verification}
+\subsection{Source code and reproducibility}
+\subsection{ChatGPT Edu disclosure}
+
+Courtesy of Arizona State University, I used ChatGPT Edu for generating and editing the MATLAB code and for converting the original Fortran code generating the Kolmogorov flow into MATLAB code.
+
+\end{document}

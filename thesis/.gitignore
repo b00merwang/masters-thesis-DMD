@@ -1,0 +1,10 @@
+# LaTeX build files (main.pdf is committed as the readable manuscript)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
