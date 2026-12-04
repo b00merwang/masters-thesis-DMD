@@ -386,3 +386,28 @@ Unlike the original record (measured operators 0.354 against persistence
 0.399), the measured future operators here beat persistence by a wide
 margin at 20 steps (0.419 against 0.726), so operator forecasting has
 real room on this record.
+
+## Code 64: operator forecasters on the port record (`port_forecasters_64`)
+
+Protocol `PROTOCOL_64_port_forecasters.md`. Code 58's methods, re-selected
+on a holdout inside the port fitting record (fit ≤ 1400, 20-step state
+error from origins 1400–1580); validation origins 1600–1980 (20 origins,
+20 steps) scored once. Identity and refit checks at 1e-16. The selection
+table header says "10step" (inherited name); the holdout used 20 steps.
+
+| Method (20 steps) | Spectral RMSE | Field, operator-driven | Gap closed | Beats persistence |
+| --- | --- | --- | --- | --- |
+| Frozen DMD | 0.0407 | 1.477 | 0% | 3 / 20 |
+| Innovation zero | 0.0513 | 1.455 | 2% | 6 / 20 |
+| Linear delay (d = 2, λ = 0.1) | 0.0366 | **0.605** | 82% | **18 / 20** |
+| Quadratic (λ₁ = 1, λ₂ = 1e3) | 0.0388 | 0.655 | 78% | 15 / 20 |
+| NN state step (kept at persistence) | 0.0578 | 0.656 | 78% | 17 / 20 |
+| Measured future operators | 0 | 0.419 | 100% | 20 / 20 |
+| Persistence | – | 0.726 | – | – |
+
+- First Kolmogorov operator forecasts that beat persistence on average
+  (validation). The linear delay model is best on field and spectrum.
+- Several quadratic settings diverged on the holdout; the selected one did
+  not.
+- Forecasts driven by the refitted operators are better than the state
+  models' own forecasts (0.605 against 0.662 for the linear model).
