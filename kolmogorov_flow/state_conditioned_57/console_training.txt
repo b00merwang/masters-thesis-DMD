@@ -1,0 +1,57 @@
+Training State arm, seed 1...
+  Iteration 1: loss 3.87, 20-step standard Q 0.5494, spectrum 0.03442
+  Iteration 50: loss 2.996, 20-step standard Q 1.555, spectrum 0.07722
+  Iteration 100: loss 2.927, 20-step standard Q 1.638, spectrum 0.0819
+  Stopped after 100 iterations without validation improvement.
+Training State arm, seed 2...
+  Iteration 1: loss 3.841, 20-step standard Q 0.5548, spectrum 0.03419
+  Iteration 50: loss 3.065, 20-step standard Q 1.209, spectrum 0.08777
+  Iteration 100: loss 2.99, 20-step standard Q 4.059, spectrum 0.09755
+  Stopped after 100 iterations without validation improvement.
+Training State arm, seed 3...
+  Iteration 1: loss 3.841, 20-step standard Q 0.5684, spectrum 0.03411
+  Iteration 50: loss 2.993, 20-step standard Q 4.38, spectrum 0.08704
+  Iteration 100: loss 2.916, 20-step standard Q 8.603, spectrum 0.115
+  Stopped after 100 iterations without validation improvement.
+Training State arm, seed 4...
+  Iteration 1: loss 3.852, 20-step standard Q 0.5634, spectrum 0.03459
+  Iteration 50: loss 3.005, 20-step standard Q 3.216, spectrum 0.09784
+  Iteration 100: loss 2.931, 20-step standard Q 4.972, spectrum 0.1146
+  Stopped after 100 iterations without validation improvement.
+Training State arm, seed 5...
+  Iteration 1: loss 3.872, 20-step standard Q 0.5587, spectrum 0.03399
+  Iteration 50: loss 3.12, 20-step standard Q 1.373, spectrum 0.07392
+  Iteration 100: loss 3.057, 20-step standard Q 1.512, spectrum 0.07572
+  Stopped after 100 iterations without validation improvement.
+Training History arm, seed 1...
+  Iteration 1: loss 3.803, 20-step standard Q 0.5454, spectrum 0.0349
+  Iteration 50: loss 2.955, 20-step standard Q 2.199, spectrum 0.126
+  Iteration 100: loss 2.86, 20-step standard Q 28.39, spectrum 0.1311
+  Stopped after 100 iterations without validation improvement.
+Training History arm, seed 2...
+  Iteration 1: loss 3.787, 20-step standard Q 0.6249, spectrum 0.03415
+  Iteration 50: loss 2.913, 20-step standard Q 3.608, spectrum 0.07904
+  Iteration 100: loss 2.826, 20-step standard Q 2.402, spectrum 0.09381
+  Stopped after 100 iterations without validation improvement.
+Training History arm, seed 3...
+  Iteration 1: loss 3.795, 20-step standard Q 0.5667, spectrum 0.03445
+  Iteration 50: loss 2.943, 20-step standard Q 2.517, spectrum 0.08815
+  Iteration 100: loss 2.857, 20-step standard Q 2.835, spectrum 0.1071
+  Stopped after 100 iterations without validation improvement.
+Training History arm, seed 4...
+  Iteration 1: loss 3.79, 20-step standard Q 0.5529, spectrum 0.0342
+  Iteration 50: loss 2.909, 20-step standard Q 5.224, spectrum 0.107
+  Iteration 100: loss 2.839, 20-step standard Q 6.483, spectrum 0.1289
+  Stopped after 100 iterations without validation improvement.
+Training History arm, seed 5...
+  Iteration 1: loss 3.797, 20-step standard Q 0.5541, spectrum 0.03435
+  Iteration 50: loss 2.932, 20-step standard Q 5.287, spectrum 0.1003
+  Iteration 100: loss 2.857, 20-step standard Q 14.66, spectrum 0.1096
+  Stopped after 100 iterations without validation improvement.
+{Unable to perform assignment because the size of the left side is 1-by-9 and
+the size of the right side is 1-by-10.
+
+Error in kolmogorov_flow_57_state_conditioned (line 144)
+        seed_rows(end+1,:) = [a cfg.seeds(jseed) selected_iteration(jseed,a) m(end,:)]; %#ok<AGROW>
+        ^^^^^^^^^^^^^^^^^^
+} 
