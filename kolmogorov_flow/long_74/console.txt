@@ -1,0 +1,23 @@
+Run 4 projected: 4749 saves
+  origin 25 of 234
+  origin 50 of 234
+  origin 75 of 234
+  origin 100 of 234
+  origin 125 of 234
+  origin 150 of 234
+  origin 175 of 234
+  origin 200 of 234
+  origin 225 of 234
+                     method                      standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    _________________________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "Linear snapshot model + refit (primary)"       0.11543         0.28634         0.41837          0.54893                   176            
+    "NN snapshot model + refit (second)"            0.10816         0.27454         0.40533          0.52745                   200            
+    "Repeat last + refit (untrained)"               0.11699         0.29312         0.42901          0.56952                   117            
+    "Frozen DMD"                                    0.13317         0.45028          0.8554           5.0898                     0            
+    "Measured future operators"                    0.091442         0.16785          0.2295          0.29352                   234            
+    "Persistence"                                    0.1161         0.29842         0.42985          0.57122                   NaN            
+    "Projection floor"                             0.066799        0.066856        0.066896         0.066849                   NaN            
+
+234 run-4 origins. Primary (linear) confirmed: true. Second (NN) confirmed: true.
+Code 74 finished. Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_74
