@@ -1,30 +1,33 @@
 % make_progress_figures.m: thesis progress figures for the meeting (one PDF).
 % Reads saved result tables; the Kolmogorov stage summary uses the 20-step
-% errors recorded in PROTOCOL_58/60, 64, 67, 73, 74 (validation or test).
+% errors in long_73/75/76 and Code 19 tables (page 1), Codes 18, 19, 71, 74.
 R = fullfile(userpath,'masters-thesis-DMD'); D = fullfile(userpath,'drive_mirror');
 pdf = fullfile(R,'notes','figures','thesis_progress.pdf'); if isfile(pdf), delete(pdf); end
 newfig = @() figure('Color','w','Position',[100 100 900 560]);
 
-%% 1. Overview: error relative to persistence
-O = readtable(fullfile(R,'kinematic_irrational_long','confirm_18','origin_table.csv'));
-m = @(name) mean(O.relative_field_error(strcmp(O.method,name)));
-irr = [m('Operator-history NN Recursive-5: ensemble (Code 10)'), m('State NN One-step: ensemble')]/m('Field persistence');
-kol = [0.435/0.399, 0.491/0.490, 0.529/0.490, 0.469/0.511, 0.527/0.571];
+%% 1. Overview: three forecasters on both flows (error / persistence)
+T19 = readtable(fullfile(R,'kinematic_irrational_long','snapshot_19','test_table.csv'));
+g = @(name) T19.relative_field_error(strcmp(T19.method,name));
+irr = [g('Operator-history NN Recursive-5: ensemble (Code 10)'), g('State NN One-step: ensemble'), ...
+    g('Snapshot NN + refit (Code 19)')]/g('Field persistence');
+T75 = readtable(fullfile(D,'long_75','summary_table.csv')); T76 = readtable(fullfile(D,'long_76','summary_table.csv'));
+q = @(T,name) T.standard_Q_20(strcmp(T.method,name));
+kol = [q(T75,'History NN (operators in, operator out)'), q(T76,'State-input NN (operator + states in, operator out)'), ...
+    q(T76,'NN snapshot model + refit (Code 73)')]/q(T76,'Persistence');
+cats = categorical({'History NN','State-input NN','Snapshot NN'},{'History NN','State-input NN','Snapshot NN'});
 f = newfig(); try, f.Theme = 'light'; catch, end
-tiledlayout(1,2,'TileSpacing','compact');
-nexttile; bar(categorical({'History NN','State-input NN'},{'History NN','State-input NN'}),irr); hold on
-yline(1,'k--','Persistence'); ylim([0 3]); ylabel('Field error / persistence error'); grid on
-title('Irrational flow (untouched data)');
-text(1:2,irr+0.08,compose('%.2f',irr),'HorizontalAlignment','center');
-nexttile; c = categorical({'Original record','Extended, rank 50','Extended, rank 200','Long runs: validation','Long runs: TEST'}, ...
-    {'Original record','Extended, rank 50','Extended, rank 200','Long runs: validation','Long runs: TEST'});
-bar(c,kol); hold on; yline(1,'k--','Persistence'); ylim([0 1.3]); grid on
-title('Kolmogorov flow: best learned forecast, 4 time units');
-text(1:5,kol+0.04,compose('%.2f',kol),'HorizontalAlignment','center');
-sgtitle('Progress: below 1 means the forecast beats persistence');
+b = bar(cats,[irr(:) kol(:)]); hold on; set(gca,'YScale','log'); ylim([0.05 30]);
+yline(1,'k--','Persistence','LabelHorizontalAlignment','left'); grid on
+ylabel('Field error / persistence error (log scale)');
+legend(b,{'Irrational flow (fresh test, Code 19)','Kolmogorov flow (run 3, 4 time units)'},'Location','northeast');
+for k = 1:2
+    text(b(k).XEndPoints,b(k).YEndPoints*1.15,compose('%.2f',b(k).YData),'HorizontalAlignment','center');
+end
+title('Only the snapshot NN beats persistence on both flows');
 exportgraphics(f,pdf,'ContentType','vector','BackgroundColor','white','Append',true); close(f);
 
 %% 2. Irrational confirmation per origin
+O = readtable(fullfile(R,'kinematic_irrational_long','confirm_18','origin_table.csv'));
 names = {'Field persistence','Operator-history NN Recursive-5: ensemble (Code 10)','State NN One-step: ensemble'};
 labels = {'Persistence',['History NN (' char(195) ' history in)'],['State-input NN (' char(195) ' + states in)']};
 f = newfig(); try, f.Theme = 'light'; catch, end
@@ -80,5 +83,26 @@ xlabel('Forecast horizon (time units)'); ylabel('Relative field error');
 legend({['NN snapshot model + ' char(195) ' refit'],['Linear snapshot model + ' char(195) ' refit'],'Persistence', ...
     ['Measured future ' char(195)],'Frozen DMD (5.09 at 4 time units)'},'Location','northwest','Interpreter','none');
 title('Kolmogorov untouched test (run 4): NN beats persistence at 200 of 234 origins');
+exportgraphics(f,pdf,'ContentType','vector','BackgroundColor','white','Append',true); close(f);
+%% 7. Irrational fresh test per origin (Code 19)
+O19 = readtable(fullfile(R,'kinematic_irrational_long','snapshot_19','origin_table.csv'));
+f = newfig(); try, f.Theme = 'light'; catch, end
+semilogy(O19.origin_time,O19.persistence,'-^',O19.origin_time,O19.state_input_nn_ensemble,'-o', ...
+    O19.origin_time,O19.snapshot_nn,'-s',O19.origin_time,O19.delay5_refit_reference,'--d','LineWidth',1.5);
+grid on; xlabel('Forecast origin (time)'); ylabel('Relative field error (59 steps)');
+legend({'Persistence',['State-input NN (' char(195) ' + states in)'],['Snapshot NN + ' char(195) ' refit'], ...
+    ['Delay-5 linear state model + ' char(195) ' refit']},'Location','southoutside','NumColumns',2,'Interpreter','none');
+title('Irrational flow, fresh origins (Code 19): snapshot NN beats persistence at 8 of 8');
+exportgraphics(f,pdf,'ContentType','vector','BackgroundColor','white','Append',true); close(f);
+
+%% 8. Kolmogorov run 3: operator-output vs snapshot forecasts against horizon
+t = [1 5 10 20]*0.2; row = @(T,name) T{strcmp(T.method,name),2:5};
+f = newfig(); try, f.Theme = 'light'; catch, end
+plot(t,row(T75,'History NN (operators in, operator out)'),'-s',t,row(T76,'State-input NN (operator + states in, operator out)'),'--o', ...
+    t,row(T76,'NN snapshot model + refit (Code 73)'),'-d',t,row(T76,'Persistence'),'-^',t,row(T76,'Measured future operators'),':x','LineWidth',1.5);
+grid on; xlim([0 4.2]); xlabel('Forecast horizon (time units)'); ylabel('Relative field error');
+legend({'History NN (= frozen DMD)','State-input NN (= frozen DMD)',['Snapshot NN + ' char(195) ' refit'],'Persistence', ...
+    ['Measured future ' char(195)]},'Location','northwest','Interpreter','none');
+title('Kolmogorov run 3 (Codes 73, 75, 76): operator-output NNs learn nothing usable');
 exportgraphics(f,pdf,'ContentType','vector','BackgroundColor','white','Append',true); close(f);
 disp(pdf)
