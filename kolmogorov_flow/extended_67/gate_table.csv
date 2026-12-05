@@ -1,0 +1,4 @@
+method,ensemble_holdout_Q,iteration0_holdout_Q,any_seed_trained,beats_own_start,validation_Q_20,primary
+State-input operator NN,0.786477693731693,0.786477693731693,0,0,1.10534063731661,0
+State-step NN + refit,0.364964972641057,0.364964972641057,0,0,0.484316421208109,1
+Rollout state NN (K = 5) + refit,0.364964972641057,0.364964972641057,0,0,0.484316421208109,0

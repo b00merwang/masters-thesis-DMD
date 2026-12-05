@@ -37,3 +37,22 @@ untouched test (Code 68, protocol committed first) only if
 - its validation 20-step standard_Q is below persistence (0.490), and
 - it improves on its own iteration-0 forecast on the holdout (a trained
   network, not the untrained rule).
+
+## Outcome (recorded after the run)
+
+Run 2026-12-04 (`extended_67/console.txt`). **Gate failed.** Every seed of
+every NN kept iteration 0:
+
+- Operator NN: holdout rollouts of 100–650 after training (frozen start
+  0.787); validation = frozen DMD, 1.105.
+- State-step and rollout NNs (all K): training worsened the holdout score
+  at once (start 0.365); all kept the untrained rule "repeat the last
+  state and refit", which gives validation 0.484 against persistence
+  0.490 (20/30 origins). Not a learned result.
+- Linear ridge (d = 1, lambda = 10): holdout 0.524, validation 0.529.
+- Measured operators 0.270; projection floor 0.065.
+
+Check after the run (`extended_67/forcing_phase_check.m`): the forced
+vorticity mode keeps magnitude 1.581 and phase within ±0.4 rad of 0 over
+all 3000 snapshots (net drift −0.06 rad), so the forcing is stationary;
+slow forcing drift does not explain the failure to generalize.
