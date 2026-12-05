@@ -358,7 +358,7 @@ snapshots before 280, scored on the Code 58 holdout. Errors stay between
 (0.434). State persistence is 0.298 throughout. More data helps the
 quadratic model a little, with no sign it would reach persistence soon.
 
-## Codes 62–72: Fortran-generated data (extended record, fine record, long runs)
+## Codes 62–75: Fortran-generated data (extended record, fine record, long runs)
 
 Every code below has a `PROTOCOL_NN_*.md` committed before it ran, with the
 outcome appended afterwards. Fortran inputs: `diablo_matlab/fortran_check/`.
