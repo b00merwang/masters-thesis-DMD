@@ -1,0 +1,96 @@
+K = 5, seed 1 (start 0.3699)...
+  it 50: loss 99.51, holdout Q 0.4051 (best 0.3699 at 0)
+  it 100: loss 88.24, holdout Q 0.4302 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (14 s)
+K = 5, seed 2 (start 0.3699)...
+  it 50: loss 98.11, holdout Q 0.3975 (best 0.3699 at 0)
+  it 100: loss 87.39, holdout Q 0.4055 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (9 s)
+K = 5, seed 3 (start 0.3699)...
+  it 50: loss 97.7, holdout Q 0.4016 (best 0.3699 at 0)
+  it 100: loss 86.49, holdout Q 0.4178 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (8 s)
+K = 5, seed 4 (start 0.3699)...
+  it 50: loss 98.85, holdout Q 0.4167 (best 0.3699 at 0)
+  it 100: loss 87.67, holdout Q 0.4192 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (8 s)
+K = 5, seed 5 (start 0.3699)...
+  it 50: loss 98.06, holdout Q 0.4040 (best 0.3699 at 0)
+  it 100: loss 86.95, holdout Q 0.4332 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (9 s)
+K = 10, seed 1 (start 0.3699)...
+  it 50: loss 208.9, holdout Q 0.4002 (best 0.3699 at 0)
+  it 100: loss 181.9, holdout Q 0.4095 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (11 s)
+K = 10, seed 2 (start 0.3699)...
+  it 50: loss 206.5, holdout Q 0.3943 (best 0.3699 at 0)
+  it 100: loss 182, holdout Q 0.4051 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (10 s)
+K = 10, seed 3 (start 0.3699)...
+  it 50: loss 204.7, holdout Q 0.3967 (best 0.3699 at 0)
+  it 100: loss 180.2, holdout Q 0.4092 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (10 s)
+K = 10, seed 4 (start 0.3699)...
+  it 50: loss 208.8, holdout Q 0.4090 (best 0.3699 at 0)
+  it 100: loss 183, holdout Q 0.3992 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (10 s)
+K = 10, seed 5 (start 0.3699)...
+  it 50: loss 204.5, holdout Q 0.4029 (best 0.3699 at 0)
+  it 100: loss 176.9, holdout Q 0.4140 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (10 s)
+K = 20, seed 1 (start 0.3699)...
+  it 50: loss 362.8, holdout Q 0.3972 (best 0.3699 at 0)
+  it 100: loss 313.8, holdout Q 0.4003 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (17 s)
+K = 20, seed 2 (start 0.3699)...
+  it 50: loss 361, holdout Q 0.3882 (best 0.3699 at 0)
+  it 100: loss 316.3, holdout Q 0.3916 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (16 s)
+K = 20, seed 3 (start 0.3699)...
+  it 50: loss 362.1, holdout Q 0.3912 (best 0.3699 at 0)
+  it 100: loss 317, holdout Q 0.3976 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (18 s)
+K = 20, seed 4 (start 0.3699)...
+  it 50: loss 367.3, holdout Q 0.4085 (best 0.3699 at 0)
+  it 100: loss 322, holdout Q 0.4119 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (17 s)
+K = 20, seed 5 (start 0.3699)...
+  it 50: loss 356.2, holdout Q 0.4043 (best 0.3699 at 0)
+  it 100: loss 308.9, holdout Q 0.3909 (best 0.3699 at 0)
+  selected iteration 0, holdout Q 0.3699 (16 s)
+Chosen K = 5 (mean selected-seed holdout [0.3699 0.3699 0.3699]).
+    K     mean_seed_holdout_Q    best_seed_holdout_Q    worst_seed_holdout_Q    ensemble_holdout_Q    mean_selected_iteration
+    __    ___________________    ___________________    ____________________    __________________    _______________________
+
+     5          0.36987                0.36987                0.36987                0.36987                     0           
+    10          0.36987                0.36987                0.36987                0.36987                     0           
+    20          0.36987                0.36987                0.36987                0.36987                     0           
+
+    seed    it_K5    it_K10    it_K20    hold_K5    hold_K10    hold_K20
+    ____    _____    ______    ______    _______    ________    ________
+
+     1        0        0         0       0.36987    0.36987     0.36987 
+     2        0        0         0       0.36987    0.36987     0.36987 
+     3        0        0         0       0.36987    0.36987     0.36987 
+     4        0        0         0       0.36987    0.36987     0.36987 
+     5        0        0         0       0.36987    0.36987     0.36987 
+
+                   method                   operator_RMSE    spectrum_RMSE    standard_Q_20    gap_closed_pct    origins_beating_persistence_of_30
+    ____________________________________    _____________    _____________    _____________    ______________    _________________________________
+
+    "Rollout state NN (K = 5), ensemble"      0.035707         0.051021          0.48999           63.203                        16               
+    "Frozen DMD"                              0.035325         0.038657          0.67395                0                       NaN               
+    "Measured future operators"                      0                0          0.38288              100                       NaN               
+    "Persistence"                                  NaN              NaN          0.49015              NaN                       NaN               
+    "Projection floor"                             NaN              NaN          0.24305              NaN                       NaN               
+
+    steps    rollout_state_nn    frozen     measured    persistence    projection
+    _____    ________________    _______    ________    ___________    __________
+
+      1          0.25255         0.25388    0.25059       0.10007       0.24443  
+      5          0.31271         0.34059    0.28583       0.26076       0.24339  
+     10          0.39145         0.47844    0.32687       0.37645       0.24157  
+     20          0.48999         0.67395    0.38288       0.49015       0.24305  
+
+Gate (validation 20-step standard_Q below persistence 0.4901): true
+Code 65 finished (validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/extended_65

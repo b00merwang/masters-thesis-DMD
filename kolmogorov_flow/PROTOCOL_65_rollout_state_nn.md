@@ -45,3 +45,17 @@ The method goes to the untouched test (Code 66, protocol committed first)
 only if its validation ensemble has pooled 20-step standard_Q below
 persistence (0.490). Otherwise the extended-record result is reported as
 negative and the test block is not spent.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-04 (`extended_65/console.txt`). **Rollout training did not
+help.** For every K and every seed, training lowered the K-step training
+loss (by about 12–15% in 100 iterations) while the holdout score got worse
+(0.39–0.43 against 0.370), so every seed kept iteration 0, the untrained
+rule "repeat the last state and refit".
+
+Validation: 0.48999 against persistence 0.49015 (16/30 origins), the same
+numbers as the untrained Code 64 state-step row. The gate is met by
+0.0002, but by an untrained rule, not a learned network, and by a margin
+that is a tie. **The NN method failed its gate in substance; the test
+block is not spent on it.**
