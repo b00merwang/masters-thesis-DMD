@@ -34,18 +34,44 @@ We check operator, spectral, and field errors against persistence and frozen-DMD
 
 Schmid develops DMD for numerical and experimental data \cite{schmid}, while Kutz et al.\ describe its theory, implementation, and extensions \cite{kutz2016}. Dylewsky et al.\ use windowed DMD to study systems with multiple time scales \cite{dylewsky}. Baddoo et al.\ introduce physics-informed constraints into the fitted DMD operator through physics-informed DMD \cite{baddoo}. Oakley's research report on DMD motivates our own research question \cite{oakley}.
 
+Zhang et al.\ update windowed DMD operators online by exact low-rank corrections \cite{zhang2019online}. Arbabi and Mezi\'c apply DMD to delay-embedded (Hankel) data \cite{arbabi2017hankel}, and Baddoo et al.\ learn kernel models with linear and nonlinear disambiguation optimization (LANDO) \cite{baddoo2022lando}. Peherstorfer and Willcox infer linear-plus-quadratic reduced models from trajectory data through operator inference \cite{peherstorfer2016opinf}. We use each of these as a baseline or as a model of the state dynamics.
+
 \section{Mathematical Background}
 \label{sec:background}
 
 \subsection{Proper Orthogonal Decomposition}
+
+We use the snapshot POD \cite{berkooz1993pod}.
+
 \subsection{Fourier/POD Basis for Periodic Domains}
 \subsection{Dynamic Mode Decomposition}
+
+We use exact DMD in a POD basis \cite{schmid,kutz2016}.
+
 \subsection{Sliding-Window DMD}
+
+Windowed DMD refits the operator on the most recent snapshots \cite{dylewsky,zhang2019online}.
+
 \subsection{The Operator-Update Identity}
+
+The identity is related to the rank-one updates of online and windowed DMD \cite{zhang2019online}.
+
 \subsection{Physics-Informed DMD}
+
+We impose shift equivariance through physics-informed DMD \cite{baddoo}.
+
 \subsection{Delay-Coordinate (Hankel) DMD}
+
+Hankel DMD applies DMD to time-delay coordinates \cite{arbabi2017hankel}.
+
 \subsection{Kernel Regression with LANDO}
+
+LANDO fits a kernel model and extracts its linear part \cite{baddoo2022lando}.
+
 \subsection{Operator Inference for State Models}
+
+Quadratic state models are fitted by operator inference \cite{peherstorfer2016opinf} with Tikhonov (ridge) regularization \cite{hoerl1970ridge}.
+
 \subsection{Neural Forecasting of Operators}
 
 \section{Flow Definitions and Governing Equations}
@@ -143,6 +169,9 @@ The physical sampling interval of the supplied BIN record has not been confirmed
 \section{Experimental Methods}
 \label{sec:methods}
 \subsection{Data Generation and Records}
+
+The Kolmogorov records are generated with the Diablo solver \cite{diablo}, compiled with FFTW 2.1.5 \cite{frigo1998fftw}.
+
 \subsection{Fitting, Validation, and Untouched Test Splits}
 \subsection{Pre-Registered Protocols and Validation Gates}
 \subsection{Spatial Bases, Retained Ranks, and Window Lengths}
@@ -150,12 +179,18 @@ The physical sampling interval of the supplied BIN record has not been confirmed
 \subsection{State Forecasts with Exact Window Refits}
 \subsection{Network Architectures}
 \subsection{Training Losses and Optimization}
+
+Networks are trained with L-BFGS \cite{liu1989lbfgs}.
+
 \subsection{One-Step, Recursive, and Rollout Training}
 \subsection{Checkpoint Selection}
 \subsection{Random Seeds and Ensembles}
 \subsection{Rolling One-Step and Autonomous Forecasts}
 \subsection{Baselines: Persistence, Frozen DMD, and Measured Operators}
 \subsection{Operator, Spectral, and Field Errors}
+
+Predicted and reference eigenvalues are paired by a minimum-cost assignment \cite{kuhn1955hungarian}.
+
 
 \section{Synthetic-Flow Results}
 \subsection{Scalar Signal}
