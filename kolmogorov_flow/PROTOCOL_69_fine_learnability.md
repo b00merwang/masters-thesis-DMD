@@ -17,3 +17,23 @@ not read.
    (one tanh layer, L-BFGS, checkpoints at 50/200/1000 iterations).
    Diagnostic only: nothing is selected for later use from these numbers
    except which model families are worth a pre-registered NN code.
+
+## Outcome (recorded after the run)
+
+Rank 200 on the fine fitting saves: 10 blocks, discarded 0.056 of the
+fitting field; mean change per fine step 0.0095. (First launch stopped on a
+table-width typo after the basis was saved; the rerun reloaded the basis.)
+
+Forward-in-time holdout ratios (forecast error / repeat-last error) at
+1, 10, 50, 200 fine steps: every model is above 1 at every horizon.
+Best: NN width 32 at 50 iterations, 1.22 / 1.22 / 1.24 / 1.28. Linear
+models fit training at 0.03–0.29 and give 1.4–3.7 on the holdout; the
+width-256 NN fits training at 0.065 and gives 1.9–5.6. Finer sampling did
+not make the map learnable forward in time.
+
+Follow-up on the coarse rank-200 record (interactive, same evening):
+linear residual ridge trained on the last 20 / 40 / 80 / 160 / 320 time
+units before the holdout gives one-step holdout ratios (lambda = 100)
+1.08 / 1.11 / 1.23 / 1.44 / 1.56: more training history makes the
+forecast worse. State autocorrelation at lags 1, 5, 10, 25 snapshots:
+0.93, 0.43, 0.23, 0.09 (decorrelation about 1–2 time units).
