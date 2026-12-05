@@ -378,8 +378,10 @@ held fixed.
 | 68 | Fortran | `fine_68/` | New record saved every 10 solver steps | 10,001 saves |
 | 69 | `kolmogorov_flow_69_fine_learnability.m` | `fine_69/` | Learnability on the fine record | Same failure; more history made linear models worse |
 | 70 | Fortran, `run_pipeline_70_72.sh` | (Mac: `drive_mirror/long_run_1..4`) | Four long independent runs (1–2 training, 3 validation, 4 untouched test) | 10,007 / 10,007 / 5,018 / 5,001 saves |
-| 71 | `kolmogorov_flow_71_long_learnability.m` | `long_71/` | Learning curve on the long runs, ranks 100 and 200 | Running |
-| 72 | `kolmogorov_flow_72_long_validation.m` | `long_72/` | Chosen snapshot model + exact refit, validated on run 3 | Pending |
+| 71 | `kolmogorov_flow_71_long_learnability.m` | `long_71/` | Learning curve on the long runs, ranks 100 and 200 | Learnable and data-limited |
+| 72 | `kolmogorov_flow_72_long_validation.m` | `long_72/` | Chosen (linear) snapshot model + exact refit, validated on run 3 | 0.487 vs persistence 0.511 |
+| 73 | `kolmogorov_flow_73_long_nn_validation.m` | `long_73/` | NN snapshot model + exact refit on run 3 | 0.469 vs 0.511, 195/235 |
+| 74 | `kolmogorov_flow_74_long_test.m` | `long_74/`, `notes/figures/kolmogorov_run4_test.png` | Untouched test on run 4 | Both confirmed; NN 0.527 vs 0.571, 200/234 |
 
 Diagnostics not numbered as codes: `diag59.m` (L-BFGS fix), `diag64.m`,
 `diag67.m`, `rank_check_63.m`, `extended_67/forcing_phase_check.m`.

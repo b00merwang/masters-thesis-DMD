@@ -5,7 +5,7 @@ MATLAB experiments on Dynamic Mode Decomposition (DMD) and neural-network foreca
 ## Status
 
 - **Irrational-frequency flow:** the state-input NN operator forecast beats persistence on untouched data at 8 of 8 origins (Codes 17–18).
-- **Kolmogorov flow:** no learned model has beaten persistence yet. The flow is predictable from its full state (twin runs), rank 200 leaves room (measured operators 0.270 vs persistence 0.490), and learned models fail forward in time. Codes 70–72 test whether more independent data fixes this. See the [Kolmogorov index](kolmogorov_flow/README.md#codes-6272-fortran-generated-data-extended-record-fine-record-long-runs).
+- **Kolmogorov flow:** confirmed on untouched data. The flow is predictable from its full state (twin runs), rank 200 leaves room (measured operators 0.270 vs persistence 0.490), and learned models fail forward in time. With four long independent runs (Codes 70–74), the NN snapshot forecast with exact Ã refits beats persistence on an untouched run: 0.527 vs 0.571 at 4 time units, 200 of 234 origins. See the [Kolmogorov index](kolmogorov_flow/README.md#codes-6272-fortran-generated-data-extended-record-fine-record-long-runs).
 - **Key idea:** the [operator-update identity](notes/operator_update_identity.md): the next window operator is determined by the next snapshot.
 
 ## Use of AI tools
