@@ -37,3 +37,10 @@ It tracks the old record only briefly; it is not a copy of bin01501–04500.
 - The DMD window keeps its physical length of 10 time units (500 fine
   pairs) unless a later protocol states and justifies a change.
 - The old coarse test block bin03601–bin04500 remains untouched.
+
+## Outcome (recorded after the run)
+
+Finished 2026-12-04 evening: 10,001 saves (steps 0–100000 every 10), all
+705,952 bytes, normal exit, no NaN or error lines in the log
+(`fine_68/run_summary.txt`). Saves 8001–10000 (the test segment) were
+checked only for count and size. Code 69 used saves j <= 6000 only.
