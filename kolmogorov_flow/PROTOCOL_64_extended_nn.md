@@ -49,3 +49,26 @@ Method 1 is the primary. It goes to the untouched test (Code 65) as the
 primary whatever this validation shows; Code 65's protocol will be
 committed before the test block is read. Validation results here are
 not a confirmation.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-04 (`extended_64/console.txt`). **No trained network improved
+on its untrained starting point on the fitting holdout.** Every seed of
+every NN selected iteration 0:
+
+- Operator NNs (state input and history input): trained checkpoints gave
+  holdout 20-step errors of 3–50 (recursive rollouts blow up), so
+  iteration 0, which is frozen DMD exactly, was kept. Validation 0.674 =
+  frozen DMD.
+- State-step NN: iteration 0 is the zero-output network, i.e. the last
+  state repeated and the window refitted. That untrained rule gives
+  validation 0.490 (16/30 origins below persistence), equal to
+  persistence (0.490). It is not a learned result.
+- Linear delay ridge (d = 2, lambda = 10): 0.491, 14/30. Quadratic OpInf
+  (1, 1000): 0.505, 9/30.
+- References: frozen 0.674, measured operators 0.383, persistence 0.490,
+  projection floor 0.243. Future-isolation check 0; Jacobian 2e-16.
+
+The primary (method 1) has collapsed to frozen DMD, so sending it to the
+test block would only test frozen DMD. Code 65 is held until the failure
+is diagnosed on fitting data.
