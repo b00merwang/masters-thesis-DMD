@@ -36,3 +36,21 @@ test follows from it.
 Note added before the run: the first Code 73 origin (save 51) has no
 operator history (it needs windows ending at saves 47–51), so Code 75 scores
 the other 234 run-3 origins; the references are recomputed on those 234.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-05 (`long_75/console.txt`). With the long-run basis, q = 2,566
+(12,830 inputs). All five seeds kept iteration 0: training made the holdout
+rollouts diverge (ratios 80–240 against 3.70 for frozen DMD), so the
+history NN equals frozen DMD.
+
+| method (234 run-3 origins) | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| History NN (operators in, operator out) | 0.1197 | 0.3890 | 0.7111 | 2.0168 | 0 / 234 |
+| Frozen DMD | 0.1197 | 0.3890 | 0.7111 | 2.0168 | 0 / 234 |
+| Persistence | 0.1049 | 0.2711 | 0.3886 | 0.5112 | – |
+| NN snapshot model + refit (Code 73, 235 origins) | 0.0974 | 0.2444 | 0.3626 | 0.4694 | 195 / 235 |
+| Measured future operators | 0.0847 | 0.1563 | 0.2160 | 0.2794 | 234 / 234 |
+
+With the same rank, data and scoring under which the snapshot NN beats
+persistence, the operator-history NN learns nothing usable.

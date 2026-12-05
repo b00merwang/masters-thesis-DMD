@@ -382,6 +382,7 @@ held fixed.
 | 72 | `kolmogorov_flow_72_long_validation.m` | `long_72/` | Chosen (linear) snapshot model + exact refit, validated on run 3 | 0.487 vs persistence 0.511 |
 | 73 | `kolmogorov_flow_73_long_nn_validation.m` | `long_73/` | NN snapshot model + exact refit on run 3 | 0.469 vs 0.511, 195/235 |
 | 74 | `kolmogorov_flow_74_long_test.m` | `long_74/`, `notes/figures/kolmogorov_run4_test.png` | Untouched test on run 4 | Both confirmed; NN 0.527 vs 0.571, 200/234 |
+| 75 | `kolmogorov_flow_75_history_nn_control.m` | `long_75/` | Operator-history NN at rank 200 on the long runs (control) | Kept frozen DMD: 2.02 vs persistence 0.511, 0/234 |
 
 Diagnostics not numbered as codes: `diag59.m` (L-BFGS fix), `diag64.m`,
 `diag67.m`, `rank_check_63.m`, `extended_67/forcing_phase_check.m`.

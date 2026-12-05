@@ -1,0 +1,50 @@
+Fitting operators...
+9200 training targets, 12830 inputs
+Holdout frozen-DMD ratio 3.6953
+History NN seed 1...
+  it 50: loss 3.415, holdout 160.2746 (best 3.6953 at 0)
+  it 100: loss 3.382, holdout 209.2855 (best 3.6953 at 0)
+  selected 0, holdout 3.6953 (830 s)
+History NN seed 2...
+  it 50: loss 3.414, holdout 103.4961 (best 3.6953 at 0)
+  it 100: loss 3.382, holdout 81.8747 (best 3.6953 at 0)
+  selected 0, holdout 3.6953 (787 s)
+History NN seed 3...
+  it 50: loss 3.418, holdout 115.0611 (best 3.6953 at 0)
+  it 100: loss 3.385, holdout 125.6329 (best 3.6953 at 0)
+  selected 0, holdout 3.6953 (693 s)
+History NN seed 4...
+  it 50: loss 3.416, holdout 86.0561 (best 3.6953 at 0)
+  it 100: loss 3.385, holdout 238.6536 (best 3.6953 at 0)
+  selected 0, holdout 3.6953 (426 s)
+History NN seed 5...
+  it 50: loss 3.414, holdout 137.9038 (best 3.6953 at 0)
+  it 100: loss 3.381, holdout 367.8628 (best 3.6953 at 0)
+  selected 0, holdout 3.6953 (514 s)
+Ensemble holdout ratio 3.6953 (frozen 3.6953)
+  origin 25 of 234
+  origin 50 of 234
+  origin 75 of 234
+  origin 100 of 234
+  origin 125 of 234
+  origin 150 of 234
+  origin 175 of 234
+  origin 200 of 234
+  origin 225 of 234
+         0    3.6953
+         0    3.6953
+         0    3.6953
+         0    3.6953
+         0    3.6953
+
+                     method                      standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    _________________________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "History NN (operators in, operator out)"       0.11968         0.38901         0.71109           2.0168                     0            
+    "Frozen DMD"                                    0.11968         0.38901         0.71109           2.0168                     0            
+    "Measured future operators"                    0.084721         0.15628         0.21598          0.27939                   234            
+    "Persistence"                                   0.10494         0.27106         0.38862          0.51115                   NaN            
+    "Projection floor"                              0.06344        0.063346        0.063041         0.063021                   NaN            
+    "NN snapshot model + refit (Code 73)"          0.097402         0.24439         0.36261          0.46936                   195            
+
+Code 75 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_75
