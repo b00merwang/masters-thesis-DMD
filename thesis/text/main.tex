@@ -54,7 +54,7 @@ Windowed DMD refits the operator on the most recent snapshots \cite{dylewsky,zha
 
 \subsection{The Operator-Update Identity}
 
-The identity is related to the rank-one updates of online and windowed DMD \cite{zhang2019online}.
+The identity is related to the rank-one updates of online and windowed DMD \cite{zhang2019online}. We derive it and its consequences for forecasting in Section~\ref{sec:theory}.
 
 \subsection{Physics-Informed DMD}
 
@@ -72,7 +72,7 @@ LANDO fits a kernel model and extracts its linear part \cite{baddoo2022lando}.
 
 Quadratic state models are fitted by operator inference \cite{peherstorfer2016opinf} with Tikhonov (ridge) regularization \cite{hoerl1970ridge}.
 
-\subsection{Neural Forecasting of Operators}
+\subsection{Neural Forecasting of Operators and States}
 
 \section{Flow Definitions and Governing Equations}
 \label{sec:flows}
@@ -145,26 +145,21 @@ d(k_x,k_z)=\frac{1}{\lfloor\sqrt{k_x^2+k_z^2}\rfloor^2}
 \]
 when the denominator is nonzero. Here $k_x,k_z$ are the spatial wavenumbers. The implemented update suppresses modes with zero integer radius.
 
-% TODO: the records used from Code 62 on (and, by reproduction, the original
-% BIN files) use the random-phase additive forcing line in periodic.f, not
-% the rescaling below. Rewrite this paragraph.
-After each full time step, the code rescales the nonzero vorticity coefficient with integer Fourier indices $(2,2)$:
+After each full time step, the code forces the vorticity coefficient with integer Fourier indices $(2,2)$ by a random-phase addition. With $\theta$ drawn uniformly from $(-\pi/50,\pi/50)$ and $\rho=e^{i\theta}$,
 \[
-\widehat\omega_{2,2}\leftarrow
-\widehat\omega_{2,2}
-\sqrt{\frac{2.5}{|\widehat\omega_{2,2}|^2}}.
+\widehat\omega_{2,2}\leftarrow\widehat\omega_{2,2}+\alpha\rho,\qquad
+\alpha=\sqrt{\beta^2-|\widehat\omega_{2,2}|^2+E_0}-\beta,\qquad
+\beta=\operatorname{Re}\bigl(\widehat\omega_{2,2}\,\bar\rho\bigr),
 \]
-This fixes its squared magnitude at $2.5$ while preserving its phase. The initial state is supplied by a numerical restart.
+where $E_0=2.5$. The coefficient $\alpha$ is the root of $|\widehat\omega_{2,2}+\alpha\rho|^2=E_0$, so the update fixes the squared magnitude at $2.5$ while adding a small random change of direction. All records used for the forecasts in Section~\ref{sec:kolmogorov} were generated with this forcing, which also reproduces the original BIN files. The initial state is supplied by a numerical restart.
 
 \subsection{Flow Details}
 
 The synthetic examples use $\Delta t=0.02$. The synthetic velocity fields use $10\times10$ grids, with the repeated endpoint omitted on the periodic domains.
 
-The turbulent solver uses a $256\times256$ Fourier pseudospectral grid, the two-thirds dealiasing rule, three Runge--Kutta stages, and Crank--Nicolson viscous updates. The supplied \texttt{case1} configuration uses solver step $\delta t=0.002$. The MATLAB port retains the source's forcing and output order, including its stored last-stage velocities.
+The turbulent solver uses a $256\times256$ Fourier pseudospectral grid, the two-thirds dealiasing rule, three Runge--Kutta stages, and Crank--Nicolson viscous updates. The supplied \texttt{case1} configuration uses solver step $\delta t=0.002$. The Kolmogorov records used for forecasting are generated with the original Fortran code; an earlier MATLAB port of the solver is kept in the repository.
 
-% TODO: the BIN spacing is now measured: 100 solver steps = 0.2 time units.
-% The MATLAB-port sentence above is also out of date (data now from Fortran).
-The physical sampling interval of the supplied BIN record has not been confirmed, so we report the turbulent-flow forecast horizons in snapshot steps.
+Snapshots are saved every 100 solver steps, so consecutive snapshots are $0.2$ time units apart. We measured this spacing by reproducing the supplied BIN record from its restart file. Forecast horizons of 1, 5, 10 and 20 snapshots correspond to $0.2$, $1$, $2$ and $4$ time units.
 
 \section{Experimental Methods}
 \label{sec:methods}
@@ -175,8 +170,12 @@ The Kolmogorov records are generated with the Diablo solver \cite{diablo}, compi
 \subsection{Fitting, Validation, and Untouched Test Splits}
 \subsection{Pre-Registered Protocols and Validation Gates}
 \subsection{Spatial Bases, Retained Ranks, and Window Lengths}
-\subsection{Network Inputs: Operator Histories and Window States}
-\subsection{State Forecasts with Exact Window Refits}
+\subsection{Forecasters}
+\label{sec:forecasters}
+\subsubsection{History NN: Operators In, Operator Out}
+\subsubsection{State-Input NN: Operator and States In, Operator Out}
+\subsubsection{Snapshot NN: States In, State Out, Exact Refit}
+\subsubsection{Linear Snapshot Model}
 \subsection{Network Architectures}
 \subsection{Training Losses and Optimization}
 
@@ -185,12 +184,19 @@ Networks are trained with L-BFGS \cite{liu1989lbfgs}.
 \subsection{One-Step, Recursive, and Rollout Training}
 \subsection{Checkpoint Selection}
 \subsection{Random Seeds and Ensembles}
-\subsection{Rolling One-Step and Autonomous Forecasts}
+\subsection{Forecast Loop: Predict, Refit, Advance}
 \subsection{Baselines: Persistence, Frozen DMD, and Measured Operators}
 \subsection{Operator, Spectral, and Field Errors}
 
 Predicted and reference eigenvalues are paired by a minimum-cost assignment \cite{kuhn1955hungarian}.
 
+
+\section{Forecasting Operators through Snapshots}
+\label{sec:theory}
+\subsection{The Operator-Update Identity}
+\subsection{Non-Identifiability from Operator Histories}
+\subsection{From State Errors to Operator Errors}
+\subsection{Consequence: Predict the Snapshot, Refit the Operator}
 
 \section{Synthetic-Flow Results}
 \subsection{Scalar Signal}
@@ -205,31 +211,80 @@ Predicted and reference eigenvalues are paired by a minimum-cost assignment \cit
 \subsubsection{Hankel-DMD on the Operator Sequence}
 \subsubsection{LANDO on the Operator Sequence}
 \subsubsection{Operator, Spectral and Field Accuracy Compared}
-\subsubsection{State-Conditioned Operator Forecasts}
-\subsubsection{Confirmatory Test on Untouched Data}
+\subsubsection{State-Input Operator NN}
+\subsubsection{Confirmatory Test of the State-Input NN}
+\subsubsection{Snapshot NN with Exact Refits}
+\subsubsection{Summary: Operator-Output versus Snapshot Forecasts}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\hline
+Forecaster & Field error (59 steps) & Origins beating persistence \\
+\hline
+History NN (Recursive-5 ensemble) & 1.50 & 3/8 \\
+State-input NN (One-step ensemble) & 0.227 & 8/8 \\
+Delay-5 linear state model + refit & 0.061 & 8/8 \\
+Snapshot NN + refit & 0.077 & 8/8 \\
+Field persistence & 0.528 & -- \\
+Frozen DMD & 7.82 & 2/8 \\
+Measured future operators & 0.061 & 8/8 \\
+\hline
+\end{tabular}
+\caption{Irrational-frequency flow, fresh origins $t=60,62,\dots,74$ (Code 19). Relative field error over 59 steps, averaged over origins.}
+\label{tab:irr-summary}
+\end{table}
 
 \section{Kolmogorov Flow Results}
-\subsection{Spatial Projection and Rank Selection}
-\subsection{Window Length and Conditioning}
-\subsection{Ordinary DMD and Shift-Constrained piDMD}
-\subsection{Operator-History NN Forecasts}
-\subsection{State-Conditioned and State-Model Forecasts}
-\subsection{Extending the Record with the Fortran Solver}
-\subsection{Predictability of the Flow: Twin Runs}
-\subsection{Retained Rank and the Measured-Operator Reference}
-\subsection{Learnability Forward in Time}
-\subsection{Sampling Interval and Training History}
-\subsection{Long Independent Runs}
+\label{sec:kolmogorov}
+\subsection{Data, Rank and Predictability}
+\subsubsection{Spatial Projection and Rank Selection}
+\subsubsection{Window Length and Conditioning}
+\subsubsection{Ordinary DMD and Shift-Constrained piDMD}
+\subsubsection{Extending the Record with the Fortran Solver}
+\subsubsection{Predictability of the Flow: Twin Runs}
+\subsubsection{Retained Rank and the Measured-Operator Reference}
+\subsubsection{Sampling Interval and Training History}
+\subsection{Operator-Output Forecasts}
+\subsubsection{History NN: Short Record and Long Runs}
+\subsubsection{State-Input NN: Short Record and Long Runs}
+\subsection{Snapshot Forecasts with Exact Refits}
+\subsubsection{Learnability Forward in Time and Data Requirements}
+\subsubsection{Long Independent Runs: Validation on Run 3}
+\subsubsection{Untouched Test on Run 4}
+\subsubsection{NN versus Linear Snapshot Model}
 \subsection{Spectral Accuracy and Field Reconstruction}
+\subsection{Summary of Forecasters}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccc}
+\hline
+Forecaster & Run 3 (validation) & Run 4 (test) & Origins beating persistence \\
+\hline
+History NN & 2.02 & -- & 0/234 (run 3) \\
+State-input NN & 2.02 & -- & 0/235 (run 3) \\
+Linear snapshot + refit & 0.487 & 0.549 & 176/234 (run 4) \\
+Snapshot NN + refit & 0.469 & 0.527 & 200/234 (run 4) \\
+Persistence & 0.511 & 0.571 & -- \\
+Frozen DMD & 2.02 & 5.09 & 0/234 (run 4) \\
+Measured future operators & 0.279 & 0.294 & 234/234 (run 4) \\
+\hline
+\end{tabular}
+\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76).}
+\label{tab:kol-summary}
+\end{table}
 
 \section{Discussion}
 \subsection{Flow Findings}
-\subsection{Why Operator Histories Fail}
+\subsection{Why Operator-Output Forecasts Fail}
+\subsection{Why the Snapshot Route Works}
 \subsection{Predictability versus Learnability}
 \subsection{Periodicity and Generalization}
 \subsection{Effects of Spatial Structure}
 \subsection{Accumulation of Forecast Errors}
 \subsection{Data Requirements for Turbulent States}
+\subsection{Linear versus Nonlinear Snapshot Models}
 \subsection{Limitations}
 
 \section{Conclusion}
@@ -244,15 +299,20 @@ Predicted and reference eigenvalues are paired by a minimum-cost assignment \cit
 MATLAB scripts are available at
 \url{https://github.com/b00merwang/masters-thesis-DMD}.
 
+\section{What Each Network Is Fed}
+\label{app:inputs}
+\section{Experimental Setup Details}
+\label{app:setup}
+\section{Limitations and Caveats}
+\label{app:caveats}
+\section{Phase Portraits and Diagnostics}
+\label{app:figures}
 \section{Supplementary material}
 \subsection{Network and training settings}
 \subsection{Additional tables and MATLAB figures}
 \subsection{Numerical verification}
 \subsection{Source code and reproducibility}
 \subsection{Use of AI Tools}
-% TODO: the text below covers ChatGPT Edu only; add Claude (Anthropic), used
-% to write, run and document later experiments and the Fortran data pipeline.
-
-Courtesy of Arizona State University, I used ChatGPT Edu for generating and editing the MATLAB code and for converting the original Fortran code generating the Kolmogorov flow into MATLAB code.
+Courtesy of Arizona State University, I used ChatGPT Edu for generating and editing the MATLAB code and for converting the original Fortran code generating the Kolmogorov flow into MATLAB code. I also used Claude (Anthropic) to write, run and document later MATLAB experiments, to build the Fortran data pipeline for the long Kolmogorov runs, and to draft figures and documentation. All experimental protocols, code and results are in the repository (Appendix~\ref{app:code}).
 
 \end{document}
