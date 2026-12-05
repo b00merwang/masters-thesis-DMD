@@ -1,0 +1,99 @@
+Validation: frozen 1.1053, measured 0.2695, persistence 0.4901. Holdout: frozen 0.7865, repeat-last 0.3650.
+Operator NN seed 1...
+  it 50: loss 3.189, holdout 104.4387 (best 0.7865 at 0)
+  it 100: loss 3.134, holdout 459.0345 (best 0.7865 at 0)
+  selected 0, holdout 0.7865 (84 s)
+Operator NN seed 2...
+  it 50: loss 3.193, holdout 647.7253 (best 0.7865 at 0)
+  it 100: loss 3.137, holdout 343.8377 (best 0.7865 at 0)
+  selected 0, holdout 0.7865 (80 s)
+Operator NN seed 3...
+  it 50: loss 3.198, holdout 205.9808 (best 0.7865 at 0)
+  it 100: loss 3.142, holdout 403.0387 (best 0.7865 at 0)
+  selected 0, holdout 0.7865 (92 s)
+Operator NN seed 4...
+  it 50: loss 3.197, holdout 179.3295 (best 0.7865 at 0)
+  it 100: loss 3.146, holdout 1404.6591 (best 0.7865 at 0)
+  selected 0, holdout 0.7865 (76 s)
+Operator NN seed 5...
+  it 50: loss 3.195, holdout 137.8465 (best 0.7865 at 0)
+  it 100: loss 3.138, holdout 255.6040 (best 0.7865 at 0)
+  selected 0, holdout 0.7865 (77 s)
+State NN K = 0, seed 1...
+  selected 0, holdout 0.3650 (8 s)
+State NN K = 0, seed 2...
+  selected 0, holdout 0.3650 (7 s)
+State NN K = 0, seed 3...
+  selected 0, holdout 0.3650 (7 s)
+State NN K = 0, seed 4...
+  selected 0, holdout 0.3650 (6 s)
+State NN K = 0, seed 5...
+  selected 0, holdout 0.3650 (6 s)
+State NN K = 5, seed 1...
+  selected 0, holdout 0.3650 (13 s)
+State NN K = 5, seed 2...
+  selected 0, holdout 0.3650 (12 s)
+State NN K = 5, seed 3...
+  selected 0, holdout 0.3650 (12 s)
+State NN K = 5, seed 4...
+  selected 0, holdout 0.3650 (12 s)
+State NN K = 5, seed 5...
+  selected 0, holdout 0.3650 (12 s)
+State NN K = 10, seed 1...
+  selected 0, holdout 0.3650 (19 s)
+State NN K = 10, seed 2...
+  selected 0, holdout 0.3650 (19 s)
+State NN K = 10, seed 3...
+  selected 0, holdout 0.3650 (18 s)
+State NN K = 10, seed 4...
+  selected 0, holdout 0.3650 (19 s)
+State NN K = 10, seed 5...
+  selected 0, holdout 0.3650 (19 s)
+State NN K = 20, seed 1...
+  selected 0, holdout 0.3650 (35 s)
+State NN K = 20, seed 2...
+  selected 0, holdout 0.3650 (35 s)
+State NN K = 20, seed 3...
+  selected 0, holdout 0.3650 (35 s)
+State NN K = 20, seed 4...
+  selected 0, holdout 0.3650 (35 s)
+State NN K = 20, seed 5...
+  selected 0, holdout 0.3650 (35 s)
+    seed    op_it    op_hold    step_it    step_hold    roll_it_K5    roll_it_K10    roll_it_K20    roll_hold_K5    roll_hold_K10    roll_hold_K20
+    ____    _____    _______    _______    _________    __________    ___________    ___________    ____________    _____________    _____________
+
+     1        0      0.78648       0        0.36496         0              0              0           0.36496          0.36496          0.36496   
+     2        0      0.78648       0        0.36496         0              0              0           0.36496          0.36496          0.36496   
+     3        0      0.78648       0        0.36496         0              0              0           0.36496          0.36496          0.36496   
+     4        0      0.78648       0        0.36496         0              0              0           0.36496          0.36496          0.36496   
+     5        0      0.78648       0        0.36496         0              0              0           0.36496          0.36496          0.36496   
+
+                         method                          operator_RMSE    spectrum_RMSE    standard_Q_20    gap_closed_pct    origins_beating_persistence_of_30    holdout_Q_20
+    _________________________________________________    _____________    _____________    _____________    ______________    _________________________________    ____________
+
+    "State-input operator NN"                              0.055136         0.052266           1.1053         2.6565e-14                       0                     0.78648   
+    "State-step NN + refit"                                0.060353          0.11247          0.48432               74.3                      20                     0.36496   
+    "Rollout state NN (K = 5) + refit"                     0.060353          0.11247          0.48432               74.3                      20                     0.36496   
+    "Linear delay ridge (d = 1, lambda = 10) + refit"      0.058545         0.054984          0.52937             68.909                       7                     0.52439   
+    "Frozen DMD"                                           0.055136         0.052266           1.1053                  0                       0                     0.78648   
+    "Measured future operators"                                   0                0           0.2695                100                      30                         NaN   
+    "Persistence"                                               NaN              NaN          0.49015                NaN                     NaN                         NaN   
+    "Projection floor"                                          NaN              NaN         0.064904                NaN                     NaN                         NaN   
+
+    steps    operator_nn    state_step_nn    rollout_state_nn    linear     frozen     measured    persistence    projection
+    _____    ___________    _____________    ________________    _______    _______    ________    ___________    __________
+
+      1        0.11511         0.10359           0.10359         0.11628    0.11511    0.085352      0.10007       0.064435 
+      5         0.3534         0.25249           0.25249         0.30417     0.3534     0.15368      0.26076       0.064886 
+     10        0.62181         0.36956           0.36956         0.43417    0.62181     0.20967      0.37645       0.065159 
+     20         1.1053         0.48432           0.48432         0.52937     1.1053      0.2695      0.49015       0.064904 
+
+                  method                  ensemble_holdout_Q    iteration0_holdout_Q    any_seed_trained    beats_own_start    validation_Q_20    primary
+    __________________________________    __________________    ____________________    ________________    _______________    _______________    _______
+
+    "State-input operator NN"                  0.78648                0.78648                false               false              1.1053         false 
+    "State-step NN + refit"                    0.36496                0.36496                false               false             0.48432         true  
+    "Rollout state NN (K = 5) + refit"         0.36496                0.36496                false               false             0.48432         false 
+
+Primary (fitting holdout): State-step NN + refit. Gate passed: false
+Code 67 finished (validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/extended_67
