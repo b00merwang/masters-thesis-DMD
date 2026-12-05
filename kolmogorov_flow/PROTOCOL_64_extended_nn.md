@@ -1,0 +1,51 @@
+# Code 64 protocol: NN operator forecasts on the extended Kolmogorov record
+
+Written and committed before `kolmogorov_flow_64_extended_nn.m` was run.
+Uses the Code 63 preparation (rank 50, exact piDMD, w = 50, q = 280).
+Validation only; the test block bin03601–bin04500 is not read.
+
+## Splits (snapshot s = bin(999+s))
+
+- Training: targets with operator end s <= 1801.
+- Selection holdout, inside the fitting data: origins s = 1801:20:1981
+  (10 origins, 20 steps, all targets <= 2001). Every choice (checkpoints,
+  ridge settings) is made here.
+- Validation: origins s = 2001:20:2581 (30 origins), 20 steps, scored once.
+- Normalization: operator coefficients over ends <= 2001, states over
+  s <= 2001.
+
+## Methods
+
+1. **Primary: state-input operator NN** (irrational Codes 17–18, Kolmogorov
+   Code 57). Input = standardized Ã_k coefficients plus the six latest POD
+   states (each mode / its fitting std); output = residual for the next
+   coefficients. One tanh hidden layer, width 32 (fixed in advance: about
+   17 times more training examples than Code 57's width-8 setting), zero
+   output initialization, one-step operator + flow loss with the Code 57
+   flow balance, l2 = 1e-6, input noise 0.01 (clean/plus/minus copies),
+   L-BFGS strong-Wolfe, at most 600 iterations, checkpoints every 10,
+   patience 100. Checkpoint = lowest pooled 20-step standard_Q on the
+   holdout; iteration 0 (frozen DMD) eligible. Seeds 1–5; the reported
+   forecast is the five-seed ensemble (seed outputs averaged at each step).
+2. **Control: history-input operator NN.** Same as 1 with input = Ã_k and
+   its four past scaled changes (Codes 8, 44, 57).
+3. **State-step NN + window refit** (Code 58): NN predicts the next scaled
+   state from the last two, width 32, the next Ã is the exact refit on the
+   window. Five-seed ensemble, checkpoint by the same holdout score.
+4. **Linear delay ridge + refit** and 5. **quadratic OpInf + refit**
+   (Code 58 grids), chosen on the holdout, refitted on s <= 2001.
+6. References: frozen DMD, persistence, measured future operators,
+   projection floor (Code 63).
+
+## Reported
+
+20-step pooled standard_Q, operator and spectral RMSE, gap closed
+(frozen → measured), errors at 1/5/10/20 steps, and per-origin wins
+against persistence over the 30 validation origins.
+
+## Pre-stated reading
+
+Method 1 is the primary. It goes to the untouched test (Code 65) as the
+primary whatever this validation shows; Code 65's protocol will be
+committed before the test block is read. Validation results here are
+not a confirmation.
