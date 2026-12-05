@@ -1,0 +1,64 @@
+Seed 1 trained (50 iterations, loss 6.09e-06)
+Seed 2 trained (50 iterations, loss 5.58e-06)
+Seed 3 trained (50 iterations, loss 6.18e-06)
+Seed 4 trained (50 iterations, loss 6.07e-06)
+Seed 5 trained (50 iterations, loss 6.51e-06)
+Code 18 metrics reproduced to 0.00e+00 (relative).
+Fresh data: t = 59.42 to 75.18; origins [60 62 64 66 68 70 72 74].
+Primary criterion (fresh origins t = 60-74):
+    snapshot_nn_field_error    persistence_field_error    origins_beating_persistence    n_origins    mean_below_persistence    at_least_6_of_8    confirmed
+    _______________________    _______________________    ___________________________    _________    ______________________    _______________    _________
+
+           0.076639                    0.52793                         8                     8                true                   true            true   
+
+                               method                               operator_RMSE    spectrum_RMSE    relative_field_error    origins_beating_persistence    origins_beating_frozen_field
+    ____________________________________________________________    _____________    _____________    ____________________    ___________________________    ____________________________
+
+    "Snapshot NN + refit (Code 19)"                                      0.3374          0.10484            0.076639                        8                              8             
+    "State NN One-step: mean of 5 seeds"                                0.43995          0.19234              15.117                        0                              1             
+    "State NN One-step: ensemble"                                       0.40644          0.18498             0.22715                        8                              8             
+    "State NN Recursive-5: mean of 5 seeds"                              0.4477          0.19355              132.16                        2                              1             
+    "State NN Recursive-5: ensemble"                                    0.41812          0.19506              1.0875                        4                              8             
+    "Operator-history NN Recursive-5: ensemble (Code 10)"               0.42701          0.19028              1.4975                        3                              6             
+    "Frozen sliding-window DMD"                                         0.44001          0.19712               7.819                        2                              0             
+    "Fitting-mean operator"                                             0.41266          0.18678             0.58602                        2                              4             
+    "Operators refitted from delay-5 state forecast (reference)"     4.8674e-12       2.1655e-12            0.061141                        8                              8             
+    "Actual future operators (diagnostic)"                                    0                0            0.061141                        8                              8             
+    "Field persistence"                                                     NaN              NaN             0.52793                      NaN                            NaN             
+
+    origin_time    snapshot_nn    state_input_nn_ensemble    delay5_refit_reference    persistence
+    ___________    ___________    _______________________    ______________________    ___________
+
+        60          0.074752              0.26785                   0.060264             0.57061  
+        62          0.091614              0.18104                   0.035741             0.48035  
+        64          0.058413              0.27817                    0.08707             0.41634  
+        66          0.016143             0.087641                   0.013406              0.4487  
+        68           0.10746              0.24806                    0.11125             0.64724  
+        70           0.10142              0.24546                   0.062749             0.60235  
+        72           0.11294              0.24171                    0.04879             0.60098  
+        74          0.050377              0.26727                   0.069857             0.45684  
+
+    steps    snapshot_nn_field_error
+    _____    _______________________
+
+      1            0.00061453       
+      5             0.0045448       
+     10              0.014214       
+     20              0.037489       
+     35              0.056361       
+     59              0.076639       
+
+Previously examined origins (Code 18, t = 40-54), reported separately:
+    origin_time    snapshot_nn    state_input_nn_ensemble    persistence
+    ___________    ___________    _______________________    ___________
+
+        40          0.054387              0.26957              0.42167  
+        42          0.022597             0.089157              0.41548  
+        44          0.089979              0.27035              0.60545  
+        46           0.10004               0.2743              0.59662  
+        48           0.11571              0.26697              0.64251  
+        50          0.055108              0.27314              0.49179  
+        52          0.060041              0.12418              0.39588  
+        54          0.056816              0.29052              0.48434  
+
+Code 19 finished. Results in /Users/brandonwang/Documents/MATLAB/masters-thesis-DMD/kinematic_irrational_long/snapshot_19
