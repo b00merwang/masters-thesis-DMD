@@ -41,9 +41,11 @@ Schmid develops DMD for numerical and experimental data \cite{schmid}, while Kut
 \subsection{Fourier/POD Basis for Periodic Domains}
 \subsection{Dynamic Mode Decomposition}
 \subsection{Sliding-Window DMD}
+\subsection{The Operator-Update Identity}
 \subsection{Physics-Informed DMD}
 \subsection{Delay-Coordinate (Hankel) DMD}
 \subsection{Kernel Regression with LANDO}
+\subsection{Operator Inference for State Models}
 \subsection{Neural Forecasting of Operators}
 
 \section{Flow Definitions and Governing Equations}
@@ -117,6 +119,9 @@ d(k_x,k_z)=\frac{1}{\lfloor\sqrt{k_x^2+k_z^2}\rfloor^2}
 \]
 when the denominator is nonzero. Here $k_x,k_z$ are the spatial wavenumbers. The implemented update suppresses modes with zero integer radius.
 
+% TODO: the records used from Code 62 on (and, by reproduction, the original
+% BIN files) use the random-phase additive forcing line in periodic.f, not
+% the rescaling below. Rewrite this paragraph.
 After each full time step, the code rescales the nonzero vorticity coefficient with integer Fourier indices $(2,2)$:
 \[
 \widehat\omega_{2,2}\leftarrow
@@ -131,21 +136,26 @@ The synthetic examples use $\Delta t=0.02$. The synthetic velocity fields use $1
 
 The turbulent solver uses a $256\times256$ Fourier pseudospectral grid, the two-thirds dealiasing rule, three Runge--Kutta stages, and Crank--Nicolson viscous updates. The supplied \texttt{case1} configuration uses solver step $\delta t=0.002$. The MATLAB port retains the source's forcing and output order, including its stored last-stage velocities.
 
+% TODO: the BIN spacing is now measured: 100 solver steps = 0.2 time units.
+% The MATLAB-port sentence above is also out of date (data now from Fortran).
 The physical sampling interval of the supplied BIN record has not been confirmed, so we report the turbulent-flow forecast horizons in snapshot steps.
 
 \section{Experimental Methods}
 \label{sec:methods}
-\subsection{Fitting, Train, and Test Splits}
+\subsection{Data Generation and Records}
+\subsection{Fitting, Validation, and Untouched Test Splits}
+\subsection{Pre-Registered Protocols and Validation Gates}
 \subsection{Spatial Bases, Retained Ranks, and Window Lengths}
-\subsection{Operator Histories and Normalization}
+\subsection{Network Inputs: Operator Histories and Window States}
+\subsection{State Forecasts with Exact Window Refits}
 \subsection{Network Architectures}
 \subsection{Training Losses and Optimization}
-\subsection{One-Step and Recursive Training}
+\subsection{One-Step, Recursive, and Rollout Training}
 \subsection{Checkpoint Selection}
 \subsection{Random Seeds and Ensembles}
 \subsection{Rolling One-Step and Autonomous Forecasts}
-\subsection{Baselines and Diagnostic Reconstructions}
-\subsection{Operator, Spectral, and Field errors}
+\subsection{Baselines: Persistence, Frozen DMD, and Measured Operators}
+\subsection{Operator, Spectral, and Field Errors}
 
 \section{Synthetic-Flow Results}
 \subsection{Scalar Signal}
@@ -160,21 +170,31 @@ The physical sampling interval of the supplied BIN record has not been confirmed
 \subsubsection{Hankel-DMD on the Operator Sequence}
 \subsubsection{LANDO on the Operator Sequence}
 \subsubsection{Operator, Spectral and Field Accuracy Compared}
+\subsubsection{State-Conditioned Operator Forecasts}
+\subsubsection{Confirmatory Test on Untouched Data}
 
 \section{Kolmogorov Flow Results}
 \subsection{Spatial Projection and Rank Selection}
 \subsection{Window Length and Conditioning}
 \subsection{Ordinary DMD and Shift-Constrained piDMD}
-\subsection{One-step NN Predictions}
-\subsection{Autonomous NN Forecasts}
-\subsection{One-Step versus Recursive Training}
+\subsection{Operator-History NN Forecasts}
+\subsection{State-Conditioned and State-Model Forecasts}
+\subsection{Extending the Record with the Fortran Solver}
+\subsection{Predictability of the Flow: Twin Runs}
+\subsection{Retained Rank and the Measured-Operator Reference}
+\subsection{Learnability Forward in Time}
+\subsection{Sampling Interval and Training History}
+\subsection{Long Independent Runs}
 \subsection{Spectral Accuracy and Field Reconstruction}
 
 \section{Discussion}
 \subsection{Flow Findings}
+\subsection{Why Operator Histories Fail}
+\subsection{Predictability versus Learnability}
 \subsection{Periodicity and Generalization}
 \subsection{Effects of Spatial Structure}
 \subsection{Accumulation of Forecast Errors}
+\subsection{Data Requirements for Turbulent States}
 \subsection{Limitations}
 
 \section{Conclusion}
@@ -194,7 +214,9 @@ MATLAB scripts are available at
 \subsection{Additional tables and MATLAB figures}
 \subsection{Numerical verification}
 \subsection{Source code and reproducibility}
-\subsection{ChatGPT Edu disclosure}
+\subsection{Use of AI Tools}
+% TODO: the text below covers ChatGPT Edu only; add Claude (Anthropic), used
+% to write, run and document later experiments and the Fortran data pipeline.
 
 Courtesy of Arizona State University, I used ChatGPT Edu for generating and editing the MATLAB code and for converting the original Fortran code generating the Kolmogorov flow into MATLAB code.
 
