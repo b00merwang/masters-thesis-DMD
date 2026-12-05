@@ -35,3 +35,21 @@ the projection energy, as in Codes 46–61):
 Checks: Parseval of the transform, the block packing, the shift
 commutator, a pinv refit at three window ends, and that every window
 is full rank.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-04 (`extended_63/console.txt`). The first launch stopped on a
+variable-name clash (`V` reused) before any baseline was computed; the fix
+renamed the eigenvector variable only.
+
+- Basis: 6 wavenumber blocks, q = 280 coefficients. Projection error 0.203
+  on fitting snapshots, 0.243 on validation (max 0.366).
+- Checks: Parseval 7e-16, packing 5e-16, shift commutator 3e-17, pinv
+  refit 9e-16; every window full rank (max condition 126 fitting, 161
+  validation).
+- Validation baselines, standard_Q pooled to 20 steps: frozen DMD 0.674,
+  measured future operators 0.383, persistence 0.490, projection floor
+  0.243. A forecast beats persistence at 20 steps if it closes more than
+  63% of the frozen-to-measured gap (76% was needed on the original
+  record). At 1–5 steps persistence (0.100, 0.261) is below the
+  projection floor, so no rank-50 forecast can beat it there.

@@ -1,0 +1,37 @@
+Pass 1: covariance of 2001 fitting snapshots...
+  320 of 2001
+  640 of 2001
+  960 of 2001
+  1280 of 2001
+  1600 of 2001
+  1920 of 2001
+Basis: 6 wavenumber blocks, r = 50, q = 280 operator coefficients.
+Pass 2: projecting 2601 snapshots...
+  320 of 2601
+  640 of 2601
+  960 of 2601
+  1280 of 2601
+  1600 of 2601
+  1920 of 2601
+  2240 of 2601
+  2560 of 2601
+Fitting 2551 windows...
+    fitting_energy_fraction    fitting_projection_error    validation_projection_error    max_validation_projection_error
+    _______________________    ________________________    ___________________________    _______________________________
+
+            0.95898                    0.20254                       0.24305                          0.36616            
+
+     parseval      packing      shift_commutator    pinv_refit    all_windows_full_rank    max_fitting_condition    max_validation_condition
+    __________    __________    ________________    __________    _____________________    _____________________    ________________________
+
+    6.7914e-16    5.0033e-16       3.2082e-17       8.651e-16             true                    125.68                     160.59         
+
+    steps    frozen_operator_RMSE    frozen_spectrum_RMSE    frozen_Q    measured_operator_Q    persistence_Q    projection_Q
+    _____    ____________________    ____________________    ________    ___________________    _____________    ____________
+
+      1           0.0072828                0.017788          0.25388           0.25059             0.10007         0.24443   
+      5            0.018706                0.031024          0.34059           0.28583             0.26076         0.24339   
+     10            0.026583                0.035459          0.47844           0.32687             0.37645         0.24157   
+     20            0.035325                0.038657          0.67395           0.38288             0.49015         0.24305   
+
+Code 63 finished. Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/extended_63
