@@ -358,6 +358,32 @@ snapshots before 280, scored on the Code 58 holdout. Errors stay between
 (0.434). State persistence is 0.298 throughout. More data helps the
 quadratic model a little, with no sign it would reach persistence soon.
 
+## Codes 62–72: Fortran-generated data (extended record, fine record, long runs)
+
+Every code below has a `PROTOCOL_NN_*.md` committed before it ran, with the
+outcome appended afterwards. Fortran inputs: `diablo_matlab/fortran_check/`.
+Q = standard_Q pooled over 20 snapshots (4 time units); persistence = field
+held fixed.
+
+| Code | Script | Results | What it did | Outcome |
+| --- | --- | --- | --- | --- |
+| 62 | Fortran + `diablo_matlab/convert_saved_to_bin.m` | `extended_record_62/` | Extended the original record by 3,000 snapshots (bin01501–04500; test block bin03601–04500 untouched) | Seam with bin01500 smooth |
+| 63 | `kolmogorov_flow_63_extended_prepare.m` | `extended_63/` | Rank-50 basis, piDMD (w = 50), baselines on bin01000–03600 | Frozen 0.674, persistence 0.490, measured 0.383 |
+| 64 | `kolmogorov_flow_64_extended_nn.m`, `diag64.m` | `extended_64/` | Operator NNs, state-step NN, linear, quadratic | No NN improved on its untrained start |
+| 65 | `kolmogorov_flow_65_rollout_state_nn.m` | `extended_65/` | Rollout-trained state NN | Kept its untrained start; gate failed |
+| — | `twin_test/twin_check.m` | `twin_test/` | Three runs from one state, different forcing noise | Runs differ by 0.5% at 20 snapshots: predictable |
+| — | `rank_check_63.m` | `extended_63/rank_check.csv` | Discarded field by rank | 24% at r = 50, 6.5% at r = 200 |
+| 66 | `kolmogorov_flow_66_rank200_prepare.m` | `extended_66_r200/` | Code 63 at rank 200 | Measured 0.270 vs persistence 0.490 |
+| 67 | `kolmogorov_flow_67_rank200_nn.m`, `diag67.m` | `extended_67/` | All NN routes at rank 200; one-step learnability | Gate failed; models fit training, lose forward in time |
+| 68 | Fortran | `fine_68/` | New record saved every 10 solver steps | 10,001 saves |
+| 69 | `kolmogorov_flow_69_fine_learnability.m` | `fine_69/` | Learnability on the fine record | Same failure; more history made linear models worse |
+| 70 | Fortran, `run_pipeline_70_72.sh` | (Mac: `drive_mirror/long_run_1..4`) | Four long independent runs (1–2 training, 3 validation, 4 untouched test) | 10,007 / 10,007 / 5,018 / 5,001 saves |
+| 71 | `kolmogorov_flow_71_long_learnability.m` | `long_71/` | Learning curve on the long runs, ranks 100 and 200 | Running |
+| 72 | `kolmogorov_flow_72_long_validation.m` | `long_72/` | Chosen snapshot model + exact refit, validated on run 3 | Pending |
+
+Diagnostics not numbered as codes: `diag59.m` (L-BFGS fix), `diag64.m`,
+`diag67.m`, `rank_check_63.m`, `extended_67/forcing_phase_check.m`.
+
 ## Earlier Codes 62–65: removed and renumbered
 
 The first Codes 62–65 generated a record with the MATLAB Diablo port and
