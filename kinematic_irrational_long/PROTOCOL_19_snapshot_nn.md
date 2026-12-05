@@ -45,3 +45,24 @@ operators), the per-origin table, and cumulative horizons 1, 5, 10, 20,
 35, 59 for the snapshot NN.
 
 The test is run once and every result is reported.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-05 (`snapshot_19/console.txt`). Code 18 metrics reproduced
+exactly (0 relative difference). Fresh data t = 59.42–75.18.
+
+**Confirmed.** Mean relative field error over 59 steps, origins t = 60–74:
+
+| method | field error | beats persistence |
+|---|---|---|
+| Snapshot NN + refit (Code 19) | **0.077** | **8 / 8** |
+| State-input NN One-step ensemble (Code 17 models) | 0.227 | 8 / 8 |
+| Operator-history NN Recursive-5 ensemble (Code 10) | 1.50 | 3 / 8 |
+| Frozen DMD | 7.82 | 2 / 8 |
+| Field persistence | 0.528 | – |
+| Delay-5 refit reference / actual operators | 0.061 | 8 / 8 |
+
+The snapshot NN is close to the floor set by the actual operators (0.061)
+and about three times better than the state-input operator NN. On the
+previously examined origins t = 40–54 (reported separately) it scores
+0.022–0.116 against 0.089–0.291 for the state-input NN.
