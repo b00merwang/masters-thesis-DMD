@@ -1,0 +1,28 @@
+Chosen by the Code 71 rule:
+      model       rank    span_time_units    width    lambda    iteration    train_one_step_ratio    holdout_ratio_1    holdout_ratio_5    holdout_ratio_10    holdout_ratio_20
+    __________    ____    _______________    _____    ______    _________    ____________________    _______________    _______________    ________________    ________________
+
+    {'linear'}    200          3702            0      10000        NaN             0.93928               0.96893            0.96183            0.96052             0.94876     
+
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+Model: Linear residual ridge, lambda = 10000 (rank 200). 235 run-3 origins.
+                 method                  standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    _________________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "Snapshot model + refit (chosen)"       0.10431         0.25638         0.37452          0.48663                   186            
+    "Repeat last + refit (untrained)"       0.10579         0.26315         0.38518          0.50611                   128            
+    "Frozen DMD"                            0.11968         0.38937         0.71171           2.0151                     0            
+    "Measured future operators"            0.084673         0.15616         0.21579          0.27916                   235            
+    "Persistence"                           0.10487         0.27078         0.38815          0.51064                   NaN            
+    "Projection floor"                      0.06342        0.063324        0.063017         0.062999                   NaN            
+
+Gate (20-step Q below persistence 0.5106 and repeat-last 0.5061): true
+Code 72 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_72
