@@ -1,0 +1,41 @@
+Code 68 fine run summary
+saves: 10001 (steps 0-100000 every 10)
+file sizes:
+  10001 705952
+normal exit: 1
+NaN/error lines in log: 0
+
+
+
+              ****** WELCOME TO DIABLO ******
+
+ Note that this code is distributed under the GNU General Public License.
+ No warranty is expressed or implied.
+
+
+
+ Fourier in X, Z, Y
+ Flavor of flow: Turb    Flavor of scalar: diff  
+ Grid size: NX = 256, NY =   1, NZ = 256.
+ Viscosity =    1.0000000000000000E-003
+ Scalar number:                     1
+ Ri=   0.0000000000000000      Pr=   1.0000000000000000     
+ Initializing FFTW package.
+ FFTW package initialized.
+ Blob center coordinate                  100                   88
+ Reading flow...
+ Reading flow from diablo.start                       
+Grid size: NX = 256, NY =   1, NZ = 256.
+ Time Step =                     0
+ READING FLOW
+ Done reading flow
+ ****Removing mean flow****
+ Saving to file diablo.saved.0000000  
+ Saving to file diablo.saved.0000010  
+ Saving to file diablo.saved.0000020  
+ Saving to file diablo.saved.0000030  
+...
+ Saving to file diablo.res            
+
+         ****** Hello world!  Have a nice day! ******
+
