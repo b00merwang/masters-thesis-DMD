@@ -1,0 +1,98 @@
+Validation: frozen 0.6740, measured 0.3829, persistence 0.4901. Holdout frozen 0.5367.
+Operator NN arm 1, seed 1...
+  it 50: loss 3.318, holdout Q 9.8796 (best 0.5367 at 0)
+  it 100: loss 3.226, holdout Q 6.2314 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (19 s)
+Operator NN arm 1, seed 2...
+  it 50: loss 3.323, holdout Q 6.1052 (best 0.5367 at 0)
+  it 100: loss 3.224, holdout Q 19.4203 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (15 s)
+Operator NN arm 1, seed 3...
+  it 50: loss 3.318, holdout Q 4.2709 (best 0.5367 at 0)
+  it 100: loss 3.221, holdout Q 7.7798 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (14 s)
+Operator NN arm 1, seed 4...
+  it 50: loss 3.313, holdout Q 3.1552 (best 0.5367 at 0)
+  it 100: loss 3.222, holdout Q 7.0565 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (13 s)
+Operator NN arm 1, seed 5...
+  it 50: loss 3.323, holdout Q 3.4432 (best 0.5367 at 0)
+  it 100: loss 3.222, holdout Q 6.1131 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (15 s)
+Operator NN arm 2, seed 1...
+  it 50: loss 3.018, holdout Q 25.7942 (best 0.5367 at 0)
+  it 100: loss 2.936, holdout Q 53.0563 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (19 s)
+Operator NN arm 2, seed 2...
+  it 50: loss 3.013, holdout Q 44.9808 (best 0.5367 at 0)
+  it 100: loss 2.935, holdout Q 23.9111 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (15 s)
+Operator NN arm 2, seed 3...
+  it 50: loss 3.011, holdout Q 50.7911 (best 0.5367 at 0)
+  it 100: loss 2.93, holdout Q 20.4985 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (15 s)
+Operator NN arm 2, seed 4...
+  it 50: loss 3.015, holdout Q 10.7086 (best 0.5367 at 0)
+  it 100: loss 2.933, holdout Q 31.0389 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (14 s)
+Operator NN arm 2, seed 5...
+  it 50: loss 3.016, holdout Q 15.7369 (best 0.5367 at 0)
+  it 100: loss 2.932, holdout Q 37.2217 (best 0.5367 at 0)
+  selected iteration 0, holdout Q 0.5367 (15 s)
+Selecting state models on the holdout...
+State-step NN seed 1...
+  selected iteration 0, holdout Q 0.3699
+State-step NN seed 2...
+  selected iteration 0, holdout Q 0.3699
+State-step NN seed 3...
+  selected iteration 0, holdout Q 0.3699
+State-step NN seed 4...
+  selected iteration 0, holdout Q 0.3699
+State-step NN seed 5...
+  selected iteration 0, holdout Q 0.3699
+                       method                        operator_RMSE    spectrum_RMSE    standard_Q_20    gap_closed_pct    origins_beating_persistence_of_30
+    _____________________________________________    _____________    _____________    _____________    ______________    _________________________________
+
+    "State-input operator NN (primary), ensemble"      0.035325         0.038657          0.67395                0                         1               
+    "History-input operator NN, ensemble"              0.035325         0.038657          0.67395                0                         1               
+    "State-step NN + refit, ensemble"                  0.035707         0.051021          0.48999           63.203                        16               
+    "Linear delay ridge + refit"                       0.033287         0.037141          0.49111           62.815                        14               
+    "Quadratic OpInf + refit"                           0.03425         0.038219          0.50498            58.05                         9               
+    "Frozen DMD"                                       0.035325         0.038657          0.67395                0                         1               
+    "Measured future operators (diagnostic)"                  0                0          0.38288              100                        30               
+    "Persistence"                                           NaN              NaN          0.49015              NaN                       NaN               
+    "Projection floor"                                      NaN              NaN          0.24305              NaN                       NaN               
+
+    steps    state_op_nn    history_op_nn    state_step_nn    linear     quadratic    frozen     measured    persistence    projection
+    _____    ___________    _____________    _____________    _______    _________    _______    ________    ___________    __________
+
+      1        0.25388         0.25388          0.25255       0.25211     0.25246     0.25388    0.25059       0.10007       0.24443  
+      5        0.34059         0.34059          0.31271       0.31127     0.31417     0.34059    0.28583       0.26076       0.24339  
+     10        0.47844         0.47844          0.39145       0.39284     0.39826     0.47844    0.32687       0.37645       0.24157  
+     20        0.67395         0.67395          0.48999       0.49111     0.50498     0.67395    0.38288       0.49015       0.24305  
+
+                                                   holdout_standard_Q_20
+                                                   _____________________
+
+    State-input operator NN (primary), ensemble           0.53674       
+    History-input operator NN, ensemble                   0.53674       
+    State-step NN + refit, ensemble                       0.36987       
+    Linear delay ridge + refit                            0.42017       
+    Quadratic OpInf + refit                                0.4772       
+
+    seed    state_op_iteration    history_op_iteration    state_op_holdout    history_op_holdout    state_nn_iteration    state_nn_holdout
+    ____    __________________    ____________________    ________________    __________________    __________________    ________________
+
+     1              0                      0                  0.53674              0.53674                  0                 0.36987     
+     2              0                      0                  0.53674              0.53674                  0                 0.36987     
+     3              0                      0                  0.53674              0.53674                  0                 0.36987     
+     4              0                      0                  0.53674              0.53674                  0                 0.36987     
+     5              0                      0                  0.53674              0.53674                  0                 0.36987     
+
+    jacobian_check    future_input_difference    field_scale    holdout_frozen_Q
+    ______________    _______________________    ___________    ________________
+
+      1.5253e-16                 0                 8.7559           0.53674     
+
+Linear choice d = 2, lambda = 10; quadratic choice 1, 1000
+Code 64 finished (validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/extended_64

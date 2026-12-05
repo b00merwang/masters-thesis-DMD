@@ -1,0 +1,6 @@
+Row,holdout_standard_Q_20
+"State-input operator NN (primary), ensemble",0.536737951837056
+"History-input operator NN, ensemble",0.536737951837056
+"State-step NN + refit, ensemble",0.369869399915254
+"Linear delay ridge + refit",0.420168428127008
+"Quadratic OpInf + refit",0.477203451087881
