@@ -1,0 +1,42 @@
+State-input operator NN it 10: holdout one-step op 0.0195 flow 0.0595 (frozen 0.0186, 0.0577); radius 1.142; rollout Q20 1.259
+State-input operator NN it 25: holdout one-step op 0.0206 flow 0.0623 (frozen 0.0186, 0.0577); radius 1.144; rollout Q20 2.759
+State-input operator NN it 50: holdout one-step op 0.0217 flow 0.0660 (frozen 0.0186, 0.0577); radius 1.150; rollout Q20 9.880
+State-input operator NN it 100: holdout one-step op 0.0228 flow 0.0701 (frozen 0.0186, 0.0577); radius 1.156; rollout Q20 6.231
+State-input operator NN it 200: holdout one-step op 0.0246 flow 0.0766 (frozen 0.0186, 0.0577); radius 1.154; rollout Q20 13.187
+State-input operator NN it 400: holdout one-step op 0.0272 flow 0.0836 (frozen 0.0186, 0.0577); radius 1.151; rollout Q20 27.317
+History-input operator NN it 10: holdout one-step op 0.0198 flow 0.0619 (frozen 0.0186, 0.0577); radius 1.138; rollout Q20 6.529
+History-input operator NN it 25: holdout one-step op 0.0204 flow 0.0638 (frozen 0.0186, 0.0577); radius 1.152; rollout Q20 10.799
+History-input operator NN it 50: holdout one-step op 0.0212 flow 0.0661 (frozen 0.0186, 0.0577); radius 1.150; rollout Q20 25.794
+History-input operator NN it 100: holdout one-step op 0.0224 flow 0.0696 (frozen 0.0186, 0.0577); radius 1.145; rollout Q20 53.056
+History-input operator NN it 200: holdout one-step op 0.0240 flow 0.0726 (frozen 0.0186, 0.0577); radius 1.151; rollout Q20 42.512
+History-input operator NN it 400: holdout one-step op 0.0268 flow 0.0808 (frozen 0.0186, 0.0577); radius 1.160; rollout Q20 79.068
+Linear ridge (d = 2, lambda = 10) holdout one-step state error: 0.0750
+               model                arm    iteration     loss     holdout_op_RMSE    holdout_flow_rel    train_op_RMSE    train_flow_rel    max_spectral_radius    roll_Q1    roll_Q5    roll_Q10    roll_Q20
+    ____________________________    ___    _________    ______    _______________    ________________    _____________    ______________    ___________________    _______    _______    ________    ________
+
+    "Frozen (previous operator)"     0          0          NaN       0.018633            0.057727               NaN               NaN             1.1389           0.20328    0.27032    0.36845     0.53674 
+    "Measured next operator"         0          0          NaN              0            0.047664               NaN               NaN             1.1389               NaN        NaN        NaN         NaN 
+    "State-input operator NN"        1         10       3.6572       0.019465            0.059529          0.019879          0.071268             1.1416           0.20391    0.29262    0.47035      1.2589 
+    "State-input operator NN"        1         25       3.4467       0.020553            0.062335          0.019623          0.067596              1.144           0.20455    0.32068    0.58848      2.7587 
+    "State-input operator NN"        1         50       3.3178       0.021703             0.06605          0.019371           0.06589             1.1498            0.2053    0.35686    0.83238      9.8796 
+    "State-input operator NN"        1        100       3.2258        0.02284             0.07012          0.019188          0.064815             1.1558           0.20562    0.37116    0.82843      6.2314 
+    "State-input operator NN"        1        200       3.1491       0.024572            0.076636          0.018976          0.063878             1.1539           0.20781    0.42805     1.1268      13.187 
+    "State-input operator NN"        1        400       3.0858       0.027194             0.08363          0.018789          0.063259             1.1506           0.21056     0.5549     1.7834      27.317 
+    "History-input operator NN"      2         10       3.3062       0.019769            0.061944          0.019046          0.066861             1.1379           0.20429    0.33362    0.73325      6.5286 
+    "History-input operator NN"      2         25        3.116       0.020441            0.063765          0.018579          0.064341             1.1515           0.20465    0.36746    0.91537      10.799 
+    "History-input operator NN"      2         50       3.0184       0.021171            0.066129          0.018296          0.063076             1.1498            0.2053    0.40029      1.246      25.794 
+    "History-input operator NN"      2        100       2.9362       0.022396            0.069592          0.018107          0.062169              1.145           0.20608    0.44873     1.4367      53.056 
+    "History-input operator NN"      2        200       2.8747       0.024004             0.07258          0.017953          0.061425             1.1508           0.20711    0.49227     1.8797      42.512 
+    "History-input operator NN"      2        400       2.8408       0.026813            0.080838          0.017865          0.061083             1.1598              0.21     0.6656     2.7194      79.068 
+
+    iteration    holdout_one_step_state_error    roll_Q20                  note               
+    _________    ____________________________    ________    _________________________________
+
+         0                 0.055248                  NaN     "Repeat last state (iteration 0)"
+        10                  0.07213              0.41591     "State-step NN, seed 1"          
+        25                  0.07437              0.45332     "State-step NN, seed 1"          
+        50                 0.066667              0.45154     "State-step NN, seed 1"          
+       100                 0.060853              0.44571     "State-step NN, seed 1"          
+       200                 0.054428              0.43595     "State-step NN, seed 1"          
+       400                 0.047994               0.4466     "State-step NN, seed 1"          
+

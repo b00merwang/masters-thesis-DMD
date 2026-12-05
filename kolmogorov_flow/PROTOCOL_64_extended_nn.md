@@ -72,3 +72,21 @@ every NN selected iteration 0:
 The primary (method 1) has collapsed to frozen DMD, so sending it to the
 test block would only test frozen DMD. Code 65 is held until the failure
 is diagnosed on fitting data.
+
+## Diagnostic `diag64.m` (fitting data only, after the run)
+
+Seed 1 of each network retrained with the Code 64 settings, no early
+stopping; one-step scores on holdout targets 1802–2001 with observed
+inputs, rollouts from holdout origins.
+
+- Operator NNs never beat frozen even one step ahead: holdout one-step
+  operator RMSE 0.0195 → 0.0272 over training (frozen 0.0186), one-step
+  flow error 0.060 → 0.084 (frozen 0.058; the measured next operator
+  gives 0.048). Training error falls only slightly: the networks fit
+  noise. The windowed operators themselves have spectral radius up to
+  1.14, so small operator errors grow about 14-fold over 20 steps.
+- The state-step NN does learn one step: holdout one-step state error
+  0.048 at 400 iterations against 0.055 for repeating the last state
+  (linear ridge 0.075). Its 20-step rollouts get worse (0.416–0.453
+  against 0.370 at iteration 0): the one-step gain does not survive
+  recursion.
