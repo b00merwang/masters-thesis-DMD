@@ -1,0 +1,33 @@
+Chosen by the Code 71 rule (NN rows):
+    model     rank    span_time_units    width    lambda    iteration    train_one_step_ratio    holdout_ratio_1    holdout_ratio_5    holdout_ratio_10    holdout_ratio_20
+    ______    ____    _______________    _____    ______    _________    ____________________    _______________    _______________    ________________    ________________
+
+    {'NN'}    200          3702           256      NaN         50              0.73144               0.81272             1.018              1.0556             0.96714     
+
+Seed 1 trained (50 iterations)
+Seed 2 trained (50 iterations)
+Seed 3 trained (50 iterations)
+Seed 4 trained (50 iterations)
+Seed 5 trained (50 iterations)
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+Model: NN residual, width 256, 50 iterations, ensemble of 5 (rank 200). 235 run-3 origins.
+                 method                  standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    _________________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "Snapshot model + refit (chosen)"      0.097402         0.24439         0.36261          0.46936                   195            
+    "Repeat last + refit (untrained)"       0.10579         0.26315         0.38518          0.50611                   128            
+    "Frozen DMD"                            0.11968         0.38937         0.71171           2.0151                     0            
+    "Measured future operators"            0.084673         0.15616         0.21579          0.27916                   235            
+    "Persistence"                           0.10487         0.27078         0.38815          0.51064                   NaN            
+    "Projection floor"                      0.06342        0.063324        0.063017         0.062999                   NaN            
+
+Gate (20-step Q below persistence 0.5106 and repeat-last 0.5061): true
+Code 73 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_73
