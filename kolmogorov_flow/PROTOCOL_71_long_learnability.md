@@ -49,3 +49,26 @@ was running hot. An automatic pipeline (`run_pipeline_70_72.sh`) stops runs
 1 and 2 at 10,001 saves each, resumes runs 3 and 4 and stops them at 5,001
 saves each, then runs Code 71 and Code 72. The last save of each run is
 dropped, since a stop may cut it short.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-05 by the pipeline (`long_71/console.txt`, `pipeline.log`).
+Saves after discard: 9,755 / 9,755 / 4,766 / 4,749; run 4 all finite.
+
+Best holdout ratios (forecast error / repeat-last error; below 1 = better):
+
+| rank | training span (time units) | best at 20 steps | best NN at 1 step | best NN at 20 steps |
+|---|---|---|---|---|
+| 200 | 250 | 0.985 (linear) | 1.117 | 1.036 |
+| 200 | 500 | 0.978 (linear) | 1.033 | 1.019 |
+| 200 | 1000 | 0.961 (linear) | 0.994 | 1.006 |
+| 200 | 1751 | 0.936 (linear) | 0.880 | 0.949 |
+| 200 | 3702 | 0.949 (linear) | 0.813 | 0.967 |
+| 100 | 3702 | 0.955 (linear) | 0.921 | 0.999 |
+
+Reading (fixed in advance): **learnable** (ratios below 1 at 1 and 20 steps
+at the largest span) and **data-limited** (ratios fall as the span grows;
+the NN one-step ratio falls from 1.12 to 0.81). By the rule, Code 72 uses
+the row with the lowest 20-step ratio at the largest span: rank 200,
+linear residual ridge, lambda = 1e4 (0.949). The NN is best at one step,
+the heavily regularized linear model at 20 steps.
