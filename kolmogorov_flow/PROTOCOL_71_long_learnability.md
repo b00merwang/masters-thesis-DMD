@@ -41,3 +41,11 @@ repeating the origin state at 1, 5, 10 and 20 steps (below 1 = better).
   ratio at the largest span; if no ratio is below 1 at 20 steps, Code 72
   is not a forecasting test and the next step is symmetry augmentation or
   a physics-plus-NN model.
+
+## Amendment before any long-run save was read (2026-12-04, 23:20)
+
+Runs 3 and 4 were paused at about 3,150 saves (23:00) because the laptop
+was running hot. An automatic pipeline (`run_pipeline_70_72.sh`) stops runs
+1 and 2 at 10,001 saves each, resumes runs 3 and 4 and stops them at 5,001
+saves each, then runs Code 71 and Code 72. The last save of each run is
+dropped, since a stop may cut it short.

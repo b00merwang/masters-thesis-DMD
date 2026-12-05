@@ -14,7 +14,7 @@ assert(isempty(getRunning()),'Stop the Code 70 runs first (pkill diablo_randphas
 steps = cell(4,1);
 for i = 1:4
     d = dir(fullfile(root,sprintf('long_run_%d',i),'diablo.saved.*'));
-    s = sort(cellfun(@(x) str2double(x(end-6:end)),{d.name})); steps{i} = s(2+cfg.discard:end);
+    s = sort(cellfun(@(x) str2double(x(end-6:end)),{d.name})); steps{i} = s(2+cfg.discard:end-1);   % last save dropped: may be cut by the stop
     sizes = unique([d.bytes]); fprintf('Run %d: %d saves after discard (sizes %s)\n',i,numel(steps{i}),mat2str(sizes));
 end
 ok4 = 0;
