@@ -47,3 +47,23 @@ frozen DMD and measured operators.
   already been read once, so it would be reported as a second look.
 - Fails: the operator-output route remains worse than predicting the
   snapshot and refitting, at the same data and rank.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-05 (`long_76/console.txt`). 9,200 training targets, 3,766
+inputs. All five seeds kept iteration 0: training made the holdout
+rollouts diverge (ratios 34–330 against 3.70 for frozen DMD), so the
+state-input NN equals frozen DMD.
+
+| method (235 run-3 origins) | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| State-input NN (operator + states in, operator out) | 0.1197 | 0.3894 | 0.7117 | 2.0151 | 0 / 235 |
+| Frozen DMD | 0.1197 | 0.3894 | 0.7117 | 2.0151 | 0 / 235 |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – |
+| NN snapshot model + refit (Code 73) | 0.0974 | 0.2444 | 0.3626 | 0.4694 | 195 / 235 |
+| Measured future operators | 0.0847 | 0.1562 | 0.2158 | 0.2792 | 235 / 235 |
+
+Fails, as read in advance: with the long runs, at the same rank and data
+under which the snapshot NN beats persistence, the operator-output route
+still learns nothing usable. Seeing the states is not enough; predicting
+the snapshot and refitting is what works on Kolmogorov.
