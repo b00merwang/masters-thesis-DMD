@@ -32,3 +32,7 @@ Run-3 standard_Q at 1, 5, 10, 20 steps and wins over persistence, beside
 the Code 73 NN snapshot model (0.469 at 20 steps), persistence (0.511),
 frozen DMD and measured operators. No gate: this is a control, and no
 test follows from it.
+
+Note added before the run: the first Code 73 origin (save 51) has no
+operator history (it needs windows ending at saves 47–51), so Code 75 scores
+the other 234 run-3 origins; the references are recomputed on those 234.
