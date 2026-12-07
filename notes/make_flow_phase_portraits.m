@@ -1,6 +1,7 @@
 % make_flow_phase_portraits.m: phase portraits of the states and of the
 % sliding-window operator sequence for every flow in the thesis.
-% One page per flow in notes/figures/flow_phase_portraits.pdf:
+% One page per flow in notes/figures/flow_phase_portraits.pdf, and one file
+% per flow (phase_scalar.pdf, ..., phase_kolmogorov.pdf) for the thesis:
 %   1 scalar pulse, 2 pulsating flow, 3 periodic kinematic flow,
 %   4 irrational-frequency flow, 5 Kolmogorov flow (long run 1).
 % Synthetic flows are regenerated from the formulas in their *_01 scripts;
@@ -14,14 +15,14 @@ T = 2; dt = 0.02; t = 0:dt:3*T; v = sin(2*pi*t/T)+2; w = 10;
 nw = numel(v)-w; A = zeros(1,nw);
 for k = 1:nw, X = v(k:k+w-1); Y = v(k+1:k+w); A(k) = Y*X'/(X*X'); end
 twoPanel(t,[v; gradient(v,dt)],{'v','dv/dt'},t(1:nw),[A(1:end-1); A(2:end)], ...
-    {[At '_k'],[At '_{k+1}']},'Scalar pulse: state and window operator (w = 10)',pdf);
+    {[At '_k'],[At '_{k+1}']},'Scalar pulse: state and window operator (w = 10)',pdf,'scalar');
 
 %% 2. Pulsating flow: Q = g a(t), rank 1, window w = 1
 a = 0.5+0.4*sin(2*pi*t/T); [x,y] = meshgrid(linspace(1,2,10));
 g = [-(x(:)-1.5); y(:)-1.5]; Q = g*a; [U,~,~] = svd(Q,'econ'); b = U(:,1)'*Q;
 w = 1; nw = numel(b)-w; A = b(2:end)./b(1:end-1);
 twoPanel(t,[b; gradient(b,dt)],{'POD coefficient b','db/dt'},t(1:nw),[A(1:end-1); A(2:end)], ...
-    {[At '_k'],[At '_{k+1}']},'Pulsating flow (rank 1): state and window operator (w = 1)',pdf);
+    {[At '_k'],[At '_{k+1}']},'Pulsating flow (rank 1): state and window operator (w = 1)',pdf,'pulsating');
 
 %% 3. Periodic kinematic flow: frequencies pi and 2*pi, rank 2, window w = 10
 t = 0:dt:6; N = 10; z = (0:N-1)*2*pi/N; [x,y] = meshgrid(z);
@@ -32,12 +33,12 @@ Q = g1*c1+g2*c2; [U,~,~] = svd(Q,'econ'); B = U(:,1:2)'*Q;
 w = 10; nw = size(B,2)-w; A = zeros(4,nw);
 for k = 1:nw, M = B(:,k+1:k+w)/B(:,k:k+w-1); A(:,k) = M(:); end
 twoPanel(t,B,{'POD coefficient b_1','POD coefficient b_2'},t(1:nw),A([1 2],:), ...
-    {[At '_{11}'],[At '_{21}']},'Periodic kinematic flow (rank 2): the orbit closes and the operators repeat',pdf);
+    {[At '_{11}'],[At '_{21}']},'Periodic kinematic flow (rank 2): the orbit closes and the operators repeat',pdf,'periodic');
 
 %% 4. Irrational-frequency flow (saved Code 2 results)
 S = load(fullfile(R,'kinematic_irrational_long','kinematic_irrational_long_02_dmd_results.mat'),'B','t','A_sequence','t_A');
 twoPanel(S.t,S.B,{'POD coefficient b_1','POD coefficient b_2'},S.t_A,S.A_sequence([1 2],:), ...
-    {[At '_{11}'],[At '_{21}']},'Irrational-frequency flow (rank 2): the orbit never closes and the operators never repeat',pdf);
+    {[At '_{11}'],[At '_{21}']},'Irrational-frequency flow (rank 2): the orbit never closes and the operators never repeat',pdf,'irrational');
 
 %% 5. Kolmogorov flow, long run 1 (rank-200 basis, piDMD window w = 50)
 L = load(fullfile(D,'long_71','long_71_bases.mat'),'bases','Bs','cfg'); ri = find(L.cfg.ranks == 200);
@@ -48,10 +49,10 @@ for n = 1:numel(ends), P(:,n) = fitWindow(C,B1(:,ends(n)-w:ends(n))); end
 [~,ip] = sort(var(P,0,2),'descend');
 twoPanel(tk,B1(i2,:),{'POD coefficient a_1','POD coefficient a_2'},tk(ends),P(ip(1:2),:), ...
     {['Leading ' At ' entry 1'],['Leading ' At ' entry 2']}, ...
-    'Kolmogorov flow, long run 1: two most energetic state coordinates and operator entries',pdf);
+    'Kolmogorov flow, long run 1: two most energetic state coordinates and operator entries',pdf,'kolmogorov');
 disp(pdf)
 
-function twoPanel(ts,Xs,sl,ta,Xa,al,ttl,pdf)
+function twoPanel(ts,Xs,sl,ta,Xa,al,ttl,pdf,name)
 % Left: state trajectory; right: operator trajectory; colour = time.
 f = figure('Color','w','Position',[100 100 1000 460]); try, f.Theme = 'light'; catch, end
 tiledlayout(1,2,'TileSpacing','compact');
@@ -62,7 +63,9 @@ nexttile; plot(Xa(1,:),Xa(2,:),'-','Color',[0.6 0.6 0.6]); hold on
 scatter(Xa(1,:),Xa(2,:),8,ta(1:size(Xa,2)),'filled'); grid on
 xlabel(al{1}); ylabel(al{2}); title('Window operator'); cb = colorbar; cb.Label.String = 'Time';
 sgtitle(ttl);
-exportgraphics(f,pdf,'ContentType','image','Resolution',200,'BackgroundColor','white','Append',true); close(f);
+exportgraphics(f,pdf,'ContentType','image','Resolution',200,'BackgroundColor','white','Append',true);
+exportgraphics(f,fullfile(fileparts(pdf),['phase_' name '.pdf']),'ContentType','image','Resolution',200,'BackgroundColor','white');
+close(f);
 end
 
 function C = makeC(bas)
