@@ -92,26 +92,25 @@ Hankel DMD applies DMD to time-delay coordinates \cite{arbabi2017hankel}. LANDO 
 \section{Flow Definitions and Governing Equations}
 \label{sec:flows}
 
-The synthetic examples are prescribed directly by the formulas below. Each subsection shows the phase portraits of the states and of the window-operator sequence.
+Each subsection gives the flow and phase portraits of its states and window operators; colour indicates time.
 
 \subsection{Scalar Signal}
 
-We use
 \[
-v(t)=\sin(\pi t)+2.
+v(t)=\sin(\pi t)+2,
 \]
-The signal has period $T=2$.
+with period $T=2$.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_scalar.pdf}
-\caption{Scalar pulse: state $(v,\dot v)$ and window operator $(\tilde A_k,\tilde A_{k+1})$, window $w=10$. Both trajectories close. Colour indicates time.}
+\caption{Scalar signal, $w=10$: both trajectories close.}
 \label{fig:pp-scalar}
 \end{figure}
 
 \subsection{Pulsating Flow}
 
-On $[1,2]\times [1,2]$, the velocity field is
+On $[1,2]^2$,
 \[
 \begin{aligned}
 a(t)&=0.5+0.4\sin(\pi t),\\
@@ -119,18 +118,18 @@ u(x,y,t)&=-a(t)(x-1.5),\\
 v(x,y,t)&=a(t)(y-1.5).
 \end{aligned}
 \]
-The amplitude varies with period $T=2$, and $u_x+v_y=0$.
+The flow has period $T=2$ and $u_x+v_y=0$.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_pulsating.pdf}
-\caption{Pulsating flow (rank 1): POD coefficient and window operator, $w=1$. Both trajectories close. Colour indicates time.}
+\caption{Pulsating flow (rank 1), $w=1$: both trajectories close.}
 \label{fig:pp-pulsating}
 \end{figure}
 
 \subsection{Periodic Kinematic flow}
 
-On the periodic domain $[0,2\pi)^2$, define
+On $[0,2\pi)^2$,
 \[
 \begin{aligned}
 \Psi(x,y,t)
@@ -140,18 +139,18 @@ u&=\frac{\partial\Psi}{\partial y},\qquad
 v=-\frac{\partial\Psi}{\partial x}.
 \end{aligned}
 \]
-The field is divergence free and has period $T=2$.
+The field is divergence free with period $T=2$.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_periodic.pdf}
-\caption{Periodic kinematic flow (rank 2): the state orbit closes and the operator sequence repeats. Colour indicates time.}
+\caption{Periodic kinematic flow (rank 2): the orbit closes and the operators repeat.}
 \label{fig:pp-periodic}
 \end{figure}
 
 \subsection{Irrational-Frequency Kinematic Flow}
 
-We use the same domain and velocity definitions with
+As above, with
 \[
 \begin{aligned}
 \Psi(x,y,t)
@@ -159,57 +158,55 @@ We use the same domain and velocity definitions with
 &\quad+\sin(3x)\cos(2y)\,(\cos(\sqrt{2}\pi t)+2).
 \end{aligned}
 \]
-The irrational frequency ratio is $\sqrt{2}$ so that the two components have no common period.
+The frequency ratio $\sqrt{2}$ gives no common period.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_irrational.pdf}
-\caption{Irrational-frequency flow (rank 2): the state orbit never closes and the operator sequence never repeats. Colour indicates time.}
+\caption{Irrational-frequency flow (rank 2): the orbit never closes and the operators never repeat.}
 \label{fig:pp-irrational}
 \end{figure}
 
 \subsection{Kolmogorov Flow}
 
-The Fortran code generates forced, damped two-dimensional turbulence in the $(x,z)$-plane. The equation is
+The Fortran code generates forced, damped two-dimensional turbulence in the $(x,z)$-plane, with
 \[
 u=-\psi_z,\qquad w=\psi_x,\qquad
 \omega=w_x-u_z=\Delta\psi,
 \]
-where $\Delta=\partial_{xx}+\partial_{zz}$ and $u_x+w_z=0$. Between forcing updates, the vorticity equation is
+where $\Delta=\partial_{xx}+\partial_{zz}$. Between forcing updates,
 \[
 \omega_t+u\omega_x+w\omega_z
 =\nu\Delta\omega-\mathcal D\omega.
 \]
-The supplied inputs use $\nu=10^{-3}$ and periodic boundary conditions on $[0,L_x)\times[0,L_z)$, with $L_x=L_z=6.2832$.
-
-The damping operator $\mathcal D$ multiplies each Fourier coefficient by
+with $\nu=10^{-3}$ and periodic boundaries on $[0,6.2832)^2$. The damping $\mathcal D$ multiplies each Fourier coefficient by
 \[
 d(k_x,k_z)=\frac{1}{\lfloor\sqrt{k_x^2+k_z^2}\rfloor^2}
 \]
-when the denominator is nonzero. Here $k_x,k_z$ are the spatial wavenumbers. The implemented update suppresses modes with zero integer radius.
+for wavenumbers $k_x,k_z$, and removes modes with zero integer radius.
 
-After each full time step, the code forces the vorticity coefficient with integer Fourier indices $(2,2)$ by a random-phase addition. With $\theta$ drawn uniformly from $(-\pi/50,\pi/50)$ and $\rho=e^{i\theta}$,
+Each time step, the $(2,2)$ vorticity mode receives a random-phase addition: with $\theta$ uniform on $(-\pi/50,\pi/50)$ and $\rho=e^{i\theta}$,
 \[
 \widehat\omega_{2,2}\leftarrow\widehat\omega_{2,2}+\alpha\rho,\qquad
 \alpha=\sqrt{\beta^2-|\widehat\omega_{2,2}|^2+E_0}-\beta,\qquad
 \beta=\operatorname{Re}\bigl(\widehat\omega_{2,2}\,\bar\rho\bigr),
 \]
-where $E_0=2.5$. The coefficient $\alpha$ is the root of $|\widehat\omega_{2,2}+\alpha\rho|^2=E_0$, so the update fixes the squared magnitude at $2.5$ while adding a small random change of direction. All records used for the forecasts in Section~\ref{sec:kolmogorov} were generated with this forcing, which also reproduces the original BIN files. The initial state is supplied by a numerical restart.
+where $E_0=2.5$, so $|\widehat\omega_{2,2}|^2$ stays $2.5$ while its direction changes slightly. All Kolmogorov records use this forcing, which reproduces the original BIN files, and start from a numerical restart.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_kolmogorov.pdf}
-\caption{Kolmogorov flow, long run 1: the two most energetic POD coordinates and the two most variable piDMD operator entries ($w=50$). Colour indicates time.}
+\caption{Kolmogorov flow, run 1: leading POD coordinates and piDMD operator entries ($w=50$).}
 \label{fig:pp-kolmogorov}
 \end{figure}
 
 \subsection{Flow Details}
 
-The synthetic examples use $\Delta t=0.02$. The synthetic velocity fields use $10\times10$ grids, with the repeated endpoint omitted on the periodic domains.
+The synthetic examples use $\Delta t=0.02$ and $10\times10$ grids, omitting the repeated endpoint on periodic domains.
 
-The turbulent solver uses a $256\times256$ Fourier pseudospectral grid, the two-thirds dealiasing rule, three Runge--Kutta stages, and Crank--Nicolson viscous updates. The supplied \texttt{case1} configuration uses solver step $\delta t=0.002$. The Kolmogorov records used for forecasting are generated with the original Fortran code; an earlier MATLAB port of the solver is kept in the repository.
+The Kolmogorov solver uses a $256\times256$ Fourier pseudospectral grid, two-thirds dealiasing, three Runge--Kutta stages, Crank--Nicolson viscous updates, and step $\delta t=0.002$ (\texttt{case1}). The records come from the original Fortran code; an earlier MATLAB port is kept in the repository.
 
-Snapshots are saved every 100 solver steps, so consecutive snapshots are $0.2$ time units apart. We measured this spacing by reproducing the supplied BIN record from its restart file. Forecast horizons of 1, 5, 10 and 20 snapshots correspond to $0.2$, $1$, $2$ and $4$ time units.
+Snapshots are saved every 100 steps ($0.2$ time units), measured by reproducing the supplied BIN record. Horizons of 1, 5, 10 and 20 snapshots are $0.2$, $1$, $2$ and $4$ time units.
 
 \section{Experimental Methods}
 \label{sec:methods}
