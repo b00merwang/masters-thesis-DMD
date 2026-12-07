@@ -22,7 +22,10 @@
 
 Dynamic mode decomposition (DMD) approximates the time evolution of a dynamical system using a linear operator fitted to snapshot data \cite{schmid}. Sliding-window DMD performs DMD on overlapping time windows, producing a sequence of reduced operators $\tilde{A}_k$ that describes changes in the fitted dynamics.
 
-With Oakley as a motivation \cite{oakley}, we use neural networks to learn how these operators change over time. Our goal is to predict future operators and use them to forecast future flow states. We examine whether accurate operator and eigenvalue predictions also lead to accurate flow predictions by checking operator, eigenvalue, and field errors.
+% CHECK against Oakley's report: function names, and whether feedbackAtilde learns or only refits.
+Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include \texttt{learnAtilde}, which uses a neural network to learn from past $\tilde{A}_k$ sliding-window operators to forecast new ones; \texttt{exactAtilde}, which generates the true operators from exact future data; and \texttt{feedbackAtilde}, which learns the next $\tilde{A}_k$ from state information. His report left open whether learning operators from past operators extends beyond simple flows, and why it succeeds or fails. This thesis continues his project by answering both questions.
+
+Our goal is to predict future operators and use them to forecast future flow states. We examine whether accurate operator and eigenvalue predictions also lead to accurate flow predictions by checking operator, eigenvalue, and field errors.
 
 \subsection{Scope and Contribution}
 
