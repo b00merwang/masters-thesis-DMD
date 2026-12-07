@@ -27,9 +27,9 @@
 
 \subsection{Motivation and Research Goal}
 
-Dynamic mode decomposition (DMD) approximates the time evolution of a dynamical system using a linear operator fitted to snapshot data \cite{schmid}. Sliding-window DMD performs DMD on overlapping time windows, producing a sequence of reduced operators $\tilde{A}_k$ that describes changes in the fitted dynamics.
+Dynamic mode decomposition (DMD) approximates a dynamical system with a linear operator fitted to snapshot data \cite{schmid}. Sliding-window DMD performs DMD on overlapping windows, producing a sequence of operators $\tilde{A}_k$.
 
-Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include learnAtilde DMD, which uses a learning algorithm on past $\tilde{A}_k$ sliding-window operators to forecast new ones and reconstructs the flow from their eigenvalues; exactAtilde DMD, which does the same with the true future operators computed from exact future data; and feedback DMD, which feeds each predicted snapshot back into the window and refits DMD without learning. His report found exactAtilde DMD less accurate than DMD and feedback DMD only marginally better, and argued heuristically that learning $\tilde{A}_k$ is not the correct way to proceed. Why learning operators from past operators fails, and whether a learned forecast of the operators can still beat simple baselines, remained open. This thesis continues his project by answering both questions. The diagram below summarizes the three methods.
+Oakley's report asked whether a neural network can learn the evolution of $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. His script includes learnAtilde DMD, which forecasts new operators from past ones; exactAtilde DMD, which uses the true future operators; and feedback DMD, which feeds each predicted snapshot back into the window and refits DMD. He found exactAtilde DMD less accurate than DMD and feedback DMD only marginally better, and argued that learning $\tilde{A}_k$ is not the correct way to proceed. Why it fails, and whether a learned forecast can beat simple baselines, remained open. This thesis continues his project by answering both questions.
 
 \begin{figure}[H]
 \centering
@@ -56,23 +56,19 @@ Oakley's report asked whether a neural network can learn the evolution of the op
 \end{tikzpicture}}
 \end{figure}
 
-Therefore, our goal in this thesis is to predict future operators and use them to forecast future flow states. We examine whether accurate operator and eigenvalue predictions also lead to accurate flow predictions by checking operator, eigenvalue, and field errors.
+Our goal is to predict future operators and use them to forecast the flow, checking operator, eigenvalue, and field errors.
 
 
 
 \subsection{Scope and Contribution}
 
-We study synthetic scalar, pulsating, periodic, irrational-frequency, and turbulent examples, defined in Section~\ref{sec:flows}. We compare rolling one-step forecasts with autonomous forecasts, which receive no new observations after the forecast origin in our neural network training.
-
-We check operator, spectral, and field errors against persistence and frozen-DMD baselines. We also examine the effects of retained rank, window length, and training procedure. Section~\ref{sec:methods} describes these comparisons, and Appendix~\ref{app:code} provides the source code.
-
-
+We study scalar, pulsating, periodic, irrational-frequency, and turbulent examples (Section~\ref{sec:flows}). We check errors against persistence and frozen-DMD baselines, and examine retained rank, window length, and training procedure (Section~\ref{sec:methods}). Appendix~\ref{app:code} provides the source code.
 
 \subsection{Related Work}
 
-Schmid develops DMD for numerical and experimental data \cite{schmid}, while Kutz et al.\ describe its theory, implementation, and extensions \cite{kutz2016}. Dylewsky et al.\ use windowed DMD to study systems with multiple time scales \cite{dylewsky}. Baddoo et al.\ introduce physics-informed constraints into the fitted DMD operator through physics-informed DMD \cite{baddoo}. Oakley's research report on DMD motivates our own research question \cite{oakley}.
+Schmid develops DMD \cite{schmid}, and Kutz et al.\ describe its theory and extensions \cite{kutz2016}. Dylewsky et al.\ use windowed DMD for multiple time scales \cite{dylewsky}. Baddoo et al.\ introduce physics-informed DMD \cite{baddoo}.
 
-Zhang et al.\ update windowed DMD operators online by exact low-rank corrections \cite{zhang2019online}. Arbabi and Mezi\'c apply DMD to delay-embedded (Hankel) data \cite{arbabi2017hankel}, and Baddoo et al.\ learn kernel models with linear and nonlinear disambiguation optimization (LANDO) \cite{baddoo2022lando}. Peherstorfer and Willcox infer linear-plus-quadratic reduced models from trajectory data through operator inference \cite{peherstorfer2016opinf}. We use each of these as a baseline or as a model of the state dynamics.
+Zhang et al.\ update windowed DMD operators by exact low-rank corrections \cite{zhang2019online}. Arbabi and Mezi\'c apply DMD to delay-embedded (Hankel) data \cite{arbabi2017hankel}, Baddoo et al.\ learn kernel models (LANDO) \cite{baddoo2022lando}, and Peherstorfer and Willcox infer linear-plus-quadratic models through operator inference \cite{peherstorfer2016opinf}. We use these as baselines or state models.
 
 \section{Mathematical Background}
 \label{sec:background}
