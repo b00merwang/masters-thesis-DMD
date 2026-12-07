@@ -1,0 +1,41 @@
+\documentclass[border=6pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}
+\def\cA{6.4} \def\cB{9.5} \def\cC{12.3} \def\cD{15.1} \def\cE{17.8} \def\cF{20.6}
+% History NN
+\node[lab] at (0,0) {History NN\\[-1pt]\normalfont\footnotesize operators in, operator out};
+\node[data] (h1) at (\cA,0) {$\tilde A_k$ and its last\\ four changes};
+\node[net]  (h2) at (\cB,0) {NN (width 32)};
+\node[pred] (h3) at (\cE,0) {$\tilde A_{k+1}$};
+\node[data] (h4) at (\cF,0) {advance\\ $x_{k+1}=\tilde A_{k+1}x_k$};
+\draw[->] (h1)--(h2); \draw[->] (h2)--(h3); \draw[->] (h3)--(h4);
+\draw[loop] (h4.south) -- ++(0,-4mm) -| (h1.south);
+% State-input NN
+\node[lab] at (0,-2.3) {State-input NN\\[-1pt]\normalfont\footnotesize operator + states in, operator out};
+\node[data] (s1) at (\cA,-2.3) {$\tilde A_k$ and\\ $x_k,\dots,x_{k-5}$};
+\node[net]  (s2) at (\cB,-2.3) {NN (width 32)};
+\node[pred] (s3) at (\cE,-2.3) {$\tilde A_{k+1}$};
+\node[data] (s4) at (\cF,-2.3) {advance\\ $x_{k+1}=\tilde A_{k+1}x_k$};
+\draw[->] (s1)--(s2); \draw[->] (s2)--(s3); \draw[->] (s3)--(s4);
+\draw[loop] (s4.south) -- ++(0,-4mm) -| (s1.south);
+% Snapshot NN
+\node[lab] at (0,-4.6) {Snapshot NN\\[-1pt]\normalfont\footnotesize states in, state out, exact refit};
+\node[data]  (n1) at (\cA,-4.6) {$x_k,\ x_{k-1}$};
+\node[net]   (n2) at (\cB,-4.6) {NN (width 256)};
+\node[pred]  (n3) at (\cC,-4.6) {$\hat x_{k+1}$};
+\node[exact] (n4) at (\cD,-4.6) {add $\hat x_{k+1}$ to window,\\ piDMD refit};
+\node[pred]  (n5) at (\cE,-4.6) {$\tilde A_{k+1}$};
+\node[data]  (n6) at (\cF,-4.6) {advance\\ $x_{k+1}=\tilde A_{k+1}x_k$};
+\draw[->] (n1)--(n2); \draw[->] (n2)--(n3); \draw[->] (n3)--(n4); \draw[->] (n4)--(n5); \draw[->] (n5)--(n6);
+\draw[loop] (n6.south) -- ++(0,-4mm) -| (n1.south);
+\node[font=\footnotesize,align=left,anchor=west] at (0,-5.9) {Linear snapshot model: same loop, NN replaced by ridge regression on $x_k$.\quad Dashed: repeat for 20 steps, feeding back predictions.};
+% legend
+\node[net,minimum width=7mm,minimum height=4mm] (L1) at (0.35,-6.7) {};
+\node[anchor=west,font=\footnotesize] (T1) at (0.8,-6.7) {learned};
+\node[exact,minimum width=7mm,minimum height=4mm] (L2) at (3.0,-6.7) {};
+\node[anchor=west,font=\footnotesize] at (3.45,-6.7) {exact least squares, no learning};
+\node[pred,minimum width=7mm,minimum height=4mm] at (8.6,-6.7) {};
+\node[anchor=west,font=\footnotesize] at (9.05,-6.7) {prediction};
+\end{tikzpicture}
+\end{document}

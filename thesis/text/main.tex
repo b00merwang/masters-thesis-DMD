@@ -23,7 +23,15 @@
 Dynamic mode decomposition (DMD) approximates the time evolution of a dynamical system using a linear operator fitted to snapshot data \cite{schmid}. Sliding-window DMD performs DMD on overlapping time windows, producing a sequence of reduced operators $\tilde{A}_k$ that describes changes in the fitted dynamics.
 
 % CHECK against Oakley's report: function names, and whether feedbackAtilde learns or only refits.
-Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include \texttt{learnAtilde}, which uses a neural network to learn from past $\tilde{A}_k$ sliding-window operators to forecast new ones; \texttt{exactAtilde}, which generates the true operators from exact future data; and \texttt{feedbackAtilde}, which learns the next $\tilde{A}_k$ from state information. His report keeps as an open question whether learning operators from past operators extends beyond simple flows. In particular, the reason why learning succeeds or fails is also open. This thesis continues his project by answering both questions.
+Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include \texttt{learnAtilde}, which uses a neural network to learn from past $\tilde{A}_k$ sliding-window operators to forecast new ones; \texttt{exactAtilde}, which generates the true operators from exact future data; and \texttt{feedbackAtilde}, which learns the next $\tilde{A}_k$ from state information. His report keeps as an open question whether learning operators from past operators extends beyond simple flows. In particular, the reason why learning succeeds or fails is also open. This thesis continues his project by answering both questions. Figure~\ref{fig:flow-oakley} summarizes the three methods.
+
+% CHECK against Oakley's report: the feedback row (refit from the DMD prediction, no learning) and learnAtilde's inputs.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/flow_oakley.pdf}
+\caption{Oakley's three methods. \texttt{learnAtilde} forecasts the next operator from past operators; \texttt{exactAtilde} refits the operator from the true future snapshot (best case); feedback DMD refits it from the DMD's own prediction $\tilde A_kx_k$, without learning.}
+\label{fig:flow-oakley}
+\end{figure}
 
 Therefore, our goal in this thesis is to predict future operators and use them to forecast future flow states. We examine whether accurate operator and eigenvalue predictions also lead to accurate flow predictions by checking operator, eigenvalue, and field errors.
 
@@ -193,6 +201,15 @@ The Kolmogorov records are generated with the Diablo solver \cite{diablo}, compi
 \subsection{States and Window Operators}
 \subsection{Forecasters}
 \label{sec:forecasters}
+
+Figure~\ref{fig:flow-forecasters} shows the four forecasters compared in this thesis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/flow_forecasters.pdf}
+\caption{The forecasters. The history and state-input NNs output the next operator directly. The snapshot NN predicts the next snapshot, and the operator is obtained by an exact piDMD refit on the updated window. Each forecast step advances the state with $\tilde A_{k+1}$ and is repeated for 20 steps with the model's own predictions.}
+\label{fig:flow-forecasters}
+\end{figure}
 \subsection{Training}
 
 Networks are trained with L-BFGS \cite{liu1989lbfgs}.
