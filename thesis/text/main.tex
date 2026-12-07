@@ -58,7 +58,7 @@ Hankel DMD applies DMD to time-delay coordinates \cite{arbabi2017hankel}. LANDO 
 \section{Flow Definitions and Governing Equations}
 \label{sec:flows}
 
-The synthetic examples are prescribed directly by the formulas below.
+The synthetic examples are prescribed directly by the formulas below. Phase portraits of the states and of the window-operator sequence for every flow are in Appendix~\ref{app:figures} (Figures~\ref{fig:pp-scalar}--\ref{fig:pp-kolmogorov}).
 
 \subsection{Scalar Signal}
 
@@ -242,6 +242,42 @@ MATLAB scripts are available at
 \label{app:caveats}
 \section{Phase Portraits and Diagnostics}
 \label{app:figures}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,page=1]{figures/flow_phase_portraits.pdf}
+\caption{Scalar pulse: state $(v,\dot v)$ and window operator $(\tilde A_k,\tilde A_{k+1})$, window $w=10$. Both trajectories close. Colour indicates time.}
+\label{fig:pp-scalar}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,page=2]{figures/flow_phase_portraits.pdf}
+\caption{Pulsating flow (rank 1): POD coefficient and window operator, $w=1$. Both trajectories close. Colour indicates time.}
+\label{fig:pp-pulsating}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,page=3]{figures/flow_phase_portraits.pdf}
+\caption{Periodic kinematic flow (rank 2): the state orbit closes and the operator sequence repeats. Colour indicates time.}
+\label{fig:pp-periodic}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,page=4]{figures/flow_phase_portraits.pdf}
+\caption{Irrational-frequency flow (rank 2): the state orbit never closes and the operator sequence never repeats. Colour indicates time.}
+\label{fig:pp-irrational}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,page=5]{figures/flow_phase_portraits.pdf}
+\caption{Kolmogorov flow, long run 1: the two most energetic POD coordinates and the two most variable piDMD operator entries ($w=50$). Colour indicates time.}
+\label{fig:pp-kolmogorov}
+\end{figure}
+
 \section{Use of AI Tools}
 Courtesy of Arizona State University, I used ChatGPT Edu for generating and editing the MATLAB code and for converting the original Fortran code generating the Kolmogorov flow into MATLAB code. I also used Claude (Anthropic) to write, run and document later MATLAB experiments, to build the Fortran data pipeline for the long Kolmogorov runs, and to draft figures and documentation. All experimental protocols, code and results are in the repository (Appendix~\ref{app:code}).
 
