@@ -32,7 +32,8 @@ g2 = [-2*sin(3*x(:)).*sin(2*y(:)); -3*cos(3*x(:)).*cos(2*y(:))];
 Q = g1*c1+g2*c2; [U,~,~] = svd(Q,'econ'); B = U(:,1:2)'*Q;
 w = 10; nw = size(B,2)-w; A = zeros(4,nw);
 for k = 1:nw, M = B(:,k+1:k+w)/B(:,k:k+w-1); A(:,k) = M(:); end
-twoPanel(t,B,{'POD coefficient b_1','POD coefficient b_2'},t(1:nw),A([1 2],:), ...
+% b_2 is a function of b_1 here (cos(2*pi*t) = 2cos^2(pi*t)-1), so plot (b_1, db_1/dt).
+twoPanel(t,[B(1,:); gradient(B(1,:),dt)],{'POD coefficient b_1','db_1/dt'},t(1:nw),A([1 2],:), ...
     {[At '_{11}'],[At '_{21}']},'Periodic kinematic flow (rank 2): the orbit closes and the operators repeat',pdf,'periodic');
 
 %% 4. Irrational-frequency flow (saved Code 2 results)
