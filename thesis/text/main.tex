@@ -23,15 +23,19 @@
 Dynamic mode decomposition (DMD) approximates the time evolution of a dynamical system using a linear operator fitted to snapshot data \cite{schmid}. Sliding-window DMD performs DMD on overlapping time windows, producing a sequence of reduced operators $\tilde{A}_k$ that describes changes in the fitted dynamics.
 
 % CHECK against Oakley's report: function names, and whether feedbackAtilde learns or only refits.
-Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include \texttt{learnAtilde}, which uses a neural network to learn from past $\tilde{A}_k$ sliding-window operators to forecast new ones; \texttt{exactAtilde}, which generates the true operators from exact future data; and \texttt{feedbackAtilde}, which learns the next $\tilde{A}_k$ from state information. His report left open whether learning operators from past operators extends beyond simple flows, and why it succeeds or fails. This thesis continues his project by answering both questions.
+Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include \texttt{learnAtilde}, which uses a neural network to learn from past $\tilde{A}_k$ sliding-window operators to forecast new ones; \texttt{exactAtilde}, which generates the true operators from exact future data; and \texttt{feedbackAtilde}, which learns the next $\tilde{A}_k$ from state information. His report keeps as an open question whether learning operators from past operators extends beyond simple flows. In particular, the reason why learning succeeds or fails is also open. This thesis continues his project by answering both questions.
 
-Our goal is to predict future operators and use them to forecast future flow states. We examine whether accurate operator and eigenvalue predictions also lead to accurate flow predictions by checking operator, eigenvalue, and field errors.
+Therefore, our goal in this thesis is to predict future operators and use them to forecast future flow states. We examine whether accurate operator and eigenvalue predictions also lead to accurate flow predictions by checking operator, eigenvalue, and field errors.
+
+
 
 \subsection{Scope and Contribution}
 
 We study synthetic scalar, pulsating, periodic, irrational-frequency, and turbulent examples, defined in Section~\ref{sec:flows}. We compare rolling one-step forecasts with autonomous forecasts, which receive no new observations after the forecast origin in our neural network training.
 
 We check operator, spectral, and field errors against persistence and frozen-DMD baselines. We also examine the effects of retained rank, window length, and training procedure. Section~\ref{sec:methods} describes these comparisons, and Appendix~\ref{app:code} provides the source code.
+
+
 
 \subsection{Related Work}
 
