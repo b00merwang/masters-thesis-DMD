@@ -144,7 +144,7 @@ The field is divergence free with period $T=2$.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_periodic.pdf}
-\caption{Periodic kinematic flow (rank 2): since $\cos(2\pi t)=2\cos^2(\pi t)-1$, the state retraces one arc every period, and the operators repeat.}
+\caption{Periodic kinematic flow (rank 2), state $(b_1,\dot b_1)$: the orbit closes and the operators repeat.}
 \label{fig:pp-periodic}
 \end{figure}
 
@@ -252,7 +252,9 @@ Networks are trained with L-BFGS \cite{liu1989lbfgs}.
 $x_{k+h}=\tilde A_k^{\,h}x_k$ for $h=1,2,\dots$; it is standard DMD
 forecasting from the most recent window.
 
-Predicted and reference eigenvalues are paired by a minimum-cost assignment \cite{kuhn1955hungarian}.
+To compare spectra, each predicted eigenvalue is matched to one true
+eigenvalue so that the total distance between matched pairs is smallest
+(the Hungarian algorithm \cite{kuhn1955hungarian}).
 
 
 \section{Forecasting Operators through Snapshots}
