@@ -22,14 +22,12 @@
 
 Dynamic mode decomposition (DMD) approximates the time evolution of a dynamical system using a linear operator fitted to snapshot data \cite{schmid}. Sliding-window DMD performs DMD on overlapping time windows, producing a sequence of reduced operators $\tilde{A}_k$ that describes changes in the fitted dynamics.
 
-% CHECK against Oakley's report: function names, and whether feedbackAtilde learns or only refits.
-Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include \texttt{learnAtilde}, which uses a neural network to learn from past $\tilde{A}_k$ sliding-window operators to forecast new ones; \texttt{exactAtilde}, which generates the true operators from exact future data; and \texttt{feedbackAtilde}, which learns the next $\tilde{A}_k$ from state information. His report keeps as an open question whether learning operators from past operators extends beyond simple flows. In particular, the reason why learning succeeds or fails is also open. This thesis continues his project by answering both questions. Figure~\ref{fig:flow-oakley} summarizes the three methods.
+Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include learnAtilde DMD, which uses a learning algorithm on past $\tilde{A}_k$ sliding-window operators to forecast new ones and reconstructs the flow from their eigenvalues; exactAtilde DMD, which does the same with the true future operators computed from exact future data; and feedback DMD, which feeds each predicted snapshot back into the window and refits DMD without learning. His report found exactAtilde DMD less accurate than DMD and feedback DMD only marginally better, and argued heuristically that learning $\tilde{A}_k$ is not the correct way to proceed. Why learning operators from past operators fails, and whether a learned forecast of the operators can still beat simple baselines, remained open. This thesis continues his project by answering both questions. Figure~\ref{fig:flow-oakley} summarizes the three methods.
 
-% CHECK against Oakley's report: the feedback row (refit from the DMD prediction, no learning) and learnAtilde's inputs.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/flow_oakley.pdf}
-\caption{Oakley's three methods. \texttt{learnAtilde} forecasts the next operator from past operators; \texttt{exactAtilde} refits the operator from the true future snapshot (best case); feedback DMD refits it from the DMD's own prediction $\tilde A_kx_k$, without learning.}
+\caption{Oakley's three methods. learnAtilde DMD forecasts future operators from past ones and reconstructs the flow from their eigenvalues with the current dynamic modes $\Phi$; exactAtilde DMD does the same with the true future operators; feedback DMD appends its own predicted snapshot to the window and refits DMD, without learning.}
 \label{fig:flow-oakley}
 \end{figure}
 
