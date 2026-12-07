@@ -204,7 +204,7 @@ where $E_0=2.5$, so $|\widehat\omega_{2,2}|^2$ stays $2.5$ while its direction c
 
 The synthetic examples use $\Delta t=0.02$ and $10\times10$ grids, omitting the repeated endpoint on periodic domains.
 
-The Kolmogorov solver uses a $256\times256$ Fourier pseudospectral grid, two-thirds dealiasing, three Runge--Kutta stages, Crank--Nicolson viscous updates, and step $\delta t=0.002$ (\texttt{case1}). The records come from the original Fortran code; an earlier MATLAB port is kept in the repository.
+The Kolmogorov solver uses a $256\times256$ Fourier pseudospectral grid, two-thirds dealiasing, three Runge--Kutta stages, Crank--Nicolson viscous updates, and step $\delta t=0.002$ (\texttt{case1}). The records come from the original Fortran code.
 
 Snapshots are saved every 100 steps ($0.2$ time units), measured by reproducing the supplied BIN record. Horizons of 1, 5, 10 and 20 snapshots are $0.2$, $1$, $2$ and $4$ time units.
 
@@ -248,13 +248,13 @@ Networks are trained with L-BFGS \cite{liu1989lbfgs}.
 
 \subsection{Forecast Loop, Baselines and Errors}
 
-\emph{Frozen DMD} keeps the last fitted operator fixed over the forecast,
+Frozen DMD keeps the last fitted operator fixed over the forecast,
 $x_{k+h}=\tilde A_k^{\,h}x_k$ for $h=1,2,\dots$; it is standard DMD
 forecasting from the most recent window.
 
 To compare spectra, each predicted eigenvalue is matched to one true
 eigenvalue so that the total distance between matched pairs is smallest
-(the Hungarian algorithm \cite{kuhn1955hungarian}).
+(c.f. the Hungarian algorithm \cite{kuhn1955hungarian}).
 
 
 \section{Forecasting Operators through Snapshots}
