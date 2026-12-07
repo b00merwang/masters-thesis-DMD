@@ -39,40 +39,21 @@ Zhang et al.\ update windowed DMD operators online by exact low-rank corrections
 \section{Mathematical Background}
 \label{sec:background}
 
-\subsection{Proper Orthogonal Decomposition}
+\subsection{POD and Fourier/POD Bases}
 
 We use the snapshot POD \cite{berkooz1993pod}.
 
-\subsection{Fourier/POD Basis for Periodic Domains}
-\subsection{Dynamic Mode Decomposition}
+\subsection{DMD and Sliding-Window DMD}
 
-We use exact DMD in a POD basis \cite{schmid,kutz2016}.
-
-\subsection{Sliding-Window DMD}
-
-Windowed DMD refits the operator on the most recent snapshots \cite{dylewsky,zhang2019online}.
-
-\subsection{The Operator-Update Identity}
-
-The identity is related to the rank-one updates of online and windowed DMD \cite{zhang2019online}. We derive it and its consequences for forecasting in Section~\ref{sec:theory}.
+We use exact DMD in a POD basis \cite{schmid,kutz2016}. Windowed DMD refits the operator on the most recent snapshots \cite{dylewsky,zhang2019online}. The resulting operator sequence obeys a rank-one update related to online and windowed DMD \cite{zhang2019online}; we derive it and its consequences for forecasting in Section~\ref{sec:theory}.
 
 \subsection{Physics-Informed DMD}
 
 We impose shift equivariance through physics-informed DMD \cite{baddoo}.
 
-\subsection{Delay-Coordinate (Hankel) DMD}
+\subsection{Other Operator and State Models}
 
-Hankel DMD applies DMD to time-delay coordinates \cite{arbabi2017hankel}.
-
-\subsection{Kernel Regression with LANDO}
-
-LANDO fits a kernel model and extracts its linear part \cite{baddoo2022lando}.
-
-\subsection{Operator Inference for State Models}
-
-Quadratic state models are fitted by operator inference \cite{peherstorfer2016opinf} with Tikhonov (ridge) regularization \cite{hoerl1970ridge}.
-
-\subsection{Neural Forecasting of Operators and States}
+Hankel DMD applies DMD to time-delay coordinates \cite{arbabi2017hankel}. LANDO fits a kernel model and extracts its linear part \cite{baddoo2022lando}. Quadratic state models are fitted by operator inference \cite{peherstorfer2016opinf} with Tikhonov (ridge) regularization \cite{hoerl1970ridge}.
 
 \section{Flow Definitions and Governing Equations}
 \label{sec:flows}
@@ -163,30 +144,18 @@ Snapshots are saved every 100 solver steps, so consecutive snapshots are $0.2$ t
 
 \section{Experimental Methods}
 \label{sec:methods}
-\subsection{Data Generation and Records}
+\subsection{Data, Splits and Pre-Registration}
 
 The Kolmogorov records are generated with the Diablo solver \cite{diablo}, compiled with FFTW 2.1.5 \cite{frigo1998fftw}.
 
-\subsection{Fitting, Validation, and Untouched Test Splits}
-\subsection{Pre-Registered Protocols and Validation Gates}
-\subsection{Spatial Bases, Retained Ranks, and Window Lengths}
+\subsection{States and Window Operators}
 \subsection{Forecasters}
 \label{sec:forecasters}
-\subsubsection{History NN: Operators In, Operator Out}
-\subsubsection{State-Input NN: Operator and States In, Operator Out}
-\subsubsection{Snapshot NN: States In, State Out, Exact Refit}
-\subsubsection{Linear Snapshot Model}
-\subsection{Network Architectures}
-\subsection{Training Losses and Optimization}
+\subsection{Training}
 
 Networks are trained with L-BFGS \cite{liu1989lbfgs}.
 
-\subsection{One-Step, Recursive, and Rollout Training}
-\subsection{Checkpoint Selection}
-\subsection{Random Seeds and Ensembles}
-\subsection{Forecast Loop: Predict, Refit, Advance}
-\subsection{Baselines: Persistence, Frozen DMD, and Measured Operators}
-\subsection{Operator, Spectral, and Field Errors}
+\subsection{Forecast Loop, Baselines and Errors}
 
 Predicted and reference eigenvalues are paired by a minimum-cost assignment \cite{kuhn1955hungarian}.
 
@@ -194,27 +163,13 @@ Predicted and reference eigenvalues are paired by a minimum-cost assignment \cit
 \section{Forecasting Operators through Snapshots}
 \label{sec:theory}
 \subsection{The Operator-Update Identity}
-\subsection{Non-Identifiability from Operator Histories}
-\subsection{From State Errors to Operator Errors}
+\subsection{Non-Identifiability and the Error Law}
 \subsection{Consequence: Predict the Snapshot, Refit the Operator}
 
 \section{Synthetic-Flow Results}
-\subsection{Scalar Signal}
-\subsection{Pulsating Flow}
-\subsection{Periodic Kinematic Flow}
-\subsection{Irrational-Frequency Kinematic Flow}
-\subsubsection{Sliding-Window Operators and Their Conditioning}
-\subsubsection{Neural Operator Forecasts: One-Step and Recursive-5 Training}
-\subsubsection{Full Validation Rollouts}
-\subsubsection{Previously Explored Future Origins}
-\subsubsection{Delay-Coordinate DMD on POD States}
-\subsubsection{Hankel-DMD on the Operator Sequence}
-\subsubsection{LANDO on the Operator Sequence}
-\subsubsection{Operator, Spectral and Field Accuracy Compared}
-\subsubsection{State-Input Operator NN}
-\subsubsection{Confirmatory Test of the State-Input NN}
-\subsubsection{Snapshot NN with Exact Refits}
-\subsubsection{Summary: Operator-Output versus Snapshot Forecasts}
+\subsection{Scalar, Pulsating and Periodic Flows}
+\subsection{Irrational Flow: Operator-Output Forecasts}
+\subsection{Irrational Flow: Snapshot Forecasts and Summary}
 
 \begin{table}[htbp]
 \centering
@@ -238,22 +193,8 @@ Measured future operators & 0.061 & 8/8 \\
 \section{Kolmogorov Flow Results}
 \label{sec:kolmogorov}
 \subsection{Data, Rank and Predictability}
-\subsubsection{Spatial Projection and Rank Selection}
-\subsubsection{Window Length and Conditioning}
-\subsubsection{Ordinary DMD and Shift-Constrained piDMD}
-\subsubsection{Extending the Record with the Fortran Solver}
-\subsubsection{Predictability of the Flow: Twin Runs}
-\subsubsection{Retained Rank and the Measured-Operator Reference}
-\subsubsection{Sampling Interval and Training History}
 \subsection{Operator-Output Forecasts}
-\subsubsection{History NN: Short Record and Long Runs}
-\subsubsection{State-Input NN: Short Record and Long Runs}
-\subsection{Snapshot Forecasts with Exact Refits}
-\subsubsection{Learnability Forward in Time and Data Requirements}
-\subsubsection{Long Independent Runs: Validation on Run 3}
-\subsubsection{Untouched Test on Run 4}
-\subsubsection{NN versus Linear Snapshot Model}
-\subsection{Spectral Accuracy and Field Reconstruction}
+\subsection{Snapshot Forecasts and the Untouched Test}
 \subsection{Summary of Forecasters}
 
 \begin{table}[htbp]
@@ -276,15 +217,9 @@ Measured future operators & 0.279 & 0.294 & 234/234 (run 4) \\
 \end{table}
 
 \section{Discussion}
-\subsection{Flow Findings}
 \subsection{Why Operator-Output Forecasts Fail}
 \subsection{Why the Snapshot Route Works}
-\subsection{Predictability versus Learnability}
-\subsection{Periodicity and Generalization}
-\subsection{Effects of Spatial Structure}
-\subsection{Accumulation of Forecast Errors}
-\subsection{Data Requirements for Turbulent States}
-\subsection{Linear versus Nonlinear Snapshot Models}
+\subsection{Predictability, Learnability and Data}
 \subsection{Limitations}
 
 \section{Conclusion}
@@ -307,12 +242,7 @@ MATLAB scripts are available at
 \label{app:caveats}
 \section{Phase Portraits and Diagnostics}
 \label{app:figures}
-\section{Supplementary material}
-\subsection{Network and training settings}
-\subsection{Additional tables and MATLAB figures}
-\subsection{Numerical verification}
-\subsection{Source code and reproducibility}
-\subsection{Use of AI Tools}
+\section{Use of AI Tools}
 Courtesy of Arizona State University, I used ChatGPT Edu for generating and editing the MATLAB code and for converting the original Fortran code generating the Kolmogorov flow into MATLAB code. I also used Claude (Anthropic) to write, run and document later MATLAB experiments, to build the Fortran data pipeline for the long Kolmogorov runs, and to draft figures and documentation. All experimental protocols, code and results are in the repository (Appendix~\ref{app:code}).
 
 \end{document}
