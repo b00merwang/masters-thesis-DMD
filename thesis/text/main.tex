@@ -3,6 +3,13 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,graphicx,float}
 \usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+% Flowchart styles
+\tikzset{>={Stealth[length=2mm]},
+  fbox/.style={draw,rounded corners=2pt,minimum height=9mm,minimum width=24mm,align=center,font=\small},
+  flab/.style={font=\small\bfseries,anchor=west},
+  floop/.style={->,dashed}}
 
 \title{Neural Network Forecasting of Sliding-Window DMD Operators}
 \author{Brandon Wang}
@@ -22,13 +29,31 @@
 
 Dynamic mode decomposition (DMD) approximates the time evolution of a dynamical system using a linear operator fitted to snapshot data \cite{schmid}. Sliding-window DMD performs DMD on overlapping time windows, producing a sequence of reduced operators $\tilde{A}_k$ that describes changes in the fitted dynamics.
 
-Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include learnAtilde DMD, which uses a learning algorithm on past $\tilde{A}_k$ sliding-window operators to forecast new ones and reconstructs the flow from their eigenvalues; exactAtilde DMD, which does the same with the true future operators computed from exact future data; and feedback DMD, which feeds each predicted snapshot back into the window and refits DMD without learning. His report found exactAtilde DMD less accurate than DMD and feedback DMD only marginally better, and argued heuristically that learning $\tilde{A}_k$ is not the correct way to proceed. Why learning operators from past operators fails, and whether a learned forecast of the operators can still beat simple baselines, remained open. This thesis continues his project by answering both questions. Figure~\ref{fig:flow-oakley} summarizes the three methods.
+Oakley's report asked whether a neural network can learn the evolution of the operators $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. He designed his script to include learnAtilde DMD, which uses a learning algorithm on past $\tilde{A}_k$ sliding-window operators to forecast new ones and reconstructs the flow from their eigenvalues; exactAtilde DMD, which does the same with the true future operators computed from exact future data; and feedback DMD, which feeds each predicted snapshot back into the window and refits DMD without learning. His report found exactAtilde DMD less accurate than DMD and feedback DMD only marginally better, and argued heuristically that learning $\tilde{A}_k$ is not the correct way to proceed. Why learning operators from past operators fails, and whether a learned forecast of the operators can still beat simple baselines, remained open. This thesis continues his project by answering both questions. The diagram below summarizes the three methods.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{figures/flow_oakley.pdf}
-\caption{Oakley's three methods. learnAtilde DMD forecasts future operators from past ones and reconstructs the flow from their eigenvalues with the current dynamic modes $\Phi$; exactAtilde DMD does the same with the true future operators; feedback DMD appends its own predicted snapshot to the window and refits DMD, without learning.}
-\label{fig:flow-oakley}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[flab] at (0,0) {learnAtilde DMD};
+\node[fbox] (a1) at (5,0) {past $\tilde A_1,\dots,\tilde A_M$};
+\node[fbox] (a2) at (8.5,0) {learner};
+\node[fbox] (a3) at (12,0) {predicted $\tilde A$};
+\node[fbox] (a4) at (15.5,0) {eigenvalues with\\ old modes $\Phi$};
+\draw[->] (a1)--(a2); \draw[->] (a2)--(a3); \draw[->] (a3)--(a4);
+\node[flab] at (0,-1.6) {exactAtilde DMD};
+\node[fbox] (e1) at (5,-1.6) {future snapshots};
+\node[fbox] (e3) at (12,-1.6) {true future $\tilde A$};
+\node[fbox] (e4) at (15.5,-1.6) {eigenvalues with\\ old modes $\Phi$};
+\draw[->] (e1)--(e3); \draw[->] (e3)--(e4);
+\node[flab] at (0,-3.2) {feedback DMD};
+\node[fbox] (f1) at (5,-3.2) {window $u_k,\dots,u_{k+N-1}$};
+\node[fbox] (f2) at (8.5,-3.2) {DMD predicts\\ next snapshot};
+\node[fbox] (f3) at (12,-3.2) {append it to\\ the window};
+\node[fbox] (f4) at (15.5,-3.2) {refit DMD};
+\draw[->] (f1)--(f2); \draw[->] (f2)--(f3); \draw[->] (f3)--(f4);
+\draw[floop] (f4.south) -- ++(0,-3mm) -| (f1.south);
+\end{tikzpicture}}
 \end{figure}
 
 Therefore, our goal in this thesis is to predict future operators and use them to forecast future flow states. We examine whether accurate operator and eigenvalue predictions also lead to accurate flow predictions by checking operator, eigenvalue, and field errors.
@@ -200,13 +225,29 @@ The Kolmogorov records are generated with the Diablo solver \cite{diablo}, compi
 \subsection{Forecasters}
 \label{sec:forecasters}
 
-Figure~\ref{fig:flow-forecasters} shows the four forecasters compared in this thesis.
+The diagram below shows the forecasters compared in this thesis.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{figures/flow_forecasters.pdf}
-\caption{The forecasters. The history and state-input NNs output the next operator directly. The snapshot NN predicts the next snapshot, and the operator is obtained by an exact piDMD refit on the updated window. Each forecast step advances the state with $\tilde A_{k+1}$ and is repeated for 20 steps with the model's own predictions.}
-\label{fig:flow-forecasters}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[flab] at (0,0) {History NN};
+\node[fbox] (h1) at (5,0) {$\tilde A_k$ and its\\ last four changes};
+\node[fbox] (h2) at (8.5,0) {NN};
+\node[fbox] (h4) at (15.5,0) {$\tilde A_{k+1}$};
+\draw[->] (h1)--(h2); \draw[->] (h2)--(h4);
+\node[flab] at (0,-1.6) {State-input NN};
+\node[fbox] (s1) at (5,-1.6) {$\tilde A_k$ and\\ $x_k,\dots,x_{k-5}$};
+\node[fbox] (s2) at (8.5,-1.6) {NN};
+\node[fbox] (s4) at (15.5,-1.6) {$\tilde A_{k+1}$};
+\draw[->] (s1)--(s2); \draw[->] (s2)--(s4);
+\node[flab] at (0,-3.2) {Snapshot NN};
+\node[fbox] (n1) at (5,-3.2) {$x_k,\ x_{k-1}$};
+\node[fbox] (n2) at (8.5,-3.2) {NN};
+\node[fbox] (n3) at (12,-3.2) {$\hat x_{k+1}$, refit\\ piDMD};
+\node[fbox] (n4) at (15.5,-3.2) {$\tilde A_{k+1}$};
+\draw[->] (n1)--(n2); \draw[->] (n2)--(n3); \draw[->] (n3)--(n4);
+\end{tikzpicture}}
 \end{figure}
 \subsection{Training}
 
