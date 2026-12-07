@@ -29,7 +29,7 @@
 
 Dynamic mode decomposition (DMD) approximates a dynamical system with a linear operator fitted to snapshot data \cite{schmid}. Sliding-window DMD performs DMD on overlapping windows, producing a sequence of operators $\tilde{A}_k$.
 
-Oakley's report asked whether a neural network can learn the evolution of $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. His script includes learnAtilde DMD, which forecasts new operators from past ones; exactAtilde DMD, which uses the true future operators; and feedback DMD, which feeds each predicted snapshot back into the window and refits DMD. He found exactAtilde DMD less accurate than DMD and feedback DMD only marginally better, and argued that learning $\tilde{A}_k$ is not the correct way to proceed. Why it fails, and whether a learned forecast can beat simple baselines, remained open. This thesis continues his project by answering both questions.
+Oakley's report asked whether a neural network can learn the evolution of $\tilde{A}_k$ and use predicted operators to forecast the flow \cite{oakley}. His script includes learnAtilde DMD, which forecasts new operators from past ones; exactAtilde DMD, which uses the true future operators; and feedback DMD, which feeds each predicted snapshot back into the window and refits DMD. He found exactAtilde DMD less accurate than DMD and feedback DMD only marginally better, and argued that learning $\tilde{A}_k$ is not the correct way to proceed. Why it fails, and whether a learned forecast can beat simple baselines, is open, which this thesis takes up.
 
 \begin{figure}[H]
 \centering
@@ -68,7 +68,7 @@ We study scalar, pulsating, periodic, irrational-frequency, and turbulent exampl
 
 Schmid develops DMD \cite{schmid}, and Kutz et al.\ describe its theory and extensions \cite{kutz2016}. Dylewsky et al.\ use windowed DMD for multiple time scales \cite{dylewsky}. Baddoo et al.\ introduce physics-informed DMD \cite{baddoo}.
 
-Zhang et al.\ update windowed DMD operators by exact low-rank corrections \cite{zhang2019online}. Arbabi and Mezi\'c apply DMD to delay-embedded (Hankel) data \cite{arbabi2017hankel}, Baddoo et al.\ learn kernel models (LANDO) \cite{baddoo2022lando}, and Peherstorfer and Willcox infer linear-plus-quadratic models through operator inference \cite{peherstorfer2016opinf}. We use these as baselines or state models.
+Zhang et al.\ update windowed DMD operators by exact low-rank corrections \cite{zhang2019online}. Arbabi and Mezi\'c apply DMD to delay-embedded (Hankel) data \cite{arbabi2017hankel}, Baddoo et al.\ learn kernel models (LANDO) \cite{baddoo2022lando}, and Peherstorfer and Willcox infer linear-plus-quadratic models through operator inference \cite{peherstorfer2016opinf}. We use these as baseline models.
 
 \section{Mathematical Background}
 \label{sec:background}
@@ -251,6 +251,10 @@ Networks are trained with L-BFGS \cite{liu1989lbfgs}.
 
 \subsection{Forecast Loop, Baselines and Errors}
 
+\emph{Frozen DMD} keeps the last fitted operator fixed over the forecast,
+$x_{k+h}=\tilde A_k^{\,h}x_k$ for $h=1,2,\dots$; it is standard DMD
+forecasting from the most recent window.
+
 Predicted and reference eigenvalues are paired by a minimum-cost assignment \cite{kuhn1955hungarian}.
 
 
@@ -341,7 +345,7 @@ MATLAB scripts are available at
 
 
 
-\section{AI Disclosure}
+\section{Use of AI Tools}
 Courtesy of Arizona State University, I used ChatGPT Edu (OpenAI) for generating and editing the MATLAB code. I also used Claude (Anthropic) to write, run and document later MATLAB scripts. I also used Claude Pro to generate plots, tables, and flowcharts in MATLAB and LaTeX. Code interpretations were done by Claude Pro, but the text is human-written by the author. All experimental protocols, code and results are in the repository (Appendix~\ref{app:code}).
 
 \end{document}
