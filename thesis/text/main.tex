@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,graphicx}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,float}
 \usepackage[hidelinks]{hyperref}
 
 \title{Neural Network Forecasting of Sliding-Window DMD Operators}
@@ -68,7 +68,7 @@ v(t)=\sin(\pi t)+2.
 \]
 The signal has period $T=2$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_scalar.pdf}
 \caption{Scalar pulse: state $(v,\dot v)$ and window operator $(\tilde A_k,\tilde A_{k+1})$, window $w=10$. Both trajectories close. Colour indicates time.}
@@ -87,7 +87,7 @@ v(x,y,t)&=a(t)(y-1.5).
 \]
 The amplitude varies with period $T=2$, and $u_x+v_y=0$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_pulsating.pdf}
 \caption{Pulsating flow (rank 1): POD coefficient and window operator, $w=1$. Both trajectories close. Colour indicates time.}
@@ -108,7 +108,7 @@ v=-\frac{\partial\Psi}{\partial x}.
 \]
 The field is divergence free and has period $T=2$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_periodic.pdf}
 \caption{Periodic kinematic flow (rank 2): the state orbit closes and the operator sequence repeats. Colour indicates time.}
@@ -127,7 +127,7 @@ We use the same domain and velocity definitions with
 \]
 The irrational frequency ratio is $\sqrt{2}$ so that the two components have no common period.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_irrational.pdf}
 \caption{Irrational-frequency flow (rank 2): the state orbit never closes and the operator sequence never repeats. Colour indicates time.}
@@ -162,7 +162,7 @@ After each full time step, the code forces the vorticity coefficient with intege
 \]
 where $E_0=2.5$. The coefficient $\alpha$ is the root of $|\widehat\omega_{2,2}+\alpha\rho|^2=E_0$, so the update fixes the squared magnitude at $2.5$ while adding a small random change of direction. All records used for the forecasts in Section~\ref{sec:kolmogorov} were generated with this forcing, which also reproduces the original BIN files. The initial state is supplied by a numerical restart.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/phase_kolmogorov.pdf}
 \caption{Kolmogorov flow, long run 1: the two most energetic POD coordinates and the two most variable piDMD operator entries ($w=50$). Colour indicates time.}
@@ -234,6 +234,7 @@ Measured future operators & 0.061 & 8/8 \\
 
 \begin{table}[htbp]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccc}
 \hline
 Forecaster & Run 3 (validation) & Run 4 (test) & Origins beating persistence \\
@@ -246,7 +247,7 @@ Persistence & 0.511 & 0.571 & -- \\
 Frozen DMD & 2.02 & 5.09 & 0/234 (run 4) \\
 Measured future operators & 0.279 & 0.294 & 234/234 (run 4) \\
 \hline
-\end{tabular}
+\end{tabular}}
 \caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76).}
 \label{tab:kol-summary}
 \end{table}
@@ -282,6 +283,6 @@ MATLAB scripts are available at
 
 
 \section{Use of AI Tools}
-Courtesy of Arizona State University, I used ChatGPT Edu for generating and editing the MATLAB code and for converting the original Fortran code generating the Kolmogorov flow into MATLAB code. I also used Claude (Anthropic) to write, run and document later MATLAB experiments, to build the Fortran data pipeline for the long Kolmogorov runs, and to draft figures and documentation. All experimental protocols, code and results are in the repository (Appendix~\ref{app:code}).
+Courtesy of Arizona State University, I used ChatGPT Edu (OpenAI) for generating and editing the MATLAB code. I also used Claude (Anthropic) to write, run and document later MATLAB scripts. All experimental protocols, code and results are in the repository (Appendix~\ref{app:code}).
 
 \end{document}
