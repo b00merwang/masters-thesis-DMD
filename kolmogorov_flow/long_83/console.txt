@@ -1,0 +1,25 @@
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+Feedback DMD below frozen DMD (20-step field Q) at 127 of 235 origins.
+References: snapshot NN alone d = 5 0.4405; NN + refit d = 5 0.4626 (operator error 0.6152 at 20 steps).
+            method             standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    _______________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "Feedback DMD (Oakley)"      0.11968         0.38866          0.70448           1.9845                     0            
+    "Frozen DMD"                 0.11968         0.38937          0.71171           2.0151                     0            
+    "Persistence"                0.10487         0.27078          0.38815          0.51064                   NaN            
+
+            method             operator_error_1    operator_error_5    operator_error_10    operator_error_20
+    _______________________    ________________    ________________    _________________    _________________
+
+    "Feedback DMD (Oakley)"        0.13517             0.31791              0.46395              0.65977     
+    "Frozen DMD"                   0.18671             0.40469              0.54004              0.68829     
+
+Code 83 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_83
