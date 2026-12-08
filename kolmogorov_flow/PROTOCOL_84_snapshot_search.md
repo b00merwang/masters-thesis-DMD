@@ -33,3 +33,26 @@ useful range.
 - On the 235 Code 73 origins: field standard_Q for NN alone and NN + refit,
   wins over persistence, and per-origin comparison with Code 77's d = 5.
 - Only the chosen d is scored on run 3.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-07 (`long_84/console.txt`). Holdout ratios (relative to
+persistence) on identical origins:
+
+| d | 1 step | 5 steps | 10 steps | 20 steps |
+|---|---|---|---|---|
+| 1 | 0.980 | 0.979 | 0.977 | 0.937 |
+| 2 | 0.764 | 0.968 | 0.974 | 0.897 |
+| 3 | 0.756 | 0.935 | 0.952 | 0.881 |
+| **5** | 0.794 | 0.919 | 0.915 | **0.866** |
+| 7 | 0.828 | 0.918 | 0.903 | 0.863 |
+| 10 | 0.876 | 0.929 | 0.908 | 0.865 |
+
+Lowest 20-step ratio 0.8626 (d = 7); d = 5 (0.8660) and d = 10 (0.8651) are
+within 1%, so by the tie rule **d = 5 is chosen** (not at the grid edge).
+Code 77's d = 5 networks were reused; run 3 reproduces Code 77 exactly
+(NN alone 0.4405, 227/235; NN + refit 0.4626, 198/235).
+
+Reading: the 20-step holdout ratio levels off from d = 5 to d = 10 (within
+0.4%), while the one-step ratio worsens past d = 3. Five snapshots is the
+choice; more history does not help.
