@@ -231,13 +231,13 @@ The flowchart below shows the neural networks used in this thesis.
 \node[fbox] (h5) at (19,0) {$\tilde x_{k+1}=\tilde A_{k+1}\tilde x_k$};
 \draw[->] (h1)--(h2); \draw[->] (h2)--(h4); \draw[->] (h4)--(h5);
 \node[flab] at (0,-1.6) {State-input NN};
-\node[fbox] (s1) at (5,-1.6) {$\tilde A_k$ and\\ $\tilde x_k,\dots,\tilde x_{k-5}$};
+\node[fbox] (s1) at (5,-1.6) {$\tilde A_k$ and POD states\\ $\tilde x_k,\dots,\tilde x_{k-5}$};
 \node[fbox] (s2) at (8.5,-1.6) {NN};
 \node[fbox] (s4) at (15.5,-1.6) {$\tilde A_{k+1}$};
 \node[fbox] (s5) at (19,-1.6) {$\tilde x_{k+1}=\tilde A_{k+1}\tilde x_k$};
 \draw[->] (s1)--(s2); \draw[->] (s2)--(s4); \draw[->] (s4)--(s5);
 \node[flab] at (0,-3.2) {Snapshot NN};
-\node[fbox] (n1) at (5,-3.2) {$\tilde x_k,\ \tilde x_{k-1}\in\mathbb{R}^{200}$};
+\node[fbox] (n1) at (5,-3.2) {POD states\\ $\tilde x_k,\ \tilde x_{k-1}\in\mathbb{R}^{200}$};
 \node[fbox] (n2) at (8.5,-3.2) {NN};
 \node[fbox] (n3) at (12,-3.2) {$\hat{\tilde x}_{k+1}$, refit\\ piDMD};
 \node[fbox] (n4) at (15.5,-3.2) {$\tilde A_{k+1}$};
