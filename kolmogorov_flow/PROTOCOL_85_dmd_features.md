@@ -42,3 +42,31 @@ Field standard_Q at 1, 5, 10, 20 steps on the 235 Code 73 origins, wins over
 persistence, and per-origin comparison of A1 and A2 against Base. Only
 variants that passed the holdout rule count as a result; the others are
 reported as context.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-08 (`long_85/console.txt`).
+
+Holdout (ratio to persistence):
+
+| model | 1 step | 5 steps | 10 steps | 20 steps | passes rule |
+|---|---|---|---|---|---|
+| Base | 0.803 | 0.918 | 0.930 | 0.878 | – |
+| A1: + DMD one-step prediction | 0.787 | 0.932 | 0.963 | 0.897 | no |
+| A2: + global-mode dynamics | 0.837 | 0.936 | 0.952 | 0.912 | no |
+
+Run 3 (235 origins):
+
+| model | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence | below Base |
+|---|---|---|---|---|---|---|
+| Base | 0.0970 | 0.2321 | 0.3403 | 0.4403 | 225 | – |
+| A1 | 0.0954 | 0.2320 | 0.3447 | 0.4509 | 212 | 39 |
+| A2 | 0.0994 | 0.2371 | 0.3465 | 0.4495 | 214 | 53 |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – | – |
+
+Reading, as stated in advance: neither DMD variant passes; run 3 agrees (A1
+and A2 are below Base at only 39 and 53 of 235 origins at 20 steps). The DMD
+one-step prediction helps slightly at one step (0.0954 vs 0.0970) and hurts
+afterwards, consistent with the features degrading once the window contains
+predicted states. The window operator's information is already contained in
+the recent states the NN sees.

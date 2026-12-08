@@ -1,0 +1,58 @@
+  seed 1 trained (50 iterations, 1000 inputs)
+  seed 2 trained (50 iterations, 1000 inputs)
+  seed 3 trained (50 iterations, 1000 inputs)
+  seed 4 trained (50 iterations, 1000 inputs)
+  seed 5 trained (50 iterations, 1000 inputs)
+Base: holdout ratio [0.803 0.9176 0.9299 0.8775]
+  seed 1 trained (50 iterations, 1200 inputs)
+  seed 2 trained (50 iterations, 1200 inputs)
+  seed 3 trained (50 iterations, 1200 inputs)
+  seed 4 trained (50 iterations, 1200 inputs)
+  seed 5 trained (50 iterations, 1200 inputs)
+A1: + DMD one-step prediction: holdout ratio [0.7873 0.9318 0.9631 0.8969]
+  seed 1 trained (50 iterations, 1200 inputs)
+  seed 2 trained (50 iterations, 1200 inputs)
+  seed 3 trained (50 iterations, 1200 inputs)
+  seed 4 trained (50 iterations, 1200 inputs)
+  seed 5 trained (50 iterations, 1200 inputs)
+A2: + global-mode dynamics diag(W^{-1} A W): holdout ratio [0.8372 0.9362 0.9524 0.9119]
+                        model                        holdout_ratio_1    holdout_ratio_5    holdout_ratio_10    holdout_ratio_20    passes_rule
+    _____________________________________________    _______________    _______________    ________________    ________________    ___________
+
+    "Base"                                               0.80305            0.91757            0.92987             0.87753             NaN    
+    "A1: + DMD one-step prediction"                      0.78733            0.93184            0.96305              0.8969               0    
+    "A2: + global-mode dynamics diag(W^{-1} A W)"        0.83718            0.93622            0.95237             0.91194               0    
+
+  seed 1 trained (50 iterations, 1000 inputs)
+  seed 2 trained (50 iterations, 1000 inputs)
+  seed 3 trained (50 iterations, 1000 inputs)
+  seed 4 trained (50 iterations, 1000 inputs)
+  seed 5 trained (50 iterations, 1000 inputs)
+  seed 1 trained (50 iterations, 1200 inputs)
+  seed 2 trained (50 iterations, 1200 inputs)
+  seed 3 trained (50 iterations, 1200 inputs)
+  seed 4 trained (50 iterations, 1200 inputs)
+  seed 5 trained (50 iterations, 1200 inputs)
+  seed 1 trained (50 iterations, 1200 inputs)
+  seed 2 trained (50 iterations, 1200 inputs)
+  seed 3 trained (50 iterations, 1200 inputs)
+  seed 4 trained (50 iterations, 1200 inputs)
+  seed 5 trained (50 iterations, 1200 inputs)
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+                        model                        standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence    origins_below_base
+    _____________________________________________    ____________    ____________    _____________    _____________    ___________________________    __________________
+
+    "Base"                                             0.097047        0.23207          0.34027          0.44033                   225                       NaN        
+    "A1: + DMD one-step prediction"                    0.095436        0.23202          0.34474          0.45094                   212                        39        
+    "A2: + global-mode dynamics diag(W^{-1} A W)"      0.099354        0.23711          0.34648          0.44948                   214                        53        
+    "Persistence"                                       0.10487        0.27078          0.38815          0.51064                   NaN                       NaN        
+
+Code 85 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_85
