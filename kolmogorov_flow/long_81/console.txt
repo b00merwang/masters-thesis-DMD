@@ -1,0 +1,33 @@
+19410 training targets, 1000 inputs; weight range [3.76e-05, 489]
+  seed 1 trained (50 iterations)
+  seed 2 trained (50 iterations)
+  seed 3 trained (50 iterations)
+  seed 4 trained (50 iterations)
+  seed 5 trained (50 iterations)
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+Operator-loss NN has lower 20-step operator error at 2820 of 235 origins.
+                     method                     operator_error_1    operator_error_5    operator_error_10    operator_error_20
+    ________________________________________    ________________    ________________    _________________    _________________
+
+    "Operator-loss NN + refit (Code 81)"             0.11646            0.28675              0.44383               0.6619     
+    "State-loss NN + refit (Code 77, d = 5)"        0.098502            0.27502              0.43085               0.6152     
+    "Frozen DMD"                                     0.18671            0.40469              0.54004              0.68829     
+
+                 method                  standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20
+    _________________________________    ____________    ____________    _____________    _____________
+
+    "Operator-loss NN + refit"              0.10311        0.25039          0.36394          0.46936   
+    "State-loss NN + refit (Code 77)"      0.098388        0.24233          0.35827          0.46257   
+    "Operator-loss NN alone"                0.10863        0.24642          0.35108          0.45774   
+    "State-loss NN alone (Code 77)"        0.096952        0.23189          0.34009          0.44054   
+    "Persistence"                           0.10487        0.27078          0.38815          0.51064   
+
+Code 81 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_81

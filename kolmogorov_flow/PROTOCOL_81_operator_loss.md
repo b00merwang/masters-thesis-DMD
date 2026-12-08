@@ -37,3 +37,30 @@ For this model and for Code 77's d = 5 NN (recomputed):
 - Primary: operator error at 20 steps. If below Code 77's, the operator loss
   gives better operator forecasts (the thesis object), whatever the field.
 - Field results are reported as secondary.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-07 (`long_81/console.txt`). 19,410 training targets; normalized
+weights ranged from 3.8e-5 to 489.
+
+Operator error against the measured future operators (pooled, run 3, 235 origins):
+
+| method | 1 step | 5 steps | 10 steps | 20 steps |
+|---|---|---|---|---|
+| Operator-loss NN + refit (Code 81) | 0.1165 | 0.2868 | 0.4438 | 0.6619 |
+| **State-loss NN + refit (Code 77, d = 5)** | **0.0985** | **0.2750** | **0.4309** | **0.6152** |
+| Frozen DMD | 0.1867 | 0.4047 | 0.5400 | 0.6883 |
+
+Field standard_Q: operator-loss NN + refit 0.4694, alone 0.4577; state-loss
+(Code 77) + refit 0.4626, alone 0.4405 (20 steps).
+
+Script error: the per-origin count printed as "2820 of 235" is wrong (an
+array-shape error in the per-origin line only); the pooled tables above are
+computed separately and are correct.
+
+Reading, as stated in advance: the operator loss does **not** give better
+operator forecasts (0.662 vs 0.615 at 20 steps), and is worse on the field
+too. The weights span seven orders of magnitude, so a few ill-conditioned
+windows dominate the loss. The plain state loss already gives the best
+operator forecasts: refit operators from the state-loss NN halve frozen DMD's
+one-step operator error (0.099 vs 0.187) and stay below it at 20 steps.
