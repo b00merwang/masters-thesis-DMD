@@ -1,0 +1,27 @@
+Training targets from one run: 9704
+Training targets from one run: 9704
+19408 training targets, 1000 inputs
+  seed 1 trained (50 iterations)
+  seed 2 trained (50 iterations)
+  seed 3 trained (50 iterations)
+  seed 4 trained (50 iterations)
+  seed 5 trained (50 iterations)
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+Innovation NN below Code 77 NN alone at 0 of 235 origins (20-step Q).
+                           method                            standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    _____________________________________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "Innovation NN (DMD prediction + learned innovation)"       0.11799        0.38898          0.73218           655.16                     0            
+    "Innovation NN, refit-advanced state"                        0.1178        0.38423          0.69913           456.25                     0            
+    "NN alone, d = 5 (Code 77)"                                0.096952        0.23189          0.34009          0.44054                   227            
+    "Persistence"                                               0.10487        0.27078          0.38815          0.51064                   NaN            
+
+Code 79 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_79

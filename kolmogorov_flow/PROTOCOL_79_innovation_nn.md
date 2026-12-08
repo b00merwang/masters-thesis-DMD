@@ -44,3 +44,24 @@ over persistence; per-origin comparison with Code 77's NN alone (d = 5).
   better than learning the plain change.
 - If not, the linear DMD prediction adds nothing beyond the state, and the
   NN alone remains the best forecaster.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-07 (`long_79/console.txt`). 19,408 training targets, 1,000 inputs.
+
+| run 3, 235 origins | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| Innovation NN (DMD prediction + learned innovation) | 0.1180 | 0.3890 | 0.7322 | 655 | 0 |
+| Innovation NN, refit-advanced state | 0.1178 | 0.3842 | 0.6991 | 456 | 0 |
+| NN alone, d = 5 (Code 77) | 0.0970 | 0.2319 | 0.3401 | 0.4405 | 227 |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – |
+
+Innovation NN below Code 77 NN alone at 0 of 235 origins.
+
+Reading, as stated in advance: putting the DMD prediction inside each step
+does not help; it fails. At one step the innovation NN (0.118) is no better
+than frozen DMD (0.120): the NN barely corrects the DMD prediction, whose
+one-step error is already above persistence. Over 20 steps the feedback
+loop diverges (Q in the hundreds), because each refit on windows that
+contain predicted states inherits and amplifies the DMD error. The NN alone
+(residual on the last state) remains the best forecaster.
