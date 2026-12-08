@@ -38,3 +38,28 @@ Retrain on all of runs 1–2; standard_Q at 1, 5, 10, 20 steps on the 235 Code 7
 origins, wins over persistence, per-origin comparison with Code 84's NN alone
 (0.4405, recomputed); the global DMD operator alone (x_{t+h} = A_g^h x_t) as
 reference.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-08 (`long_87/console.txt`). Global operators stable (max |λ| =
+0.9997).
+
+Holdout: backbone ratio [0.805 0.920 0.914 0.861] vs Code 84 d = 5 at 0.866
+(20 steps): 0.6% lower, **does not pass** the 1% rule.
+
+Run 3 (235 origins):
+
+| model | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| Global DMD backbone + NN | 0.0977 | 0.2324 | 0.3396 | 0.4385 | 224 |
+| NN alone, d = 5 (Code 84) | 0.0970 | 0.2319 | 0.3401 | 0.4405 | 227 |
+| **Global DMD alone** | 0.1148 | 0.2592 | 0.3642 | **0.4692** | **235** |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – |
+
+Backbone below NN alone at 134 of 235 origins.
+
+Reading, as stated in advance: the backbone does not count as helping (holdout
+gain 0.6%; run-3 gain 0.5%, 134/235). Unplanned but notable: the global DMD
+operator alone, with no learning, beats persistence at every one of the 235
+origins at 20 steps (0.469 vs 0.511), whereas window DMD diverges (frozen 2.02).
+A single stable global operator is a strong long-horizon baseline.
