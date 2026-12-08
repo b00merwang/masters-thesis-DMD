@@ -321,19 +321,40 @@ Measured future operators & 0.061 & 8/8 \\
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccc}
 \hline
-Forecaster & Run 3 (validation) & Run 4 (test) & Origins beating persistence \\
+Forecaster & Run 3 (validation) & Run 4 (test) & Run-4 origins beating persistence \\
 \hline
 History NN & 2.02 & -- & 0/234 (run 3) \\
 State-input NN & 2.02 & -- & 0/235 (run 3) \\
-Linear snapshot + refit & 0.487 & 0.549 & 176/234 (run 4) \\
-Snapshot NN + refit & 0.469 & 0.527 & 200/234 (run 4) \\
+Frozen DMD & 2.02 & 5.09 & 0/234 \\
+Feedback DMD (Oakley) & 1.98 & 4.18 & 0/234 \\
+Global DMD & 0.469 & 0.527 & 234/234 \\
+Linear snapshot + refit ($d=2$) & 0.487 & 0.549 & 176/234 \\
+Snapshot NN + refit ($d=2$) & 0.469 & 0.527 & 200/234 \\
+Snapshot NN + refit ($d=5$) & 0.463 & 0.517 & 208/234 \\
+Snapshot NN alone ($d=5$) & 0.441 & 0.498 & 223/234 \\
+Snapshot NN alone, DMD-100 subspace & 0.433 & 0.492 & 213/234 \\
 Persistence & 0.511 & 0.571 & -- \\
-Frozen DMD & 2.02 & 5.09 & 0/234 (run 4) \\
-Measured future operators & 0.279 & 0.294 & 234/234 (run 4) \\
+Measured future operators & 0.279 & 0.294 & 234/234 \\
 \hline
 \end{tabular}}
-\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76).}
+\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored twice, each time with models fixed beforehand (Codes 74 and 89).}
 \label{tab:kol-summary}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+\hline
+ & \multicolumn{2}{c}{Run 3} & \multicolumn{2}{c}{Run 4} \\
+Operator forecast & 1 step & 20 steps & 1 step & 20 steps \\
+\hline
+Snapshot NN + refit ($d=5$) & 0.099 & 0.615 & 0.103 & 0.616 \\
+Feedback DMD (Oakley) & 0.135 & 0.660 & 0.137 & 0.666 \\
+Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 \\
+\hline
+\end{tabular}
+\caption{Kolmogorov flow: relative error of forecast window operators against the measured future operators (Codes 81, 83, 89).}
+\label{tab:kol-operators}
 \end{table}
 
 \section{Discussion}
