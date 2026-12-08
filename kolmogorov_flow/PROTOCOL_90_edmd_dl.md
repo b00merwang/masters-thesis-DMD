@@ -66,3 +66,9 @@ model-to-data variance ratio. Koopman eigenvalues of seed 1's K are saved.
 - Added reference: snapshot NN alone with d = 1 (Code 77 networks; run 3
   0.4719), which, like A, sees only the current state. Reading 1 is also
   reported against this like-for-like reference.
+- K is computed with the Moore–Penrose pseudoinverse, K = Ψ_Y Ψ_X⁺, exactly
+  as Constante-Amores et al. (eq. 2.7), inside the loss and for the final K;
+  the ridge form is dropped. Checked on the Mac before the run: MATLAB
+  R2026b differentiates `pinv` on dlarray (autodiff matches finite
+  differences, 3.176014 vs 3.176014), while `/`, `\` and `inv` are not
+  supported, so training is end-to-end as in the paper.

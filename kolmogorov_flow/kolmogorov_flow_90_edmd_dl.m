@@ -18,7 +18,7 @@ fprintf('%d training pairs, state dimension %d, dictionary size %d\n',size(Xp,2)
 %% Can MATLAB differentiate through the least-squares solve for K?
 try
     Xt = dlarray(randn(4,12)); Yt = randn(4,12);
-    [~,gt] = dlfeval(@(X) deal(0,dlgradient(sum((Yt-((Yt*X.')/(X*X.'+1e-3*eye(4)))*X).^2,'all'),X)),Xt);
+    [~,gt] = dlfeval(@(X) deal(0,dlgradient(sum((Yt-(Yt*pinv(X))*X).^2,'all'),X)),Xt);
     cfg.endToEnd = all(isfinite(extractdata(gt)),'all');
 catch
     cfg.endToEnd = false;
@@ -29,7 +29,7 @@ fprintf('K inside the loss: %s; activation: %s\n',string(repmat('end-to-end',1,c
 %% Train five seeds
 models = cell(numel(cfg.seeds),1); curves = cell(numel(cfg.seeds),1);
 for s = 1:numel(cfg.seeds), [models{s},curves{s}] = trainEDMDDL(Xp,Yp,r,cfg,cfg.seeds(s)); end
-K0 = (Yp*Xp.')/(Xp*Xp.');                                          % C: plain DMD on the state
+K0 = Yp*pinv(Xp);                                          % C: plain DMD on the state
 lam = eig(models{1}.K); fprintf('Seed-1 K: max |lambda| = %.4f; %d of %d with |lambda| > 0.99\n',max(abs(lam)),sum(abs(lam) > 0.99),numel(lam));
 save(fullfile(out,'long_90_models.mat'),'models','curves','K0','cfg','lam','-v7');
 
@@ -100,15 +100,14 @@ for ep = 1:cfg.epochs
     curve(ep) = el/nb;
     if mod(ep,20) == 0, fprintf('  seed %d epoch %d loss %.4f\n',seed,ep,curve(ep)); end
 end
-PX = lift(net,Xp); PY = lift(net,Yp); G = PX*PX.';
-M.net = net; M.K = (PY*PX.')/(G+1e-6*trace(G)/size(G,1)*eye(size(G,1))); M.r = r;
+PX = lift(net,Xp); PY = lift(net,Yp);
+M.net = net; M.K = PY*pinv(PX); M.r = r;                          % EDMD: K = Psi_Y Psi_X^+
 end
 
 function [loss,g] = edmdLoss(net,X,Y,r,cfg)
 FX = stripdims(forward(net,X)); FY = stripdims(forward(net,Y)); X = stripdims(X); Y = stripdims(Y);
-PX = [X; FX]; PY = [Y; FY]; k = size(PX,1);
-G = PX*PX.'; G = G+1e-6*trace(G)/k*eye(k); A = PY*PX.';
-if cfg.endToEnd, K = A/G; else, K = dlarray(extractdata(A)/extractdata(G)); end
+PX = [X; FX]; PY = [Y; FY];
+if cfg.endToEnd, K = PY*pinv(PX); else, K = dlarray(extractdata(PY)*pinv(extractdata(PX))); end   % K = Psi_Y Psi_X^+ (Constante-Amores et al. eq. 2.7)
 P = K*PX;
 e1 = sqrt(sum((Y-P(1:r,:)).^2,1))./(sqrt(sum(Y.^2,1))+1e-6);
 e2 = sqrt(sum((FY-P(r+1:end,:)).^2,1))./(sqrt(sum(FY.^2,1))+1e-6);
