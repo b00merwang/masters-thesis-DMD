@@ -228,22 +228,22 @@ The flowchart below shows the neural networks used in this thesis.
 \node[fbox] (h1) at (5,0) {$\tilde A_k$ and its\\ last four changes};
 \node[fbox] (h2) at (8.5,0) {NN};
 \node[fbox] (h4) at (15.5,0) {$\tilde A_{k+1}$};
-\node[fbox] (h5) at (19,0) {$x_{k+1}=\tilde A_{k+1}x_k$};
+\node[fbox] (h5) at (19,0) {$\tilde x_{k+1}=\tilde A_{k+1}\tilde x_k$};
 \draw[->] (h1)--(h2); \draw[->] (h2)--(h4); \draw[->] (h4)--(h5);
 \node[flab] at (0,-1.6) {State-input NN};
-\node[fbox] (s1) at (5,-1.6) {$\tilde A_k$ and\\ $x_k,\dots,x_{k-5}$};
+\node[fbox] (s1) at (5,-1.6) {$\tilde A_k$ and\\ $\tilde x_k,\dots,\tilde x_{k-5}$};
 \node[fbox] (s2) at (8.5,-1.6) {NN};
 \node[fbox] (s4) at (15.5,-1.6) {$\tilde A_{k+1}$};
-\node[fbox] (s5) at (19,-1.6) {$x_{k+1}=\tilde A_{k+1}x_k$};
+\node[fbox] (s5) at (19,-1.6) {$\tilde x_{k+1}=\tilde A_{k+1}\tilde x_k$};
 \draw[->] (s1)--(s2); \draw[->] (s2)--(s4); \draw[->] (s4)--(s5);
 \node[flab] at (0,-3.2) {Snapshot NN};
-\node[fbox] (n1) at (5,-3.2) {$x_k,\ x_{k-1}$};
+\node[fbox] (n1) at (5,-3.2) {$\tilde x_k,\ \tilde x_{k-1}\in\mathbb{R}^{200}$};
 \node[fbox] (n2) at (8.5,-3.2) {NN};
-\node[fbox] (n3) at (12,-3.2) {$\hat x_{k+1}$, refit\\ piDMD};
+\node[fbox] (n3) at (12,-3.2) {$\hat{\tilde x}_{k+1}$, refit\\ piDMD};
 \node[fbox] (n4) at (15.5,-3.2) {$\tilde A_{k+1}$};
-\node[fbox] (n5) at (19,-3.2) {$x_{k+1}=\tilde A_{k+1}x_k$};
+\node[fbox] (n5) at (19,-3.2) {$\tilde x_{k+1}=\tilde A_{k+1}\tilde x_k$};
 \draw[->] (n1)--(n2); \draw[->] (n2)--(n3); \draw[->] (n3)--(n4); \draw[->] (n4)--(n5);
-\draw[floop] (n3.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{$\hat x_{k+1}$ fed back to the NN} (n1.south);
+\draw[floop] (n3.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{$\hat{\tilde x}_{k+1}$ fed back to the NN} (n1.south);
 \end{tikzpicture}}
 \end{figure}
 \subsection{Training}
@@ -253,7 +253,7 @@ Networks are trained with L-BFGS \cite{liu1989lbfgs}.
 \subsection{Forecast Loop, Baselines and Errors}
 
 Frozen DMD keeps the last fitted operator fixed over the forecast,
-$x_{k+h}=\tilde A_k^{\,h}x_k$ for $h=1,2,\dots$; it is standard DMD
+$\tilde x_{k+h}=\tilde A_k^{\,h}\tilde x_k$ for $h=1,2,\dots$; it is standard DMD
 forecasting from the most recent window.
 
 To compare spectra, each predicted eigenvalue is matched to one true
@@ -272,7 +272,7 @@ eigenvalue so that the total distance between matched pairs is smallest
 \subsection{Irrational Flow: Operator-Output Forecasts}
 \subsection{Irrational Flow: Snapshot Forecasts and Summary}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lcc}
 \hline
@@ -298,7 +298,7 @@ Measured future operators & 0.061 & 8/8 \\
 \subsection{Snapshot Forecasts and the Untouched Test}
 \subsection{Summary of Forecasters}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccc}
