@@ -57,3 +57,12 @@ model-to-data variance ratio. Koopman eigenvalues of seed 1's K are saved.
    mean POD energy is within 10% of run 3's.
 4. Whatever the outcome, A is reported as the same flow-map class as the
    snapshot NN (Buzhardt et al.); its distinctive output is K's spectrum.
+
+## Amendment before the run (review against the papers, 2026-12-08)
+
+- Batch 5,000 and 300 epochs (was 2,000 and 100), matching Constante-Amores
+  et al.'s batch of 5,000. K is fit on each batch inside the loss, so a
+  larger batch keeps k/N small (400/5,000) and avoids in-batch overfitting.
+- Added reference: snapshot NN alone with d = 1 (Code 77 networks; run 3
+  0.4719), which, like A, sees only the current state. Reading 1 is also
+  reported against this like-for-like reference.

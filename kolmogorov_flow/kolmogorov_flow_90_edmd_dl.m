@@ -8,9 +8,9 @@ L = load(fullfile(root,'long_71','long_71_bases.mat'),'bases','Bs','steps','cfg'
 M77 = load(fullfile(root,'long_77','long_77_models.mat'),'final','cfg','m0','bs');
 cfg.hz = [1 5 10 20]; cfg.origin_every = 20; cfg.w = 50; H = max(cfg.hz);
 cfg.nfeat = 200; cfg.hidden = [200 200 200 200]; cfg.lambda = 1; cfg.wd = 1e-6; cfg.lr_max = 1e-3;
-cfg.batch = 2000; cfg.epochs = 100; cfg.seeds = 1:5; cfg.long_steps = 1000; cfg.long_origins = 10;
+cfg.batch = 5000; cfg.epochs = 300; cfg.seeds = 1:5; cfg.long_steps = 1000; cfg.long_origins = 10;
 ri = find(L.cfg.ranks == 200); r = L.bases{ri}.r;
-B1 = L.Bs{ri,1}; B2 = L.Bs{ri,2}; B3 = L.Bs{ri,3}; m0 = M77.m0; bs = M77.bs; nets5 = M77.final{M77.cfg.ds == 5};
+B1 = L.Bs{ri,1}; B2 = L.Bs{ri,2}; B3 = L.Bs{ri,3}; m0 = M77.m0; bs = M77.bs; nets5 = M77.final{M77.cfg.ds == 5}; nets1 = M77.final{M77.cfg.ds == 1};
 U1 = (B1-m0)./bs; U2 = (B2-m0)./bs;
 Xp = [U1(:,1:end-1) U2(:,1:end-1)]; Yp = [U1(:,2:end) U2(:,2:end)];
 fprintf('%d training pairs, state dimension %d, dictionary size %d\n',size(Xp,2),r,r+cfg.nfeat);
@@ -35,7 +35,7 @@ save(fullfile(out,'long_90_models.mat'),'models','curves','K0','cfg','lam','-v7'
 
 %% Run 3, 235 origins
 s3 = L.steps{3}; origins = cfg.w+1:cfg.origin_every:size(B3,2)-H; no = numel(origins);
-names = ["A: projected EDMD-DL (KDL_so)";"B: unprojected EDMD-DL (linear K)";"C: plain DMD on the state";"Snapshot NN alone, d = 5"];
+names = ["A: projected EDMD-DL (KDL_so)";"B: unprojected EDMD-DL (linear K)";"C: plain DMD on the state";"Snapshot NN alone, d = 5";"Snapshot NN alone, d = 1 (same input as A)"];
 K = numel(names); err = zeros(K,H,no); FE = zeros(H,no); PE = FE; PERS = FE;
 for j = 1:no
     o = origins(j); Q = readQ(root,3,s3(o:o+H),dop); e = sum(Q.^2,1);
@@ -44,7 +44,9 @@ for j = 1:no
     Uh = {projected(models,u0,H), unprojected(models,u0,H), linearRun(K0,u0,H)};
     Uw = (B3(:,o-4:o)-m0)./bs; Un = zeros(r,H);
     for h = 1:H, u = Uw(:,end)+ensembleOut(nets5,lagVec(Uw)); Uw = [Uw(:,2:end) u]; Un(:,h) = u; end
-    Uh{4} = Un;
+    Uh{4} = Un; u = u0; Un = zeros(r,H);
+    for h = 1:H, u = u+ensembleOut(nets1,u); Un(:,h) = u; end
+    Uh{5} = Un;
     for k = 1:K, err(k,:,j) = sum((m0+bs.*Uh{k}-B3(:,t)).^2,1); end
     if mod(j,25) == 0, fprintf('  origin %d of %d\n',j,no); end
 end

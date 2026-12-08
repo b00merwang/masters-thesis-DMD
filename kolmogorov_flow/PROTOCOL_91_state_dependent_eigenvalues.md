@@ -51,3 +51,20 @@ energetic mode pairs.
    snapshot NN would be a strong result for a DMD-structured model.
 4. Long-run: stable if all 10 runs stay finite and mean POD energy is within
    10% of run 3's.
+
+## Amendment before the run (review against Lusch et al., 2026-12-08)
+
+- Lusch et al.'s auxiliary network takes, for each complex pair, the squared
+  radius y_j² + y_{j+1}² (and y_i for real eigenvalues), so eigenvalues depend
+  on mode amplitudes, not phases; their block is exp(μΔt) times a rotation by
+  ωΔt, as ours. Two input arms, both reported, no selection:
+  1. **radii** (primary, Lusch-faithful): squared radii of all pairs plus
+     real-mode values, so a mode's growth rate and frequency depend on the
+     amplitudes of all modes;
+  2. **state**: the full standardized z (eigenvalues may also depend on
+     phases).
+- Lusch et al. also use multi-step prediction and linearity losses (Sp = 30)
+  inside an autoencoder; we keep the one-step loss and fixed DMD modes (no
+  autoencoder), for a controlled comparison.
+- Added reference: snapshot NN alone with d = 1 (run 3 0.4719), same input
+  information as these models. The learned-eigenvalue traces use the radii arm.
