@@ -39,3 +39,23 @@ The decoupled Code 77 loop differs only in step 1 (NN fed its own x̂).
   only its outputs.
 - If it is equal or worse, the refit's role stays at the output (filtering
   and producing the operator sequence).
+
+## Outcome (recorded after the run)
+
+Run 2026-12-07 (`long_78/console.txt`). Code 77 chose d = 5, so d = 2 and
+d = 5 were run. The decoupled rows reproduce Code 77 exactly.
+
+| run 3, 235 origins | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| Coupled (DMD state fed back), d = 2 | 0.0974 | 0.2770 | 0.4513 | 0.6676 | 10 |
+| Coupled (DMD state fed back), d = 5 | 0.0984 | 0.2713 | 0.4416 | 0.6489 | 14 |
+| Decoupled, d = 2 | 0.0974 | 0.2444 | 0.3626 | 0.4694 | 195 |
+| Decoupled, d = 5 | 0.0984 | 0.2423 | 0.3583 | 0.4626 | 198 |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – |
+
+Coupled below decoupled: 1/235 (d = 2), 0/235 (d = 5).
+
+Reading, as stated in advance: feeding the DMD-advanced state back to the
+NN makes the forecast much worse (0.65 vs 0.46 at 20 steps, worse than
+persistence). The NN was trained on true states; the DMD-advanced state
+is off that distribution, and its errors compound.

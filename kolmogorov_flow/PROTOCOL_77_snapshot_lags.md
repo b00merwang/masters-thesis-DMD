@@ -51,3 +51,31 @@ squared loss, l2 = 1e-6, exactly 50 L-BFGS strong-Wolfe iterations, seeds
 - Question 2: if NN + refit is below NN alone at 20 steps (same d), the
   refit improves the forecast; if NN alone is equal or lower, the refit
   serves to produce the operator sequence, not to improve the field.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-07 (`long_77/console.txt`). Holdout ratios at 20 steps:
+d = 1 0.958, d = 2 0.908, d = 3 0.883, **d = 5 0.869 (chosen)**.
+The d = 2 run-3 row reproduces Code 73 exactly (0.46936).
+
+| run 3, 235 origins | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| NN + refit, d = 1 | 0.1039 | 0.2555 | 0.3739 | 0.4841 | 184 |
+| NN + refit, d = 2 (Code 73) | 0.0974 | 0.2444 | 0.3626 | 0.4694 | 195 |
+| NN + refit, d = 3 | 0.0974 | 0.2418 | 0.3588 | 0.4646 | 194 |
+| NN + refit, d = 5 | 0.0984 | 0.2423 | 0.3583 | 0.4626 | 198 |
+| NN alone, d = 1 | 0.1120 | 0.2550 | 0.3652 | 0.4719 | 202 |
+| NN alone, d = 2 | 0.0949 | 0.2378 | 0.3513 | 0.4560 | 217 |
+| NN alone, d = 3 | 0.0944 | 0.2318 | 0.3429 | 0.4449 | 222 |
+| **NN alone, d = 5** | 0.0970 | 0.2319 | 0.3401 | **0.4405** | **227** |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – |
+
+Refit below NN alone (per origin, 20-step Q): d = 1 82/235, d = 2 72/235,
+d = 3 47/235, d = 5 39/235.
+
+Reading, as stated in advance:
+1. More input snapshots help, in both loops; the holdout choice d = 5 is
+   also best on run 3 (NN + refit 0.4626 vs 0.4694 for d = 2).
+2. The refit does not improve the field forecast: NN alone is lower at 20
+   steps for every d, and at most origins (d = 5: 196 of 235). The refit's
+   role is to produce the operator sequence, not to improve the field.

@@ -1,0 +1,26 @@
+Code 77 chose d = 5; Code 78 runs d = [2 5]
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+                   method                    standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    _____________________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "Coupled (DMD state fed back), d = 2"      0.097402        0.27696          0.45129          0.66758                    10            
+    "Coupled (DMD state fed back), d = 5"      0.098388        0.27134          0.44161          0.64892                    14            
+    "Decoupled (Code 77 loop), d = 2"          0.097402        0.24439          0.36261          0.46936                   195            
+    "Decoupled (Code 77 loop), d = 5"          0.098388        0.24233          0.35827          0.46257                   198            
+    "Persistence"                               0.10487        0.27078          0.38815          0.51064                   NaN            
+
+    d    origins_coupled_below_decoupled    n_origins
+    _    _______________________________    _________
+
+    2                   1                      235   
+    5                   0                      235   
+
+Code 78 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_78
