@@ -9,7 +9,7 @@ M77 = load(fullfile(root,'long_77','long_77_models.mat'),'final','cfg','m0','bs'
 cfg.hz = [1 5 10 20]; cfg.origin_every = 20; cfg.w = 50; H = max(cfg.hz);
 cfg.width = 256; cfg.iterations = 50; cfg.seeds = 1:5; cfg.l2 = 1e-6; cfg.long_steps = 1000; cfg.long_origins = 10;
 ri = find(L.cfg.ranks == 200); r = L.bases{ri}.r;
-B1 = L.Bs{ri,1}; B2 = L.Bs{ri,2}; B3 = L.Bs{ri,3}; m0 = M77.m0; bs = M77.bs; nets5 = M77.final{M77.cfg.ds == 5}; Ag = M87.Ag;
+B1 = L.Bs{ri,1}; B2 = L.Bs{ri,2}; B3 = L.Bs{ri,3}; m0 = M77.m0; bs = M77.bs; nets5 = M77.final{M77.cfg.ds == 5}; nets1 = M77.final{M77.cfg.ds == 1}; Ag = M87.Ag;
 
 %% Real Jordan basis of the global operator
 [V,Lm] = eig(Ag); ev = diag(Lm); W = []; lam = [];
@@ -31,13 +31,16 @@ fprintf('cond(W) = %.3g; %d mode pairs, %d real modes; network outputs %d eigenv
 
 %% Training data (all pairs of runs 1-2) and zero-correction check
 Z = Winv*[B1(:,1:end-1) B2(:,1:end-1)]; Yx = [B1(:,2:end) B2(:,2:end)];
-S.mz = mean(Z,2); S.sz = std(Z,0,2);
+arms = ["radii","state"];   % network input: (1) pair squared radii + real-mode values (Lusch et al.); (2) full state z
+F = feat(Z,S,"radii"); S.mf_radii = mean(F,2); S.sf_radii = std(F,0,2); S.mf_state = mean(Z,2); S.sf_state = std(Z,0,2);
 x0 = B1(:,100); z1 = blockStep(Winv*x0,zeros(S.nout,1),S); chk = norm(W*z1-Ag*x0)/norm(Ag*x0);
 fprintf('Zero-correction step equals global DMD: relative difference %.2e\n',chk); assert(chk < 1e-8);
-dX = dlarray((Z-S.mz)./S.sz,"CB"); nets = cell(numel(cfg.seeds),1);
+NETS = cell(2,1);
+for arm = 1:2
+S.input = arms(arm); dX = dlarray(featN(Z,S),"CB"); nets = cell(numel(cfg.seeds),1);
 for s = 1:numel(cfg.seeds)
     rng(cfg.seeds(s));
-    layers = [featureInputLayer(r,Normalization="none"); fullyConnectedLayer(cfg.width); tanhLayer
+    layers = [featureInputLayer(size(dX,1),Normalization="none"); fullyConnectedLayer(cfg.width); tanhLayer
         fullyConnectedLayer(S.nout,WeightsInitializer="zeros",BiasInitializer="zeros")];
     net = dlupdate(@double,dlnetwork(layers)); st = lbfgsState(HistorySize=20);
     lossf = @(model) dlfeval(@eigLoss,model,dX,Z,Yx,W,S,bs,cfg.l2);
@@ -45,22 +48,27 @@ for s = 1:numel(cfg.seeds)
         [net,st] = lbfgsupdate(net,lossf,st,LineSearchMethod="strong-wolfe",MaxNumLineSearchIterations=40,NumLossFunctionOutputs=2);
         if string(st.LineSearchStatus) == "failed", break; end
     end
-    nets{s} = net; fprintf('  seed %d trained (%d iterations)\n',cfg.seeds(s),it);
+    nets{s} = net; fprintf('  %s input: seed %d trained (%d iterations)\n',arms(arm),cfg.seeds(s),it);
 end
-save(fullfile(out,'long_91_models.mat'),'nets','W','S','cfg','-v7');
+NETS{arm} = nets;
+end
+Sr = S; Sr.input = "radii"; Ss = S; Ss.input = "state";
+save(fullfile(out,'long_91_models.mat'),'NETS','W','S','arms','cfg','-v7');
 
 %% Run 3, 235 origins
 s3 = L.steps{3}; origins = cfg.w+1:cfg.origin_every:size(B3,2)-H; no = numel(origins);
-names = ["State-dependent eigenvalue DMD";"Global DMD (fixed eigenvalues)";"Snapshot NN alone, d = 5"];
+names = ["Eigenvalue DMD, radii input (Lusch)";"Eigenvalue DMD, full-state input";"Global DMD (fixed eigenvalues)";"Snapshot NN alone, d = 5";"Snapshot NN alone, d = 1"];
 K = numel(names); err = zeros(K,H,no); FE = zeros(H,no); PE = FE; PERS = FE;
 for j = 1:no
     o = origins(j); Q = readQ(root,3,s3(o:o+H),dop); e = sum(Q.^2,1);
     t = o+(1:H); FE(:,j) = e(2:end); PE(:,j) = max(e(2:end)-sum(B3(:,t).^2,1),0);
     PERS(:,j) = sum((Q(:,2:end)-Q(:,1)).^2,1);
-    X1 = eigRun(nets,B3(:,o),H,W,Winv,S); X2 = zeros(r,H); x = B3(:,o); for h = 1:H, x = Ag*x; X2(:,h) = x; end
+    X1 = eigRun(NETS{1},B3(:,o),H,W,Winv,Sr); X1b = eigRun(NETS{2},B3(:,o),H,W,Winv,Ss);
+    X2 = zeros(r,H); x = B3(:,o); for h = 1:H, x = Ag*x; X2(:,h) = x; end
     Uw = (B3(:,o-4:o)-m0)./bs; X3 = zeros(r,H);
     for h = 1:H, u = Uw(:,end)+ensembleOut(nets5,lagVec(Uw)); Uw = [Uw(:,2:end) u]; X3(:,h) = m0+bs.*u; end
-    Xs = {X1,X2,X3}; for k = 1:K, err(k,:,j) = sum((Xs{k}-B3(:,t)).^2,1); end
+    u = (B3(:,o)-m0)./bs; X4 = zeros(r,H); for h = 1:H, u = u+ensembleOut(nets1,u); X4(:,h) = m0+bs.*u; end
+    Xs = {X1,X1b,X2,X3,X4}; for k = 1:K, err(k,:,j) = sum((Xs{k}-B3(:,t)).^2,1); end
     if mod(j,25) == 0, fprintf('  origin %d of %d\n',j,no); end
 end
 err(~isfinite(err)) = Inf; rows = zeros(K+1,numel(cfg.hz));
@@ -72,30 +80,36 @@ end
 po = sqrt(sum(PERS,1)./sum(FE,1)); qk = @(k) sqrt((squeeze(sum(err(k,:,:),2))'+sum(PE,1))./sum(FE,1));
 summary_table = addvars(array2table(rows,'VariableNames',"standard_Q_"+cfg.hz),[names;"Persistence"],'Before',1,'NewVariableNames','model');
 summary_table.origins_beating_persistence = [arrayfun(@(k) sum(qk(k) < po),(1:K)'); NaN];
-disp(summary_table); fprintf('Below global DMD at %d, below snapshot NN at %d of %d origins.\n',sum(qk(1) < qk(2)),sum(qk(1) < qk(3)),no);
+disp(summary_table); for k = 1:2, fprintf('%s: below global DMD at %d, below snapshot NN (d = 5) at %d of %d origins.\n',names(k),sum(qk(k) < qk(3)),sum(qk(k) < qk(4)),no); end
 
 %% Long-run statistics (10 origins, 1000 steps), as Code 90
 lo = origins(round(linspace(1,no,cfg.long_origins))); Ed = sum(B3.^2,1); vd = var(B3,0,2);
-EA = []; EN = []; XA = []; XN = []; finA = 0; finN = 0;
-for o = lo
-    XAo = eigRun(nets,B3(:,o),cfg.long_steps,W,Winv,S); XAo = XAo(:,101:end);
-    if all(isfinite(XAo),'all'), finA = finA+1; EA = [EA sum(XAo.^2,1)]; XA = [XA XAo]; end %#ok<AGROW>
-    Uw = (B3(:,o-4:o)-m0)./bs; UN = zeros(r,cfg.long_steps);
-    for h = 1:cfg.long_steps, u = Uw(:,end)+ensembleOut(nets5,lagVec(Uw)); Uw = [Uw(:,2:end) u]; UN(:,h) = u; end
-    XNo = m0+bs.*UN(:,101:end);
-    if all(isfinite(XNo),'all'), finN = finN+1; EN = [EN sum(XNo.^2,1)]; XN = [XN XNo]; end %#ok<AGROW>
+stt = @(E,X) [mean(E) std(E) median(var(X,0,2)./vd)]; LR = [mean(Ed) std(Ed) 1]; fin = NaN;
+runners = {@(x,n) eigRun(NETS{1},x,n,W,Winv,Sr), @(x,n) eigRun(NETS{2},x,n,W,Winv,Ss), []};
+for k = 1:3
+    E = []; X = []; nf = 0;
+    for o = lo
+        if k < 3, Xo = runners{k}(B3(:,o),cfg.long_steps);
+        else
+            Uw = (B3(:,o-4:o)-m0)./bs; Xo = zeros(r,cfg.long_steps);
+            for h = 1:cfg.long_steps, u = Uw(:,end)+ensembleOut(nets5,lagVec(Uw)); Uw = [Uw(:,2:end) u]; Xo(:,h) = m0+bs.*u; end
+        end
+        Xo = Xo(:,101:end);
+        if all(isfinite(Xo),'all'), nf = nf+1; E = [E sum(Xo.^2,1)]; X = [X Xo]; end %#ok<AGROW>
+    end
+    if isempty(E), LR = [LR; NaN NaN NaN]; else, LR = [LR; stt(E,X)]; end %#ok<AGROW>
+    fin = [fin; nf]; %#ok<AGROW>
 end
-stt = @(E,X) [mean(E) std(E) median(var(X,0,2)./vd)];
-long_table = array2table([[mean(Ed) std(Ed) 1]; stt(EA,XA); stt(EN,XN)],'VariableNames',{'mean_energy','std_energy','median_variance_ratio'});
-long_table = addvars(long_table,["Run 3 data";"State-dependent eigenvalue DMD";"Snapshot NN alone"],[NaN;finA;finN],'Before',1,'NewVariableNames',{'source','runs_finite_of_10'});
+long_table = array2table(LR,'VariableNames',{'mean_energy','std_energy','median_variance_ratio'});
+long_table = addvars(long_table,["Run 3 data";names(1);names(2);"Snapshot NN alone, d = 5"],fin,'Before',1,'NewVariableNames',{'source','runs_finite_of_10'});
 disp(long_table);
 
 %% Learned eigenvalues along one 200-step forecast (five most energetic pairs)
 Zt = Winv*B3; [~,ip] = sort(mean(Zt(S.p1,:).^2+Zt(S.p2,:).^2,2),'descend'); top = ip(1:5);
 x = B3(:,origins(1)); RHO = zeros(5,200); THE = RHO;
 for h = 1:200
-    z = Winv*x; a = 0; for s = 1:numel(nets), a = a+netOut(nets{s},z,S); end, a = a/numel(nets);
-    RHO(:,h) = S.rho(top).*exp(a(top)); THE(:,h) = S.theta(top)+a(S.np+top); x = eigRun(nets,x,1,W,Winv,S);
+    z = Winv*x; a = 0; for s = 1:numel(NETS{1}), a = a+netOut(NETS{1}{s},z,Sr); end, a = a/numel(NETS{1});
+    RHO(:,h) = S.rho(top).*exp(a(top)); THE(:,h) = S.theta(top)+a(S.np+top); x = eigRun(NETS{1},x,1,W,Winv,Sr);
 end
 save(fullfile(out,'long_91_results.mat'),'cfg','summary_table','long_table','origins','RHO','THE','top','S','-v7');
 writetable(summary_table,fullfile(out,'summary_table.csv')); writetable(long_table,fullfile(out,'long_table.csv'));
@@ -112,7 +126,15 @@ idx = zeros(n,1); idx(S.p1) = 1:S.np; idx(S.p2) = S.np+(1:S.np); idx(S.q) = 2*S.
 stacked = [rows1; rows2; zq]; zn = stacked(idx,:);
 end
 
-function a = netOut(net,z,S), a = double(extractdata(forward(net,dlarray((z-S.mz)./S.sz,"CB")))); end
+function F = feat(z,S,kind)
+if kind == "radii", F = [z(S.p1,:).^2+z(S.p2,:).^2; z(S.q,:)]; else, F = z; end
+end
+
+function F = featN(z,S)
+if S.input == "radii", F = (feat(z,S,"radii")-S.mf_radii)./S.sf_radii; else, F = (z-S.mf_state)./S.sf_state; end
+end
+
+function a = netOut(net,z,S), a = double(extractdata(forward(net,dlarray(featN(z,S),"CB")))); end
 
 function [loss,g] = eigLoss(net,dX,Z,Yx,W,S,bs,l2)
 a = stripdims(forward(net,dX)); zn = blockStep(Z,a,S);
