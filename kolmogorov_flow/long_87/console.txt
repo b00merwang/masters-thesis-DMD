@@ -1,0 +1,32 @@
+Selection A_g: max |eig| = 0.9997
+  d = 5 seed 1 trained (50 iterations)
+  d = 5 seed 2 trained (50 iterations)
+  d = 5 seed 3 trained (50 iterations)
+  d = 5 seed 4 trained (50 iterations)
+  d = 5 seed 5 trained (50 iterations)
+Backbone holdout ratio [0.8054 0.9203 0.9139 0.861] (Code 84 d = 5: 0.8660); passes rule: 0
+Final A_g: max |eig| = 0.9997
+  d = 5 seed 1 trained (50 iterations)
+  d = 5 seed 2 trained (50 iterations)
+  d = 5 seed 3 trained (50 iterations)
+  d = 5 seed 4 trained (50 iterations)
+  d = 5 seed 5 trained (50 iterations)
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+Backbone below NN alone at 134 of 235 origins (20-step Q).
+               model               standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    ___________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "Global DMD backbone + NN"       0.097691        0.23239          0.33959          0.43851                   224            
+    "NN alone, d = 5 (Code 84)"      0.096952        0.23189          0.34009          0.44054                   227            
+    "Global DMD alone"                0.11482        0.25915          0.36421          0.46915                   235            
+    "Persistence"                     0.10487        0.27078          0.38815          0.51064                   NaN            
+
+Code 87 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_87

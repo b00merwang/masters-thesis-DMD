@@ -1,0 +1,51 @@
+Training-only DMD basis: cond(W) = 8.96
+POD-100 and DMD-100 subspaces
+  seed 1 trained (50 iterations)
+  seed 2 trained (50 iterations)
+  seed 3 trained (50 iterations)
+  seed 4 trained (50 iterations)
+  seed 5 trained (50 iterations)
+POD-100: holdout ratio [1.164 0.8872 0.9292 0.906]
+  seed 1 trained (50 iterations)
+  seed 2 trained (50 iterations)
+  seed 3 trained (50 iterations)
+  seed 4 trained (50 iterations)
+  seed 5 trained (50 iterations)
+DMD-100: holdout ratio [1.458 0.8996 0.9162 0.8917]
+    subspace     holdout_ratio_1    holdout_ratio_5    holdout_ratio_10    holdout_ratio_20
+    _________    _______________    _______________    ________________    ________________
+
+    "POD-100"         1.164              0.8872            0.92916             0.90598     
+    "DMD-100"        1.4584             0.89962            0.91621             0.89171     
+
+  seed 1 trained (50 iterations)
+  seed 2 trained (50 iterations)
+  seed 3 trained (50 iterations)
+  seed 4 trained (50 iterations)
+  seed 5 trained (50 iterations)
+  seed 1 trained (50 iterations)
+  seed 2 trained (50 iterations)
+  seed 3 trained (50 iterations)
+  seed 4 trained (50 iterations)
+  seed 5 trained (50 iterations)
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+DMD subspace passes the holdout rule: 1. DMD below POD on run 3 at 147 of 235 origins.
+Reference: rank-200 NN alone (Code 84) 0.4405 at 20 steps.
+               model               standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    ___________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "NN alone, POD-100"              0.12514         0.22551          0.33267          0.44009                   206            
+    "NN alone, DMD-100"              0.14155         0.23581          0.33477          0.43276                   212            
+    "Projection floor, POD-100"      0.11283         0.11293           0.1127          0.11254                   NaN            
+    "Projection floor, DMD-100"      0.12862         0.12931          0.12921          0.12899                   NaN            
+    "Persistence"                    0.10487         0.27078          0.38815          0.51064                   NaN            
+
+Code 86 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_86
