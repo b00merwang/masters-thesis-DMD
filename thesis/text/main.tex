@@ -70,6 +70,8 @@ Schmid develops DMD \cite{schmid}, and Kutz et al.\ describe its theory and exte
 
 Zhang et al.\ update windowed DMD operators by exact low-rank corrections \cite{zhang2019online}. Arbabi and Mezi\'c apply DMD to delay-embedded (Hankel) data \cite{arbabi2017hankel}, Baddoo et al.\ learn kernel models (LANDO) \cite{baddoo2022lando}, and Peherstorfer and Willcox infer linear-plus-quadratic models through operator inference \cite{peherstorfer2016opinf}. We use these as baseline models.
 
+Learning the dynamics of POD coefficients with a neural network is an established non-intrusive reduced-order model \cite{hesthaven2018podnn,san2019ann,mohan2018lstm}; our snapshot NN is of this type, and we use it to forecast window operators.
+
 \section{Mathematical Background}
 \label{sec:background}
 
@@ -296,6 +298,22 @@ Measured future operators & 0.061 & 8/8 \\
 \subsection{Data, Rank and Predictability}
 \subsection{Operator-Output Forecasts}
 \subsection{Snapshot Forecasts and the Untouched Test}
+\subsection{Using DMD Structure in the Learner}
+% OUTLINE ONLY -- write in your own words. Numbers: run 3, 20-step field error (Codes 78-88).
+% 1. Question (Tang): is DMD used, or is direct state learning enough?
+% 2. DMD inside the NN step does not help:
+%    - window-DMD state fed back to the NN: 0.65 (Code 78); DMD prediction + learned innovation diverges (Code 79)
+%    - DMD one-step prediction / mode dynamics as extra inputs: 0.451, 0.450 vs 0.440 (Code 85)
+%    - global DMD backbone + NN correction: 0.4385 vs 0.4405, holdout gain 0.6% < 1% rule (Code 87; also inside DMD subspaces, Code 88)
+%    - Reason: the window operator is a least-squares fit to the same recent states the NN already sees (update identity).
+% 3. Rotating to DMD coordinates alone changes nothing: 0.444 vs 0.441 (Code 80) -- same space.
+% 4. Where DMD helps:
+%    - choosing the subspace: 100 DMD modes ranked by persistent amplitude beat 100 POD modes (0.433 vs 0.440, 147/235) and the full rank-200 model (Code 86); size search 50-150 inconclusive (Code 88)
+%    - global DMD operator alone, no learning: 0.469, beats persistence at 235/235 origins, while window DMD diverges (2.02) (Code 87)
+%    - Oakley's feedback DMD equals frozen DMD on the field (1.98 vs 2.02) since e = 0 (Code 83)
+% 5. Takeaway: DMD's value is in the dynamics-based choice of modes and a stable global spectrum, not as a step inside the learner.
+% Run-4 numbers: Code 89.
+
 \subsection{Summary of Forecasters}
 
 \begin{table}[H]
