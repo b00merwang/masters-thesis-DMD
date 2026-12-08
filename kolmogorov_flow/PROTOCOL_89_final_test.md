@@ -51,3 +51,46 @@ Also reported, without a pass rule:
 
 Results are reported as they come out, including any reversal of a run-3
 finding.
+
+## Outcome (recorded after the single run, 2026-12-08)
+
+234 run-4 origins (`long_89_console.txt`). Checks: DMD-100 retraining
+reproduces Code 86 on run 3 (0.4328); persistence (0.5712), frozen DMD
+(5.0898) and measured future operators (0.2935) reproduce Code 74 exactly.
+
+| run 4, 234 origins | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence | confirmed |
+|---|---|---|---|---|---|---|
+| **Snapshot NN alone, d = 5 (primary)** | 0.1080 | 0.2611 | 0.3818 | **0.4976** | 223 | yes |
+| Snapshot NN + refit, d = 5 | 0.1095 | 0.2724 | 0.3996 | 0.5174 | 208 | yes |
+| NN alone, DMD-100 subspace | 0.1557 | 0.2643 | 0.3759 | 0.4923 | 213 | yes |
+| Global DMD alone | 0.1253 | 0.2858 | 0.4043 | 0.5269 | 234 | yes |
+| Feedback DMD (Oakley) | 0.1332 | 0.4490 | 0.8368 | 4.18 | 0 | no |
+| Frozen DMD | 0.1332 | 0.4503 | 0.8554 | 5.09 | 0 | no |
+| Measured future operators | 0.0914 | 0.1678 | 0.2295 | 0.2935 | 234 | – |
+| Persistence | 0.1161 | 0.2984 | 0.4299 | 0.5712 | – | – |
+| Projection floor | 0.0668 | 0.0669 | 0.0669 | 0.0668 | – | – |
+
+Code 74 (same origins): d = 2 NN + refit 0.5275, linear + refit 0.5489.
+
+Operator error against measured future operators:
+
+| method | 1 | 5 | 10 | 20 |
+|---|---|---|---|---|
+| Snapshot NN + refit, d = 5 | 0.1029 | 0.2776 | 0.4312 | 0.6158 |
+| Feedback DMD (Oakley) | 0.1375 | 0.3233 | 0.4698 | 0.6658 |
+| Frozen DMD | 0.1910 | 0.4097 | 0.5471 | 0.6976 |
+
+DMD-100 below NN alone at 131 of 234 origins.
+
+**Reading.** Every run-3 finding holds on run 4:
+1. Primary confirmed: the snapshot NN alone beats persistence by 13% at 20
+   steps (0.498 vs 0.571) and at 223/234 origins, improving on Code 74's
+   d = 2 NN + refit (0.528).
+2. NN + refit is again slightly worse on the field than NN alone, but gives
+   the best operator forecasts (half of frozen DMD's one-step operator
+   error; below feedback and frozen at every horizon).
+3. DMD-100 is again best at 20 steps (0.492 vs 0.498; 131/234, a small
+   margin) and again worse at short horizons (projection floor).
+4. The global DMD operator alone beats persistence at every origin (234/234),
+   as on run 3; window DMD diverges, and feedback DMD stays near frozen DMD
+   (4.18 vs 5.09).
