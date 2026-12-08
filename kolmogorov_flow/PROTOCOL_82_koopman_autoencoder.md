@@ -30,3 +30,24 @@ with Code 77's NN alone at d = 5 (0.4405 at 20 steps) and with reconstruction
 error alone (the autoencoder's own floor, reported). If either latent DMD
 forecast is below 0.4405 at 20 steps, a learned linear space beats the
 direct state NN; otherwise it does not.
+
+## Outcome (recorded after the run)
+
+Run 2026-12-07 (`long_82/console.txt`). 19,508 training pairs; 200 L-BFGS
+iterations per seed (loss still falling at the end).
+
+| run 3, 235 origins | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| Koopman AE, global latent K | 0.3159 | 0.3485 | 0.3961 | 0.4660 | 199 |
+| Koopman AE, sliding-window latent DMD | 0.5797 | 0.8245 | 0.9192 | 0.9954 | 0 |
+| Autoencoder reconstruction only (floor) | 0.3136 | 0.3134 | 0.3137 | 0.3141 | – |
+| NN alone, d = 5 (Code 77) | 0.0970 | 0.2319 | 0.3401 | 0.4405 | 227 |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – |
+
+Reading, as stated in advance: neither latent DMD forecast is below 0.4405,
+so the learned linear space does not beat the direct state NN. The global
+latent operator beats persistence at 20 steps (0.466, 199 of 235 origins),
+but the autoencoder's own reconstruction error (0.314) is a high floor: its
+one-step forecast (0.316) is far worse than persistence (0.105). The fit was
+not converged at 200 iterations; a longer fit might lower the floor, but that
+would be a new code. The sliding-window latent DMD fails (about 1.0).

@@ -1,0 +1,35 @@
+19508 training pairs
+  seed 1 it 50 loss 222.3
+  seed 1 it 100 loss 193.3
+  seed 1 it 150 loss 178.6
+  seed 1 it 200 loss 171
+Seed 1 trained (200 iterations)
+  seed 2 it 50 loss 222.2
+  seed 2 it 100 loss 194.1
+  seed 2 it 150 loss 179.3
+  seed 2 it 200 loss 171.2
+Seed 2 trained (200 iterations)
+  seed 3 it 50 loss 221.2
+  seed 3 it 100 loss 193.5
+  seed 3 it 150 loss 179.2
+  seed 3 it 200 loss 171.4
+Seed 3 trained (200 iterations)
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+Reference: Code 77 NN alone, d = 5: 0.4405 at 20 steps.
+                     method                      standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    _________________________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "Koopman AE, global latent K"                  0.31586         0.34846          0.39606          0.46604                   199            
+    "Koopman AE, sliding-window latent DMD"        0.57968         0.82452          0.91923          0.99538                     0            
+    "Autoencoder reconstruction only (floor)"       0.3136         0.31336          0.31371          0.31414                   NaN            
+    "Persistence"                                  0.10487         0.27078          0.38815          0.51064                   NaN            
+
+Code 82 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_82
