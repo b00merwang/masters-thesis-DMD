@@ -1,0 +1,25 @@
+Global piDMD: |eig| in [0.8451, 0.9997], cond(W) = 8.09
+19500 training targets, 1000 inputs
+  seed 1 trained (50 iterations)
+  seed 2 trained (50 iterations)
+  seed 3 trained (50 iterations)
+  seed 4 trained (50 iterations)
+  seed 5 trained (50 iterations)
+  origin 25 of 235
+  origin 50 of 235
+  origin 75 of 235
+  origin 100 of 235
+  origin 125 of 235
+  origin 150 of 235
+  origin 175 of 235
+  origin 200 of 235
+  origin 225 of 235
+cond(W) = 8.09. DMD coordinates below POD coordinates at 100 of 235 origins.
+                        method                        standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20    origins_beating_persistence
+    ______________________________________________    ____________    ____________    _____________    _____________    ___________________________
+
+    "NN alone in fixed DMD coordinates, d = 5"           0.10085        0.23711          0.34419          0.44419                   224            
+    "NN alone in POD coordinates, d = 5 (Code 77)"      0.096952        0.23189          0.34009          0.44054                   227            
+    "Persistence"                                        0.10487        0.27078          0.38815          0.51064                   NaN            
+
+Code 80 finished (run-3 validation only). Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_80

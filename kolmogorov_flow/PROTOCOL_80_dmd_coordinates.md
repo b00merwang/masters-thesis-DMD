@@ -37,3 +37,21 @@ over persistence; per-origin comparison with Code 77's NN alone at d = 5
 - Within about 1%: the change of basis does not matter (expected, since it
   is linear); the gain is the interpretable spectrum.
 - Clearly above: the non-orthogonal DMD basis hurts (check cond(W)).
+
+## Outcome (recorded after the run)
+
+Run 2026-12-07 (`long_80/console.txt`). Global piDMD eigenvalues have
+|λ| between 0.845 and 0.9997 (all stable); cond(W) = 8.09.
+
+| run 3, 235 origins | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| NN alone in fixed DMD coordinates, d = 5 | 0.1009 | 0.2371 | 0.3442 | 0.4442 | 224 |
+| NN alone in POD coordinates, d = 5 (Code 77) | 0.0970 | 0.2319 | 0.3401 | 0.4405 | 227 |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – |
+
+DMD coordinates below POD coordinates at 100 of 235 origins.
+
+Reading, as stated in advance: within about 1% (0.8% higher at 20 steps),
+so the change of basis does not matter; the gain is the interpretable
+global spectrum (`long_80/long_80_basis.mat`). The DMD basis is well
+conditioned, so it does not hurt either.
