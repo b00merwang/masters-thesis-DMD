@@ -1,0 +1,43 @@
+# Code 20 protocol: linear Koopman model (EDMD-DL) on the irrational flow
+
+Written and committed before Code 20 is run and before its test data is
+generated. Run once.
+
+## Question
+
+On Kolmogorov flow the linear Koopman model (EDMD-DL, KDL_oo; Kolmogorov
+Codes 90/93) matched the snapshot NN. Does it work on the irrational flow,
+where the snapshot NN + refit was confirmed (Code 19: 0.077 vs persistence
+0.528 on t = 60–74)?
+
+## Model (fixed in advance)
+
+- State s_t = [u_t; u_{t−1}] (4 numbers; u standardized as in Code 19,
+  same input as the Code 19 snapshot NN), fitting snapshots 1:439 only.
+- Dictionary Ψ(s) = [s; g_θ(s)], g_θ: 3 hidden layers of 64 GELU units,
+  20 outputs (N = 24, the scale Böger et al. 2026 use for low-dimensional
+  systems; 437 training pairs).
+- K = Ψ_Y Ψ_X⁺ inside the loss (Constante-Amores et al. 2024), loss as
+  Buzhardt et al. 2024 Eq. 15 (λ = 1), weight decay 1e-6; Adam, full batch,
+  3,000 iterations, one-cycle peak 1e-3; seeds 1–5; final K by pinv on all
+  pairs. No tuning, no validation-based selection.
+- **Primary forecast: B (KDL_oo):** ψ₀ = Ψ(s_t), ψ_h = K^h ψ₀, u_{t+h} read
+  from ψ_h; five-seed ensemble. Also reported: A (KDL_so, re-lifted each
+  step), B + refit (the Code 19 window refit applied to B's forecast
+  snapshots), and delay DMD with a constant (K fit on [s; 1], linear).
+
+## Data
+
+- Integrity check: reproduce Code 19's snapshot NN result on t = 60–74
+  (0.076639) with the saved Code 19 networks.
+- **Fresh test:** origins t = 80, 82, …, 94 (eight origins), 59 steps, 29
+  context snapshots, generated as in Codes 16–19; first observed time 79.42,
+  after Code 19's last time (75.18).
+
+## Primary criterion (as Code 19)
+
+Confirmed only if, on t = 80–94, B's mean relative field error is below field
+persistence's **and** B beats persistence at **at least 6 of 8** origins.
+Also reported: the Code 19 snapshot NN + refit on the same fresh origins
+(saved networks), A, B + refit, delay DMD + constant; field error at
+horizons 1, 5, 10, 20, 35, 59.
