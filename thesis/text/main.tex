@@ -248,6 +248,39 @@ The flowchart below shows the neural networks used in this thesis.
 \draw[floop] (n3.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{$\hat{\tilde x}_{k+1}$ fed back to the NN} (n1.south);
 \end{tikzpicture}}
 \end{figure}
+
+The Koopman models of Constante-Amores et al.\ \cite{constanteamores2024koopman}, trained with the loss of Buzhardt et al.\ \cite{buzhardt2024koopmannode}, are shown below.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[flab,align=left] at (0,0) {KDL$_{oo}$ \cite{constanteamores2024koopman}\\ (linear)};
+\node[fbox] (b1) at (5,0) {POD state\\ $\tilde x_k\in\mathbb{R}^{200}$};
+\node[fbox] (b2) at (8.5,0) {NN $g_\theta$\\ (once)};
+\node[fbox] (b3) at (12,0) {$\psi_k=[\tilde x_k;\,g_\theta(\tilde x_k)]$\\ $\in\mathbb{R}^{400}$};
+\node[fbox] (b4) at (15.5,0) {$\psi_{k+1}=K\psi_k$};
+\node[fbox] (b5) at (19,0) {$\hat{\tilde x}_{k+1}=P\psi_{k+1}$\\ (state forecast)};
+\draw[->] (b1)--(b2); \draw[->] (b2)--(b3); \draw[->] (b3)--(b4); \draw[->] (b4)--(b5);
+\draw[floop] (b4.south east) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{repeat $K$, no NN} (b4.south west);
+\node[flab,align=left] at (0,-1.9) {KDL$_{so}$ \cite{constanteamores2024koopman}\\ (projected)};
+\node[fbox] (a1) at (5,-1.9) {POD state\\ $\tilde x_k\in\mathbb{R}^{200}$};
+\node[fbox] (a2) at (8.5,-1.9) {NN $g_\theta$\\ (every step)};
+\node[fbox] (a3) at (12,-1.9) {$\psi_k=[\tilde x_k;\,g_\theta(\tilde x_k)]$\\ $\in\mathbb{R}^{400}$};
+\node[fbox] (a4) at (15.5,-1.9) {$K\psi_k$};
+\node[fbox] (a5) at (19,-1.9) {$\hat{\tilde x}_{k+1}=PK\psi_k$\\ (state forecast)};
+\draw[->] (a1)--(a2); \draw[->] (a2)--(a3); \draw[->] (a3)--(a4); \draw[->] (a4)--(a5);
+\draw[floop] (a5.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{$\hat{\tilde x}_{k+1}$ fed back to the NN} (a1.south);
+\node[flab,align=left] at (0,-4.0) {Training\\ (both) \cite{buzhardt2024koopmannode}};
+\node[fbox] (t1) at (5,-4.0) {training pairs\\ $(\tilde x_k,\tilde x_{k+1})$, runs 1--2};
+\node[fbox] (t2) at (8.5,-4.0) {NN $g_\theta$};
+\node[fbox] (t3) at (12,-4.0) {$\Psi_X,\ \Psi_Y$\\ (lifted pairs)};
+\node[fbox] (t4) at (15.5,-4.0) {DMD fit\\ $K=\Psi_Y\Psi_X^{+}$};
+\node[fbox] (t5) at (19,-4.0) {loss: next $\tilde x$\\ and next $g_\theta$};
+\draw[->] (t1)--(t2); \draw[->] (t2)--(t3); \draw[->] (t3)--(t4); \draw[->] (t4)--(t5);
+\draw[floop] (t5.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{update $\theta$} (t2.south);
+\end{tikzpicture}}
+\end{figure}
 \subsection{Training}
 
 Networks are trained with L-BFGS \cite{liu1989lbfgs}.
