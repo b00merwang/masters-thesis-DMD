@@ -48,3 +48,40 @@ from damping.
    within 1% of the ensemble B at 20 steps.
 4. Long run: report whether B relaxes toward the mean (energy well below the
    data's, variance ratio near 0).
+
+## Outcome (appended after the run, 2026-12-08)
+
+γ = 0.99302 (γ²⁰ = 0.869).
+
+| run 3 | pooled Q20 | step error at 20 | ACC at 5 | ACC at 20 | amplitude at 20 |
+|---|---|---|---|---|---|
+| B: linear K, ensemble | 0.4404 | 0.549 | 0.927 | 0.779 | 0.865 |
+| A: projected, ensemble | 0.4656 | 0.605 | 0.928 | 0.767 | 1.041 |
+| Snapshot NN alone, d = 5 | 0.4405 | 0.546 | 0.929 | 0.783 | 0.870 |
+| Damped persistence | 0.4898 | 0.615 | 0.910 | 0.721 | 0.870 |
+| Climatology | 0.8655 | 0.866 | – | – | 0 |
+| Persistence | 0.5106 | 0.651 | 0.910 | 0.721 | 1.001 |
+
+Single-seed B, pooled Q20: 0.4585, 0.4581, 0.4583, 0.4600, 0.4574
+(mean 0.4585).
+
+Long run (steps 101–1000): B ensemble mean energy 4.60e4 and B seed 1
+4.56e4, against 1.48e5 for the data and 4.04e4 for the mean state alone;
+median variance ratio 0.0003.
+
+**Readings.**
+1. **Damping alone does not explain B:** damped persistence, with the same
+   amplitude loss at 20 steps (0.870), scores 0.490, 11% worse than B.
+2. **B tracks the flow:** its ACC at 20 steps (0.779) is within 0.01 of the
+   snapshot NN's (0.783) and well above damped persistence (0.721). B and the
+   NN damp by the same amount (amplitude 0.865 vs 0.870); the tie is in
+   pattern skill, not in extra damping.
+3. **Ensemble averaging contributes:** single-seed B averages 0.4585, 4%
+   worse than the ensemble, so this reading fails. Single-seed B still beats
+   global DMD (0.4692) and the same-input d = 1 NN ensemble (0.4719). The d = 5
+   NN is also a five-seed ensemble, so ensemble-vs-ensemble is the like-for-like
+   comparison.
+4. **Long run: B relaxes to the mean state** (energy near ‖m̄‖², variance
+   almost gone), like the snapshot NN. Only the projected model keeps the
+   flow's amplitude (1.04 at 20 steps; 23% high in Code 90's long run), which
+   is why its RMS is higher despite similar ACC.
