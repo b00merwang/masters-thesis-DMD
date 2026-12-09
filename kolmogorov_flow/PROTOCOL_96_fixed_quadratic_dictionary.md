@@ -39,3 +39,31 @@ nonlinear rows, for F and for each B seed.
 2. **Fixed quadratics suffice** if F is within 1% of single-seed B or better
    (single model vs single model); also reported against the ensemble.
 3. Closure residuals are reported without a rule.
+
+## Outcome (appended after the run, 2026-12-08)
+
+Fixed dictionary: 391 entries (200 state + constant + 190 quadratics);
+max |eig K| = 1.0000.
+
+Closure residuals on run-3 pairs (overall / state rows / nonlinear rows):
+fixed quadratic 0.271 / 0.351 / 0.139; learned seeds 0.030–0.056 /
+0.359–0.365 / 0.003–0.022.
+
+| run 3 | Q1 | Q5 | Q10 | Q20 | beats persistence | ACC20 | amplitude20 |
+|---|---|---|---|---|---|---|---|
+| F: fixed quadratic, matrix power | 0.1103 | 0.2477 | 0.3556 | 0.4654 | 187 | 0.750 | 0.901 |
+| F-r: fixed quadratic, reprojected | 0.1103 | 0.2550 | 0.4150 | diverges | 105 | – | – |
+| B: learned, ensemble | 0.1070 | 0.2400 | 0.3422 | 0.4404 | 221 | 0.779 | 0.865 |
+| B: learned, seed 1 | 0.1125 | 0.2537 | 0.3587 | 0.4585 | 195 | 0.765 | 0.882 |
+| Global DMD | 0.1148 | 0.2592 | 0.3642 | 0.4692 | 235 | 0.756 | 0.918 |
+| Snapshot NN alone, d = 5 | 0.0970 | 0.2319 | 0.3401 | 0.4405 | 227 | 0.783 | 0.870 |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – | 0.721 | 1.001 |
+
+**Readings.** (1) **The learned dictionary is needed:** F is 5.7% above the B
+ensemble and 1.5% above single-seed B at 20 steps (both beyond 1%), and only
+0.8% below global DMD. (2) Not met. (3) Learned features are far better
+closed under K than the fixed quadratics (nonlinear-row residual 0.003–0.02
+vs 0.14), while one-step state-row residuals are similar (0.35–0.36). Caveat:
+the residual is relative to the features' full size, including their mean,
+so slowly varying features look well closed. The fixed dictionary diverges
+when re-lifted every step.
