@@ -31,3 +31,23 @@ steps (as Code 92).
 3. **B tracks** if its ACC at 20 steps is within 0.01 of the NN's and above
    damped persistence's.
 4. B beats global DMD if more than 1% below it.
+
+## Outcome (recorded after the single run, 2026-12-08)
+
+| run 4, 234 origins | Q1 | Q5 | Q10 | Q20 | beats persistence | ACC5 | ACC20 | amplitude20 |
+|---|---|---|---|---|---|---|---|---|
+| **B: linear Koopman, ensemble** | 0.1198 | 0.2715 | 0.3856 | **0.4990** | 218 | 0.906 | 0.700 | 0.835 |
+| B: seed 1 | 0.1262 | 0.2870 | 0.4048 | 0.5195 | 197 | 0.896 | 0.683 | 0.856 |
+| A: projected EDMD-DL | 0.1198 | 0.2723 | 0.3932 | 0.5288 | 184 | 0.906 | 0.679 | 1.014 |
+| Snapshot NN alone, d = 5 | 0.1080 | 0.2611 | 0.3818 | 0.4976 | 223 | 0.908 | 0.706 | 0.833 |
+| Global DMD | 0.1253 | 0.2858 | 0.4043 | 0.5269 | 234 | 0.896 | 0.676 | 0.900 |
+| Damped persistence | 0.1258 | 0.2934 | 0.4184 | 0.5472 | 231 | 0.889 | 0.639 | 0.869 |
+| Persistence | 0.1161 | 0.2984 | 0.4299 | 0.5712 | – | 0.889 | 0.639 | 1.000 |
+
+B below the snapshot NN at 122 of 234 origins. Snapshot NN, global DMD and
+persistence reproduce Code 89 exactly.
+
+**Readings.** (1) **Confirmed:** 0.499 < 0.571, 218/234. (2) **Ties the
+snapshot NN** (0.4990 vs 0.4976, 0.3%). (3) **Tracks:** ACC20 0.700 vs NN
+0.706 (within 0.01) and above damped persistence (0.639). (4) **Beats global
+DMD** by 5.3%. Every run-3 finding of Codes 90 and 92 holds on run 4.
