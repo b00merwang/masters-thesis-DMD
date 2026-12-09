@@ -23,7 +23,7 @@ names = ["total energy";"fluctuation energy"]; Q3 = energy(Xte);
 for k = 1:numel(I)
     if I(k) == J(k), names(end+1) = sprintf("a%d^2",top(I(k))); else, names(end+1) = sprintf("a%d*a%d",top(I(k)),top(J(k))); end %#ok<SAGROW>
 end
-Q3 = [Q3; quad(Xte)]; Cq = corr(Fte',Q3'); Cl = corr(Fte',((Xte-m0)./bs)');
+Q3 = [Q3; quad(Xte)]; Cq = mycorr(Fte,Q3); Cl = mycorr(Fte,(Xte-m0)./bs);
 [bq,iq] = max(abs(Cq),[],2); bl = max(abs(Cl),[],2);
 [~,o] = sort(bq-bl,'descend'); o = o(1:10);
 best_table = table(o,names(iq(o)),bq(o),bl(o),r2lin(o),r2quad(o),'VariableNames',{'feature','best_quadratic_quantity','abs_corr_quadratic','best_abs_corr_linear','R2_linear','R2_with_quadratics'});
@@ -33,3 +33,8 @@ save(fullfile(out,'long_95_results.mat'),'r2lin','r2quad','best_table','top','-v
 fprintf('Code 95 finished. Results in %s\n',out);
 
 function P = lift(net,X), P = [X; double(extractdata(forward(net,dlarray(X,"CB"))))]; end
+
+function C = mycorr(A,B)
+% correlation between rows of A and rows of B (no toolbox needed)
+A = A-mean(A,2); B = B-mean(B,2); C = (A*B.')./(sqrt(sum(A.^2,2))*sqrt(sum(B.^2,2)).');
+end
