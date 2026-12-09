@@ -41,3 +41,27 @@ persistence's **and** B beats persistence at **at least 6 of 8** origins.
 Also reported: the Code 19 snapshot NN + refit on the same fresh origins
 (saved networks), A, B + refit, delay DMD + constant; field error at
 horizons 1, 5, 10, 20, 35, 59.
+
+## Outcome (recorded after the single run, 2026-12-09)
+
+Code 19 reproduced (0.076639, difference 3e-9). Fresh data t = 79.42–95.18.
+
+**Confirmed.** Mean relative field error over 59 steps, origins t = 80–94:
+
+| method | field error | beats persistence |
+|---|---|---|
+| **B: linear Koopman (KDL_oo), ensemble** | **1.2e-5** | **8 / 8** |
+| A: re-lifted (KDL_so), ensemble | 4.7e-6 | 8 / 8 |
+| B + refit (2×2 window, w = 5) | 0.056 | 8 / 8 |
+| Delay DMD + constant (linear, K on [u_t; u_{t−1}; 1]) | 3.6e-13 | 8 / 8 |
+| Snapshot NN + refit (Code 19 networks) | 0.078 | 8 / 8 |
+| Field persistence | 0.553 | – |
+
+**Reading.** On this flow the state is two incommensurate cosines with
+offsets, so in the coordinates [u_t; u_{t−1}; 1] the dynamics are exactly
+linear: plain delay DMD with a constant forecasts to round-off (1e-13). The
+Koopman model is near-exact too (1e-5), but its learned dictionary is not
+needed here. The irrational flow therefore tests operator forecasting, not
+nonlinearity; Kolmogorov flow is where the learned dictionary matters (Code
+96). The refit route adds error on this flow (0.056) because the short w = 5
+window operators are not the global linear map.
