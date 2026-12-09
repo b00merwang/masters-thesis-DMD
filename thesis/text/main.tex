@@ -87,6 +87,9 @@ We use exact DMD in a POD basis \cite{schmid,kutz2016}. Windowed DMD refits the 
 
 We impose shift equivariance through physics-informed DMD \cite{baddoo}.
 
+\subsection{Koopman Operator, Extended DMD and Dictionary Learning}
+% EDMD (williams2015edmd), EDMD-DL (li2017edmddl), matrix-power vs re-lifted forecasts (constanteamores2024koopman, buzhardt2024koopmannode, boger2026revisiting)
+
 \subsection{Other Operator and State Models}
 
 Hankel DMD applies DMD to time-delay coordinates \cite{arbabi2017hankel}. LANDO fits a kernel model and extracts its linear part \cite{baddoo2022lando}. Quadratic state models are fitted by operator inference \cite{peherstorfer2016opinf} with Tikhonov (ridge) regularization \cite{hoerl1970ridge}.
@@ -249,6 +252,9 @@ The flowchart below shows the neural networks used in this thesis.
 \end{tikzpicture}}
 \end{figure}
 
+\subsection{Koopman Forecasters (EDMD-DL)}
+\label{sec:koopman-forecasters}
+
 The Koopman models of Constante-Amores et al.\ \cite{constanteamores2024koopman}, trained with the loss of Buzhardt et al.\ \cite{buzhardt2024koopmannode}, are shown below.
 
 \begin{figure}[H]
@@ -330,8 +336,8 @@ Measured future operators & 0.061 & 8/8 \\
 \label{sec:kolmogorov}
 \subsection{Data, Rank and Predictability}
 \subsection{Operator-Output Forecasts}
-\subsection{Snapshot Forecasts and the Untouched Test}
-\subsection{Using DMD Structure in the Learner}
+\subsection{Snapshot Forecasts and the Test Run}
+\subsection{DMD Structure inside the Learner}
 % OUTLINE ONLY -- write in your own words. Numbers: run 3, 20-step field error (Codes 78-88).
 % 1. Question (Tang): is DMD used, or is direct state learning enough?
 % 2. DMD inside the NN step does not help:
@@ -356,6 +362,18 @@ Measured future operators & 0.061 & 8/8 \\
 %    - limit: like the NN, relaxes to the mean flow over long runs
 %    - vs literature: constanteamores2024koopman, buzhardt2024koopmannode found the linear (matrix-power) version drifts/diverges and preferred re-lifting; boger2026revisiting found re-lifting usually better and fixed dictionaries as good as learned ones under matrix power
 %    - here: linear ties the NN, re-lifted is worse (0.466), and a fixed quadratic dictionary (391 terms) loses: 0.465 vs learned single seed 0.459, ensemble 0.440; learned notes far better closed under K (Code 96)
+
+\subsection{DMD in Learned Coordinates (EDMD-DL)}
+% Codes 90, 93: linear KDL_oo ties the snapshot NN (run 3 0.440, run 4 0.499); re-lifted KDL_so 0.466
+
+\subsection{Tracking or Damping?}
+% Code 92: anomaly correlation, amplitude, damped persistence, single seeds, long runs
+
+\subsection{Learned versus Fixed Dictionaries}
+% Code 96: fixed quadratic EDMD 0.465 vs learned 0.459 (one seed) / 0.440 (ensemble); closure residuals
+
+\subsection{Koopman Spectrum, Modes, Features and Cost}
+% Codes 94-95: slow leading modes, energy-like quadratic features, 8x faster closed-form forecast
 
 \subsection{Summary of Forecasters}
 
@@ -404,6 +422,8 @@ Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 \\
 \section{Discussion}
 \subsection{Why Operator-Output Forecasts Fail}
 \subsection{Why the Snapshot Route Works}
+\subsection{Learning the Coordinates, Not the Operator}
+\subsection{Linear Koopman Forecasts versus Re-lifting}
 \subsection{Predictability, Learnability and Data}
 \subsection{Limitations}
 
