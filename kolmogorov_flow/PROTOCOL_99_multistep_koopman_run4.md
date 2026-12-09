@@ -45,3 +45,11 @@ anomaly correlation (0.717 vs 0.706). (3) **Improves on Code 90 B** by 2.5%.
 The run-3 finding of Code 98 holds on run 4, with a smaller margin (3.5% on
 run 3). The model is worse at one step (0.121 vs NN 0.108) and better from
 about 10 steps on.
+
+## Post-hoc uncertainty (descriptive, not pre-registered; 2026-12-09)
+
+Per-origin 20-step Q, snapshot NN minus multi-step Koopman, 234 run-4
+origins: Koopman better at 154 (two-sided sign test p = 1.5e-6, assuming
+independent origins). Mean improvement 0.0118 (2.4%); 95% moving-block
+bootstrap interval (blocks of 5 origins, 10,000 resamples) [0.0075, 0.0161],
+i.e. [1.5%, 3.4%].
