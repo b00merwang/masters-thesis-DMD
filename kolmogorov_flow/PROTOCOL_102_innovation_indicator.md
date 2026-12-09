@@ -28,3 +28,12 @@ Pass rule (H2 holds) if both:
 Otherwise H2 fails on this data. Also reported, no rule: mean target in the top vs bottom fifth of I_o.
 
 Figure: scatter of I_o vs target, and both series over time (drive_mirror/long_102).
+
+## Outcome (2026-12-09, run once)
+- 235 run-3 origins. Spearman rho with the Koopman 20-step error: lifted innovation 0.587 [0.469, 0.698];
+  state-part innovation 0.420; recent energy -0.240; recent tendency 0.559.
+- Indicator minus best baseline (tendency): 0.029, 95% interval [-0.017, 0.079].
+- Rule 1 holds, rule 2 fails: **H2 does not hold.** The innovation does flag hard forecasts
+  (top fifth of I_o: mean error 1.65 times the bottom fifth), but no better than the simple
+  "how fast is the state changing" baseline. Secondary: innovation also predicts NN error (rho 0.580),
+  so it measures general predictability of the flow, not a Koopman-specific failure.
