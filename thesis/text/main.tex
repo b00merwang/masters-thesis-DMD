@@ -372,6 +372,10 @@ Measured future operators & 0.061 & 8/8 \\
 \subsection{Learned versus Fixed Dictionaries}
 % Code 96: fixed quadratic EDMD 0.465 vs learned 0.459 (one seed) / 0.440 (ensemble); closure residuals
 
+\subsection{Improving the Koopman Model}
+% Code 98: multi-step loss (holdout 0.867 vs 0.897) chosen; DMD-100 start also helps alone but not combined; constant no help; 5-state dictionary diverges under K^h
+% run 3: 0.425 (NN 0.441); run 4 (Code 99): 0.487 vs NN 0.498, 154/234 origins, ACC20 0.717 vs 0.706; worse at one step
+
 \subsection{Koopman Spectrum, Modes, Features and Cost}
 % Codes 94-95: slow leading modes, energy-like quadratic features, 8x faster closed-form forecast
 
@@ -405,11 +409,12 @@ Snapshot NN + refit ($d=5$) & 0.463 & 0.517 & 208/234 \\
 Snapshot NN alone ($d=5$) & 0.441 & 0.498 & 223/234 \\
 Snapshot NN alone, DMD-100 subspace & 0.433 & 0.492 & 213/234 \\
 Koopman (EDMD-DL, linear $K$) & 0.440 & 0.499 & 218/234 \\
+Koopman (EDMD-DL, linear $K$, multi-step loss) & 0.425 & 0.487 & 223/234 \\
 Persistence & 0.511 & 0.571 & -- \\
 Measured future operators & 0.279 & 0.294 & 234/234 \\
 \hline
 \end{tabular}}
-\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored three times, each time with models fixed beforehand (Codes 74, 89 and 93).}
+\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored four times, each time with models fixed beforehand (Codes 74, 89, 93 and 99).}
 \label{tab:kol-summary}
 \end{table}
 
