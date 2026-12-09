@@ -61,7 +61,7 @@ op_table = addvars(array2table(Eop,'VariableNames',"operator_error_"+cfg.hz), ..
 field_table = addvars(array2table([QR; QA; pers],'VariableNames',"standard_Q_"+cfg.hz), ...
     ["Operator-loss NN + refit";"State-loss NN + refit (Code 77)";"Operator-loss NN alone";"State-loss NN alone (Code 77)";"Persistence"], ...
     'Before',1,'NewVariableNames','method');
-oo = squeeze(sqrt(sum(opE(1:2,:,:),2)./sum(opN,1)));
+oo = sqrt(squeeze(sum(opE(1:2,:,:),2))./sum(opN,1));   % fixed after the run (the original line broadcast to the wrong shape and printed 2820 of 235)
 fprintf('Operator-loss NN has lower 20-step operator error at %d of %d origins.\n',sum(oo(1,:) < oo(2,:)),no);
 disp(op_table); disp(field_table);
 save(fullfile(out,'long_81_results.mat'),'cfg','op_table','field_table','origins','-v7');

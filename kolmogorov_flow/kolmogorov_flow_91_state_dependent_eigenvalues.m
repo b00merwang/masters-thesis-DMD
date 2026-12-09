@@ -101,7 +101,7 @@ for k = 1:3
     fin = [fin; nf]; %#ok<AGROW>
 end
 long_table = array2table(LR,'VariableNames',{'mean_energy','std_energy','median_variance_ratio'});
-long_table = addvars(long_table,["Run 3 data";names(1);names(2);"Snapshot NN alone, d = 5"],fin,'Before',1,'NewVariableNames',{'source','runs_finite_of_10'});
+long_table = addvars(long_table,["Run 3 data";names(1);names(2);"Snapshot NN alone, d = 5"],fin,'Before',1,'NewVariableNames',{'source','runs_without_inf_of_10'});
 disp(long_table);
 
 %% Learned eigenvalues along one 200-step forecast (five most energetic pairs)
