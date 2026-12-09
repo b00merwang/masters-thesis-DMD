@@ -1,4 +1,4 @@
-% Code 101 (descriptive; figures switched to grayscale 2026-12-09, same computations)
+% Code 101 (descriptive; figure colours/styles revised 2026-12-09, same computations)
 % Code 101 (descriptive, no pass rule): diagnostic figures for the Koopman (multi-step) model
 % on run 3 (validation run; no run-5 data is read). PROTOCOL_101_diagnostics.md. No training.
 clear; clc;
@@ -11,7 +11,7 @@ ri = find(L.cfg.ranks == 200); B1 = L.Bs{ri,1}; B2 = L.Bs{ri,2}; B3 = L.Bs{ri,3}
 m0 = M77.m0; bs = M77.bs; nets5 = M77.final{M77.cfg.ds == 5}; Ag = M87.Ag; mbar = mean([B1 B2],2);
 models = M98.models; R = M98.R; cf = M98.cf; assert(cf.d == 1 && ~cf.const,'Code 101 assumes the chosen model has d = 1, no constant.');
 H = 20; HL = 500; w = 50; origins = w+1:20:size(B3,2)-H; no = numel(origins);
-cK = [0 0 0]; cN = [0.45 0.45 0.45]; cG = [0 0 0]; cT = [0 0 0]; cP = [0.85 0.85 0.85];   % grayscale: styles below tell models apart
+cK = [0.80 0.33 0.10]; cN = [0.30 0.60 0.25]; cG = [0.15 0.40 0.70]; cT = [0 0 0]; cP = [0.85 0.85 0.85];   % colour plus line style
 lsK = '-'; lsN = '-'; lsG = ':'; lsT = '-';
 nnfc = @(Bw,Hn) nnForecast(nets5,m0,bs,Bw,Hn);
 
@@ -26,7 +26,7 @@ for j = 1:no
 end
 f = newFig([900 520]); ax = gca; hold(ax,'on'); hz = 1:H;
 band(ax,hz,eN,cN); band(ax,hz,eK,cK);
-plot(ax,hz,median(eP,2),'--','Color',[0.55 0.55 0.55],'LineWidth',2); plot(ax,hz,median(eG,2),'Color',cG,'LineStyle',lsG,'LineWidth',2);
+plot(ax,hz,median(eP,2),'--','Color',[0.45 0.45 0.45],'LineWidth',2); plot(ax,hz,median(eG,2),'Color',cG,'LineStyle',lsG,'LineWidth',2);
 plot(ax,hz,median(eN,2),'Color',cN,'LineStyle',lsN,'LineWidth',2.5); plot(ax,hz,median(eK,2),'Color',cK,'LineStyle',lsK,'LineWidth',3);
 xlabel(ax,'forecast step h'); ylabel(ax,'relative error  ||x_h^{pred} - x_h|| / ||x_h - mean||');
 legend(ax,{'NN quartiles','Koopman quartiles','persistence','global DMD','snapshot NN','Koopman (multi-step)'},'Location','northwest','Color','w','TextColor','k');
