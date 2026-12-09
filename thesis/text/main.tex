@@ -354,6 +354,8 @@ Measured future operators & 0.061 & 8/8 \\
 %    - leading modes slow (|lambda| 0.94-0.995), top 3 carry 44% of the 20-step forecast; 8x faster than NN via closed form (Code 94)
 %    - features are not linear in the state; quadratics of the top 20 modes + energy explain a median 68% (Code 95); best single match is total energy (|corr| ~0.65), no single mode product dominates
 %    - limit: like the NN, relaxes to the mean flow over long runs
+%    - vs literature: constanteamores2024koopman, buzhardt2024koopmannode found the linear (matrix-power) version drifts/diverges and preferred re-lifting; boger2026revisiting found re-lifting usually better and fixed dictionaries as good as learned ones under matrix power
+%    - here: linear ties the NN, re-lifted is worse (0.466), and a fixed quadratic dictionary (391 terms) loses: 0.465 vs learned single seed 0.459, ensemble 0.440; learned notes far better closed under K (Code 96)
 
 \subsection{Summary of Forecasters}
 
