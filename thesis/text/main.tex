@@ -4,6 +4,7 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,graphicx,float}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
+\newcommand{\pend}{\textit{tbd}}   % run-5 values, filled in after Code 100
 \usetikzlibrary{arrows.meta,positioning}
 % Flowchart styles
 \tikzset{>={Stealth[length=2mm]},
@@ -368,18 +369,106 @@ Measured future operators & 0.061 & 8/8 \\
 \subsection{DMD in Learned Coordinates (EDMD-DL)}
 % Codes 90, 93: linear KDL_oo ties the snapshot NN (run 3 0.440, run 4 0.499); re-lifted KDL_so 0.466
 
+\begin{table}[H]
+\centering
+\begin{tabular}{lccccc}
+\hline
+Run 3 & $Q_1$ & $Q_5$ & $Q_{10}$ & $Q_{20}$ & beats persistence \\
+\hline
+KDL$_{oo}$ (linear $K$) & 0.107 & 0.240 & 0.342 & 0.440 & 221/235 \\
+KDL$_{so}$ (re-lifted) & 0.107 & 0.240 & 0.348 & 0.466 & 191/235 \\
+Plain DMD on the state & 0.112 & 0.254 & 0.363 & 0.470 & 197/235 \\
+Snapshot NN alone ($d=5$) & 0.097 & 0.232 & 0.340 & 0.441 & 227/235 \\
+Snapshot NN alone ($d=1$) & 0.112 & 0.255 & 0.365 & 0.472 & 202/235 \\
+Persistence & 0.105 & 0.271 & 0.388 & 0.511 & -- \\
+\hline
+\end{tabular}
+\caption{Kolmogorov flow, run 3: EDMD-DL forecasts (Code 90). $Q_h$ is the pooled field error over the first $h$ steps.}
+\label{tab:kol-edmddl}
+\end{table}
+
 \subsection{Tracking or Damping?}
 % Code 92: anomaly correlation, amplitude, damped persistence, single seeds, long runs
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+\hline
+Run 3, 20 steps & $Q_{20}$ & step error & anomaly correlation & amplitude \\
+\hline
+KDL$_{oo}$ (linear $K$) & 0.440 & 0.549 & 0.779 & 0.865 \\
+KDL$_{so}$ (re-lifted) & 0.466 & 0.605 & 0.767 & 1.041 \\
+Snapshot NN alone ($d=5$) & 0.441 & 0.546 & 0.783 & 0.870 \\
+Damped persistence & 0.490 & 0.615 & 0.721 & 0.870 \\
+Persistence & 0.511 & 0.651 & 0.721 & 1.001 \\
+\hline
+\end{tabular}
+\caption{Kolmogorov flow, run 3: tracking versus damping at 20 steps (Code 92). Amplitude is the forecast's departure from the mean relative to the true departure.}
+\label{tab:kol-damping}
+\end{table}
 
 \subsection{Learned versus Fixed Dictionaries}
 % Code 96: fixed quadratic EDMD 0.465 vs learned 0.459 (one seed) / 0.440 (ensemble); closure residuals
 
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\hline
+Run 3 & $Q_{20}$ & anomaly correlation & closure residual (observables) \\
+\hline
+Learned dictionary, five-seed ensemble & 0.440 & 0.779 & -- \\
+Learned dictionary, one seed & 0.459 & 0.765 & 0.003--0.022 \\
+Fixed quadratic dictionary (391 terms) & 0.465 & 0.750 & 0.139 \\
+Fixed quadratic, re-lifted & diverges & -- & -- \\
+Global DMD & 0.469 & 0.756 & -- \\
+\hline
+\end{tabular}
+\caption{Kolmogorov flow, run 3: learned versus fixed EDMD dictionaries, matrix-power forecasts (Code 96).}
+\label{tab:kol-dictionary}
+\end{table}
+
 \subsection{Improving the Koopman Model}
 % Code 98: multi-step loss (holdout 0.867 vs 0.897) chosen; DMD-100 start also helps alone but not combined; constant no help; 5-state dictionary diverges under K^h
 % run 3: 0.425 (NN 0.441); run 4 (Code 99): 0.487 vs NN 0.498, 154/234 origins, ACC20 0.717 vs 0.706; worse at one step
+% run 5 (Code 100): tbd
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+\hline
+Change (alone, three seeds) & \multicolumn{4}{c}{Holdout error relative to persistence} \\
+ & 1 step & 5 steps & 10 steps & 20 steps \\
+\hline
+None (base) & 0.960 & 0.940 & 0.921 & 0.897 \\
+Constant observable & 0.959 & 0.938 & 0.923 & 0.900 \\
+Last five states & 0.309 & 34.2 & $4.6\times10^{3}$ & diverges \\
+Multi-step loss & 0.966 & 0.933 & 0.911 & 0.867 \\
+DMD-100 subspace & 1.553 & 0.937 & 0.917 & 0.871 \\
+Multi-step + DMD-100 & 1.564 & 0.937 & 0.923 & 0.892 \\
+\hline
+\end{tabular}
+\caption{Kolmogorov flow: improving the linear Koopman model, selected on the held-out end of run 2 (Code 98).}
+\label{tab:kol-improve}
+\end{table}
 
 \subsection{Koopman Spectrum, Modes, Features and Cost}
 % Codes 94-95: slow leading modes, energy-like quadratic features, 8x faster closed-form forecast
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\hline
+20-step forecast, five seeds & time (ms) \\
+\hline
+KDL$_{oo}$, stepping 20 times & 21 \\
+KDL$_{oo}$, closed form ($K^{20}$ by eigendecomposition) & 6 \\
+KDL$_{so}$ (re-lifted) & 50 \\
+Snapshot NN alone ($d=5$) & 48 \\
+\hline
+\end{tabular}
+\caption{Cost per 20-step forecast on a MacBook Air (Code 94).}
+\label{tab:kol-cost}
+\end{table}
 
 \begin{figure}[H]
 \centering
@@ -396,43 +485,45 @@ Measured future operators & 0.061 & 8/8 \\
 \begin{table}[H]
 \centering
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccc}
+\begin{tabular}{lccccc}
 \hline
-Forecaster & Run 3 (validation) & Run 4 (test) & Run-4 origins beating persistence \\
+Forecaster & Run 3 & Run 4 & Run 4 & Run 5 & Run 5 \\
+ & (validation) & (repeated check) & beats persistence & (final test) & beats persistence \\
 \hline
-History NN & 2.02 & -- & 0/234 (run 3) \\
-State-input NN & 2.02 & -- & 0/235 (run 3) \\
-Frozen DMD & 2.02 & 5.09 & 0/234 \\
-Feedback DMD (Oakley) & 1.98 & 4.18 & 0/234 \\
-Global DMD & 0.469 & 0.527 & 234/234 \\
-Linear snapshot + refit ($d=2$) & 0.487 & 0.549 & 176/234 \\
-Snapshot NN + refit ($d=2$) & 0.469 & 0.527 & 200/234 \\
-Snapshot NN + refit ($d=5$) & 0.463 & 0.517 & 208/234 \\
-Snapshot NN alone ($d=5$) & 0.441 & 0.498 & 223/234 \\
-Snapshot NN alone, DMD-100 subspace & 0.433 & 0.492 & 213/234 \\
-Koopman (EDMD-DL, linear $K$) & 0.440 & 0.499 & 218/234 \\
-Koopman (EDMD-DL, linear $K$, multi-step loss) & 0.425 & 0.487 & 223/234 \\
-Persistence & 0.511 & 0.571 & -- \\
-Measured future operators & 0.279 & 0.294 & 234/234 \\
+History NN & 2.02 & -- & 0/234 (run 3) & -- & -- \\
+State-input NN & 2.02 & -- & 0/235 (run 3) & -- & -- \\
+Frozen DMD & 2.02 & 5.09 & 0/234 & \pend & \pend \\
+Feedback DMD (Oakley) & 1.98 & 4.18 & 0/234 & \pend & \pend \\
+Global DMD & 0.469 & 0.527 & 234/234 & \pend & \pend \\
+Linear snapshot + refit ($d=2$) & 0.487 & 0.549 & 176/234 & -- & -- \\
+Snapshot NN + refit ($d=2$) & 0.469 & 0.527 & 200/234 & -- & -- \\
+Snapshot NN + refit ($d=5$) & 0.463 & 0.517 & 208/234 & \pend & \pend \\
+Snapshot NN alone ($d=5$) & 0.441 & 0.498 & 223/234 & \pend & \pend \\
+Snapshot NN alone, DMD-100 subspace & 0.433 & 0.492 & 213/234 & -- & -- \\
+Koopman (EDMD-DL, linear $K$) & 0.440 & 0.499 & 218/234 & \pend & \pend \\
+Koopman (EDMD-DL, linear $K$, multi-step loss) & 0.425 & 0.487 & 223/234 & \pend & \pend \\
+Persistence & 0.511 & 0.571 & -- & \pend & -- \\
+Measured future operators & 0.279 & 0.294 & 234/234 & \pend & \pend \\
 \hline
 \end{tabular}}
-\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored four times, each time with models fixed beforehand (Codes 74, 89, 93 and 99).}
+\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored four times, each time with models fixed beforehand (Codes 74, 89, 93 and 99). Run 5 is a new independent run, generated after all models were fixed and read once (Code 100).}
 \label{tab:kol-summary}
 \end{table}
 
 \begin{table}[H]
 \centering
-\begin{tabular}{lcccc}
+\begin{tabular}{lcccccc}
 \hline
- & \multicolumn{2}{c}{Run 3} & \multicolumn{2}{c}{Run 4} \\
-Operator forecast & 1 step & 20 steps & 1 step & 20 steps \\
+ & \multicolumn{2}{c}{Run 3} & \multicolumn{2}{c}{Run 4} & \multicolumn{2}{c}{Run 5} \\
+Operator forecast & 1 step & 20 steps & 1 step & 20 steps & 1 step & 20 steps \\
 \hline
-Snapshot NN + refit ($d=5$) & 0.099 & 0.615 & 0.103 & 0.616 \\
-Feedback DMD (Oakley) & 0.135 & 0.660 & 0.137 & 0.666 \\
-Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 \\
+Snapshot NN + refit ($d=5$) & 0.099 & 0.615 & 0.103 & 0.616 & \pend & \pend \\
+Koopman + refit & 0.114 & 0.639 & -- & -- & \pend & \pend \\
+Feedback DMD (Oakley) & 0.135 & 0.660 & 0.137 & 0.666 & \pend & \pend \\
+Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 & \pend & \pend \\
 \hline
 \end{tabular}
-\caption{Kolmogorov flow: relative error of forecast window operators against the measured future operators (Codes 81, 83, 89).}
+\caption{Kolmogorov flow: relative error of forecast window operators against the measured future operators (Codes 81, 83, 89, 97, 100). Koopman + refit on run 3 uses the one-step model (Code 97) and on run 5 the multi-step model (Code 100).}
 \label{tab:kol-operators}
 \end{table}
 
