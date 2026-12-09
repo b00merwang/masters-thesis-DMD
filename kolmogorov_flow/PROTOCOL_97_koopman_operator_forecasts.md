@@ -30,3 +30,22 @@ standard_Q at 1, 5, 10, 20.
    worse otherwise. Same rule at 1 step, reported separately.
 2. Reported without rule: field error of Koopman states advanced by the refit
    operators against B's direct forecast (Code 90: 0.4404).
+
+## Outcome (appended after the run, 2026-12-08)
+
+| operator error (run 3) | 1 | 5 | 10 | 20 |
+|---|---|---|---|---|
+| Koopman B + refit | 0.1136 | 0.2807 | 0.4336 | 0.6389 |
+| Snapshot NN + refit, d = 5 | 0.0985 | 0.2750 | 0.4309 | 0.6152 |
+| Feedback DMD (Oakley) | 0.1352 | 0.3179 | 0.4640 | 0.6598 |
+| Frozen DMD | 0.1867 | 0.4047 | 0.5400 | 0.6883 |
+
+Field: Koopman B direct 0.4404; advanced by its refit operators 0.4664
+(snapshot NN: 0.4405 direct, 0.4626 by refit operators).
+
+**Readings.** (1) **Worse:** Koopman refit operator forecasts are 3.9% above
+the snapshot NN's at 20 steps and 15% above at 1 step; both beat feedback DMD
+and frozen DMD at every horizon. (2) As for the NN, advancing the state with
+the refit operators is worse than using the forecast states directly.
+The Koopman model matches the NN on states but not on window operators; the
+snapshot NN + refit stays the best operator forecaster.
