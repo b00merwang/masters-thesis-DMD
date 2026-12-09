@@ -11,3 +11,13 @@
 - Cost per 20-step forecast (5 seeds, MacBook Air): B stepping 21 ms; B
   closed form straight to step 20, 5.9 ms; projected A 50 ms; snapshot NN
   48 ms. Closed form agrees with stepping (asserted).
+
+# Code 95 (descriptive): learned features of seed 1, fit on runs 1-2, scored on run 3
+
+- Linear in the state: median R² −0.30; no feature above 0.9.
+- Linear + quadratics of the 20 most energetic POD coordinates + energies:
+  median R² 0.68; quadratics add more than 0.2 of R² for 196 of 200 features.
+- Best single interpretable match is total energy (|corr| about 0.65 for the
+  leading features); no feature correlates above 0.7 with any single energy
+  or product. The features are energy-like quadratic functions spread over
+  many modes, not individual mode products.
