@@ -430,7 +430,7 @@ Global DMD & 0.469 & 0.756 & -- \\
 \subsection{Improving the Koopman Model}
 % Code 98: multi-step loss (holdout 0.867 vs 0.897) chosen; DMD-100 start also helps alone but not combined; constant no help; 5-state dictionary diverges under K^h
 % run 3: 0.425 (NN 0.441); run 4 (Code 99): 0.487 vs NN 0.498, 154/234 origins, ACC20 0.717 vs 0.706; worse at one step
-% run 5 (Code 100): tbd
+% run 5 (Code 100, final test, new independent run): 0.434 vs NN 0.445 (2.5%), 161/247 origins, 95% interval 1.9-3.5%; one-step Koopman ties NN (0.445); NN + refit still best operator forecaster (0.627)
 
 \begin{table}[H]
 \centering
@@ -492,18 +492,18 @@ Forecaster & Run 3 & Run 4 & Run 4 & Run 5 & Run 5 \\
 \hline
 History NN & 2.02 & -- & 0/234 (run 3) & -- & -- \\
 State-input NN & 2.02 & -- & 0/235 (run 3) & -- & -- \\
-Frozen DMD & 2.02 & 5.09 & 0/234 & \pend & \pend \\
-Feedback DMD (Oakley) & 1.98 & 4.18 & 0/234 & \pend & \pend \\
-Global DMD & 0.469 & 0.527 & 234/234 & \pend & \pend \\
+Frozen DMD & 2.02 & 5.09 & 0/234 & 2.20 & 0/247 \\
+Feedback DMD (Oakley) & 1.98 & 4.18 & 0/234 & 2.23 & 0/247 \\
+Global DMD & 0.469 & 0.527 & 234/234 & 0.471 & 247/247 \\
 Linear snapshot + refit ($d=2$) & 0.487 & 0.549 & 176/234 & -- & -- \\
 Snapshot NN + refit ($d=2$) & 0.469 & 0.527 & 200/234 & -- & -- \\
-Snapshot NN + refit ($d=5$) & 0.463 & 0.517 & 208/234 & \pend & \pend \\
-Snapshot NN alone ($d=5$) & 0.441 & 0.498 & 223/234 & \pend & \pend \\
+Snapshot NN + refit ($d=5$) & 0.463 & 0.517 & 208/234 & 0.465 & 218/247 \\
+Snapshot NN alone ($d=5$) & 0.441 & 0.498 & 223/234 & 0.445 & 239/247 \\
 Snapshot NN alone, DMD-100 subspace & 0.433 & 0.492 & 213/234 & -- & -- \\
-Koopman (EDMD-DL, linear $K$) & 0.440 & 0.499 & 218/234 & \pend & \pend \\
-Koopman (EDMD-DL, linear $K$, multi-step loss) & 0.425 & 0.487 & 223/234 & \pend & \pend \\
-Persistence & 0.511 & 0.571 & -- & \pend & -- \\
-Measured future operators & 0.279 & 0.294 & 234/234 & \pend & \pend \\
+Koopman (EDMD-DL, linear $K$) & 0.440 & 0.499 & 218/234 & 0.445 & 237/247 \\
+Koopman (EDMD-DL, linear $K$, multi-step loss) & 0.425 & 0.487 & 223/234 & 0.434 & 240/247 \\
+Persistence & 0.511 & 0.571 & -- & 0.514 & -- \\
+Measured future operators & 0.279 & 0.294 & 234/234 & 0.270 & 247/247 \\
 \hline
 \end{tabular}}
 \caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored four times, each time with models fixed beforehand (Codes 74, 89, 93 and 99). Run 5 is a new independent run, generated after all models were fixed and read once (Code 100).}
@@ -517,10 +517,10 @@ Measured future operators & 0.279 & 0.294 & 234/234 & \pend & \pend \\
  & \multicolumn{2}{c}{Run 3} & \multicolumn{2}{c}{Run 4} & \multicolumn{2}{c}{Run 5} \\
 Operator forecast & 1 step & 20 steps & 1 step & 20 steps & 1 step & 20 steps \\
 \hline
-Snapshot NN + refit ($d=5$) & 0.099 & 0.615 & 0.103 & 0.616 & \pend & \pend \\
-Koopman + refit & 0.114 & 0.639 & -- & -- & \pend & \pend \\
-Feedback DMD (Oakley) & 0.135 & 0.660 & 0.137 & 0.666 & \pend & \pend \\
-Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 & \pend & \pend \\
+Snapshot NN + refit ($d=5$) & 0.099 & 0.615 & 0.103 & 0.616 & 0.100 & 0.627 \\
+Koopman + refit & 0.114 & 0.639 & -- & -- & 0.120 & 0.659 \\
+Feedback DMD (Oakley) & 0.135 & 0.660 & 0.137 & 0.666 & 0.138 & 0.669 \\
+Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 & 0.190 & 0.699 \\
 \hline
 \end{tabular}
 \caption{Kolmogorov flow: relative error of forecast window operators against the measured future operators (Codes 81, 83, 89, 97, 100). Koopman + refit on run 3 uses the one-step model (Code 97) and on run 5 the multi-step model (Code 100).}
