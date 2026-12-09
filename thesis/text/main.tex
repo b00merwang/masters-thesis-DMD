@@ -375,6 +375,16 @@ Measured future operators & 0.061 & 8/8 \\
 \subsection{Koopman Spectrum, Modes, Features and Cost}
 % Codes 94-95: slow leading modes, energy-like quadratic features, 8x faster closed-form forecast
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/koopman_spectrum.pdf}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/koopman_modes_top3.pdf}
+\end{figure}
+
 \subsection{Summary of Forecasters}
 
 \begin{table}[H]
@@ -426,6 +436,11 @@ Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 \\
 \subsection{Linear Koopman Forecasts versus Re-lifting}
 \subsection{Predictability, Learnability and Data}
 \subsection{Limitations}
+% - Koopman B needs the five-seed ensemble to tie the NN; one seed is 4% worse (Code 92)
+% - learned dictionary has no constant observable (Boger et al. 2026 include one)
+% - Koopman and snapshot NN both relax to the mean flow in long runs: claims are short-term (20 steps)
+% - run 4 scored three times (Codes 74, 89, 93), models fixed each time
+% - Code 81 per-origin count printed with the wrong shape (pooled numbers correct, fixed afterwards); Code 91 long-run table counted overflowing runs as finite
 
 \section{Conclusion}
 
