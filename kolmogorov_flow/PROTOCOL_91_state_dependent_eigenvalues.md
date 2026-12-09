@@ -68,3 +68,30 @@ energetic mode pairs.
   autoencoder), for a controlled comparison.
 - Added reference: snapshot NN alone with d = 1 (run 3 0.4719), same input
   information as these models. The learned-eigenvalue traces use the radii arm.
+
+## Outcome (appended after the run, 2026-12-08)
+
+Zero-correction step equals global DMD (4.5e-15). 98 mode pairs, 4 real
+modes. All 10 networks trained the full 50 iterations.
+
+| run 3, 235 origins | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| Eigenvalue DMD, radii input (Lusch) | 0.1147 | 0.2600 | 0.3720 | 0.5021 | 166 |
+| Eigenvalue DMD, full-state input | 0.1157 | 0.2619 | 0.3715 | 0.4944 | 165 |
+| Global DMD (fixed eigenvalues) | 0.1148 | 0.2592 | 0.3642 | 0.4692 | 235 |
+| Snapshot NN alone, d = 5 | 0.0970 | 0.2319 | 0.3401 | 0.4405 | 227 |
+| Snapshot NN alone, d = 1 | 0.1120 | 0.2550 | 0.3652 | 0.4719 | 202 |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – |
+
+Below global DMD at only 51 (radii) and 58 (state) of 235 origins.
+
+Long run: all runs stay technically finite but blow up (mean POD energy
+4e38 and 4e35 against 1.5e5 for the data).
+
+**Readings.** (1) Learned eigenvalues **do not help**: both arms are worse
+than fixed global DMD at 20 steps (by 7% and 5%) and no better at one step.
+(2) Not competitive. (4) **Unstable** in the long run. The one-step loss does
+not control how the learned growth factors compound; a growth factor
+slightly above 1 in some states is amplified over many steps. This matches
+Oakley's exactB conclusion: with fixed modes, changing the time dependence
+gives little, and here it costs stability.

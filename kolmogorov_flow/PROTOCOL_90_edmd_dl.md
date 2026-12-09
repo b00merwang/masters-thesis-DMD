@@ -72,3 +72,48 @@ model-to-data variance ratio. Koopman eigenvalues of seed 1's K are saved.
   R2026b differentiates `pinv` on dlarray (autodiff matches finite
   differences, 3.176014 vs 3.176014), while `/`, `\` and `inv` are not
   supported, so training is end-to-end as in the paper.
+
+## Outcome (appended after the run, 2026-12-08)
+
+End-to-end training (pinv differentiable), GELU. Training loss settled at
+about 0.29 for every seed. Seed-1 K: max |λ| = 1.0000, 6 of 400 eigenvalues
+with |λ| > 0.99.
+
+| run 3, 235 origins | Q at 1 | Q at 5 | Q at 10 | Q at 20 | beats persistence |
+|---|---|---|---|---|---|
+| A: projected EDMD-DL | 0.1070 | 0.2403 | 0.3483 | 0.4656 | 191 |
+| **B: unprojected EDMD-DL (linear K)** | 0.1070 | 0.2400 | 0.3422 | **0.4404** | 221 |
+| C: plain DMD on the state | 0.1121 | 0.2544 | 0.3633 | 0.4695 | 197 |
+| Snapshot NN alone, d = 5 | 0.0970 | 0.2319 | 0.3401 | 0.4405 | 227 |
+| Snapshot NN alone, d = 1 | 0.1120 | 0.2550 | 0.3652 | 0.4719 | 202 |
+| Persistence | 0.1049 | 0.2708 | 0.3882 | 0.5106 | – |
+
+A below the d = 5 snapshot NN at 69 of 235 origins.
+
+Long run (10 origins, steps 101–1000):
+
+| source | finite | mean POD energy | std | median variance ratio |
+|---|---|---|---|---|
+| Run 3 data | – | 1.478e5 | 1.84e4 | 1 |
+| A: projected EDMD-DL | 10/10 | 1.825e5 | 1.56e4 | 0.259 |
+| Snapshot NN alone, d = 5 | 10/10 | 6.47e4 | 1.91e4 | 0.0026 |
+
+**Readings against the pre-stated rules.**
+1. A beats persistence and the d = 1 NN (same input; 1.3% lower) but not
+   global DMD by a clear margin (0.4656 vs 0.4692, 0.8%), and is not within
+   1% of the d = 5 NN: **not competitive** by the rule.
+2. **Reversed:** B, the purely linear Koopman forecast (NN used once, at the
+   start), is not worse than A; it ties the d = 5 snapshot NN at 20 steps
+   (0.4404 vs 0.4405), beats the same-input d = 1 NN by 6.7% and global DMD by
+   6.2%. A and B agree at one step by construction.
+3. A stays finite in all 10 long runs but its mean energy is 23% too high and
+   its variability about a quarter of the data's: **not statistically
+   faithful** by the 10% rule. The snapshot NN is worse in the long run: its
+   energy collapses to 44% of the data's and its variability almost vanishes
+   (it relaxes to a near-steady state).
+
+**Caution for interpretation.** A pooled 20-step RMS error rewards forecasts
+that relax toward the mean once the flow decorrelates. B (eigenvalues inside
+the unit disc, five-seed average) and the snapshot NN (long-run collapse) may
+both gain from this; the projected model, which keeps its energy, does not.
+At short horizons the ordering is NN < A = B < C.
