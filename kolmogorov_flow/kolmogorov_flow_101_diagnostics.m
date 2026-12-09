@@ -1,3 +1,4 @@
+% Code 101 (descriptive; figures switched to grayscale 2026-12-09, same computations)
 % Code 101 (descriptive, no pass rule): diagnostic figures for the Koopman (multi-step) model
 % on run 3 (validation run; no run-5 data is read). PROTOCOL_101_diagnostics.md. No training.
 clear; clc;
@@ -10,7 +11,8 @@ ri = find(L.cfg.ranks == 200); B1 = L.Bs{ri,1}; B2 = L.Bs{ri,2}; B3 = L.Bs{ri,3}
 m0 = M77.m0; bs = M77.bs; nets5 = M77.final{M77.cfg.ds == 5}; Ag = M87.Ag; mbar = mean([B1 B2],2);
 models = M98.models; R = M98.R; cf = M98.cf; assert(cf.d == 1 && ~cf.const,'Code 101 assumes the chosen model has d = 1, no constant.');
 H = 20; HL = 500; w = 50; origins = w+1:20:size(B3,2)-H; no = numel(origins);
-cK = [0.75 0.38 0.18]; cN = [0.42 0.56 0.31]; cG = [0.18 0.40 0.56]; cT = [0.10 0.14 0.23]; cP = [0.80 0.80 0.80];
+cK = [0 0 0]; cN = [0.45 0.45 0.45]; cG = [0 0 0]; cT = [0 0 0]; cP = [0.85 0.85 0.85];   % grayscale: styles below tell models apart
+lsK = '-'; lsN = '-'; lsG = ':'; lsT = '-';
 nnfc = @(Bw,Hn) nnForecast(nets5,m0,bs,Bw,Hn);
 
 %% 1. Per-origin relative error vs horizon (POD space), median and quartiles
@@ -24,8 +26,8 @@ for j = 1:no
 end
 f = newFig([900 520]); ax = gca; hold(ax,'on'); hz = 1:H;
 band(ax,hz,eN,cN); band(ax,hz,eK,cK);
-plot(ax,hz,median(eP,2),'--','Color',[0.55 0.55 0.55],'LineWidth',2); plot(ax,hz,median(eG,2),'Color',cG,'LineWidth',2);
-plot(ax,hz,median(eN,2),'Color',cN,'LineWidth',2.5); plot(ax,hz,median(eK,2),'Color',cK,'LineWidth',3);
+plot(ax,hz,median(eP,2),'--','Color',[0.55 0.55 0.55],'LineWidth',2); plot(ax,hz,median(eG,2),'Color',cG,'LineStyle',lsG,'LineWidth',2);
+plot(ax,hz,median(eN,2),'Color',cN,'LineStyle',lsN,'LineWidth',2.5); plot(ax,hz,median(eK,2),'Color',cK,'LineStyle',lsK,'LineWidth',3);
 xlabel(ax,'forecast step h'); ylabel(ax,'relative error  ||x_h^{pred} - x_h|| / ||x_h - mean||');
 legend(ax,{'NN quartiles','Koopman quartiles','persistence','global DMD','snapshot NN','Koopman (multi-step)'},'Location','northwest','Color','w','TextColor','k');
 title(ax,sprintf('Run 3, %d origins: median and middle 50%%',no),'FontWeight','normal','Color','k'); save1(f,out,'diag_error_horizon');
@@ -42,12 +44,12 @@ for pane = 1:2
     f = newFig([760 640]); ax = gca; hold(ax,'on');
     plot(ax,Zall(1,:),Zall(2,:),'.','Color',cP,'MarkerSize',4);
     nt = min(n,size(B3,2)-o); T = pc(B3(:,o:o+nt)); K2 = pc([B3(:,o) XK(:,1:n)]); N2 = pc([B3(:,o) XN(:,1:n)]); G2 = pc([B3(:,o) XG(:,1:n)]);
-    plot(ax,T(1,:),T(2,:),'Color',cT,'LineWidth',2); plot(ax,G2(1,:),G2(2,:),'Color',cG,'LineWidth',1.5);
-    plot(ax,N2(1,:),N2(2,:),'Color',cN,'LineWidth',2); plot(ax,K2(1,:),K2(2,:),'Color',cK,'LineWidth',2.5);
+    plot(ax,T(1,:),T(2,:),'Color',cT,'LineStyle',lsT,'LineWidth',3); plot(ax,G2(1,:),G2(2,:),'Color',cG,'LineStyle',lsG,'LineWidth',1.5);
+    plot(ax,N2(1,:),N2(2,:),'Color',cN,'LineStyle',lsN,'LineWidth',2); plot(ax,K2(1,:),K2(2,:),'Color',cK,'LineStyle','--','LineWidth',2.5);
     plot(ax,T(1,1),T(2,1),'ko','MarkerFaceColor','k','MarkerSize',8);
     if pane == 1
-        plot(ax,T(1,21),T(2,21),'s','Color',cT,'MarkerFaceColor',cT,'MarkerSize',9); plot(ax,N2(1,21),N2(2,21),'s','Color',cN,'MarkerFaceColor',cN,'MarkerSize',9);
-        plot(ax,K2(1,21),K2(2,21),'s','Color',cK,'MarkerFaceColor',cK,'MarkerSize',9); plot(ax,G2(1,21),G2(2,21),'s','Color',cG,'MarkerFaceColor',cG,'MarkerSize',9);
+        plot(ax,T(1,21),T(2,21),'s','Color',cT,'MarkerFaceColor',cT,'MarkerSize',9); plot(ax,N2(1,21),N2(2,21),'^','Color',cN,'MarkerFaceColor',cN,'MarkerSize',9);
+        plot(ax,K2(1,21),K2(2,21),'o','Color',cK,'MarkerFaceColor','w','MarkerSize',9); plot(ax,G2(1,21),G2(2,21),'d','Color',cG,'MarkerFaceColor',cG,'MarkerSize',9);
     end
     m2 = pc(mbar); plot(ax,m2(1),m2(2),'k+','MarkerSize',14,'LineWidth',2);
     xlabel(ax,'principal coordinate 1'); ylabel(ax,'principal coordinate 2'); axis(ax,'equal');
@@ -64,8 +66,8 @@ for j = 1:numel(sel)
     EK(:,j) = sum((XK-mbar).^2,1); EN(:,j) = sum((XN-mbar).^2,1); ET(:,j) = sum((B3(:,o+1:o+HL)-mbar).^2,1);
 end
 e0 = mean(ET,'all'); f = newFig([900 480]); ax = gca; hold(ax,'on'); t = 1:HL;
-yline(ax,1,'Color',cT,'LineWidth',2); plot(ax,t,mean(EG,2)/e0,'Color',cG,'LineWidth',2);
-plot(ax,t,mean(EN,2)/e0,'Color',cN,'LineWidth',2); plot(ax,t,mean(EK,2)/e0,'Color',cK,'LineWidth',2.5); xline(ax,20,':k');
+yline(ax,1,'Color',[0.6 0.6 0.6],'LineStyle','-.','LineWidth',2); plot(ax,t,mean(EG,2)/e0,'Color',cG,'LineStyle',lsG,'LineWidth',2);
+plot(ax,t,mean(EN,2)/e0,'Color',cN,'LineStyle',lsN,'LineWidth',2); plot(ax,t,mean(EK,2)/e0,'Color',cK,'LineStyle',lsK,'LineWidth',2.5); xline(ax,20,':k');
 xlabel(ax,'forecast step h'); ylabel(ax,'fluctuation energy / true average');
 legend(ax,{'truth (average)','global DMD','snapshot NN','Koopman (multi-step)','h = 20'},'Location','northeast','Color','w','TextColor','k');
 title(ax,'Energy of long forecasts (20 origins, run 3)','FontWeight','normal','Color','k'); save1(f,out,'diag_energy_long');
