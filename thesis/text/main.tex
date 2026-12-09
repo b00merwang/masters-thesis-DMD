@@ -313,6 +313,14 @@ Measured future operators & 0.061 & 8/8 \\
 %    - Oakley's feedback DMD equals frozen DMD on the field (1.98 vs 2.02) since e = 0 (Code 83)
 % 5. Takeaway: DMD's value is in the dynamics-based choice of modes and a stable global spectrum, not as a step inside the learner.
 % Run-4 numbers: Code 89.
+% 6. Koopman model with DMD as the forecaster (Codes 90-95) -- cite williams2015edmd, li2017edmddl, constanteamores2024koopman, buzhardt2024koopmannode
+%    - psi = [x; g_theta(x)] (200 POD + 200 learned), K = Psi_Y Psi_X^+ inside the loss; forecast x_{t+h} = P K^h psi(x_t), NN used once
+%    - run 3: 0.440 (= snapshot NN 0.441; same-input NN 0.472; global DMD 0.469); run 4: 0.499 vs NN 0.498, 218/234
+%    - tracks, not damps: ACC20 0.779 vs NN 0.783 vs damped persistence 0.721 (Code 92); five-seed ensemble helps 4%
+%    - projected version (the papers' choice) 0.466; learned eigenvalues on fixed modes (Lusch-type) worse than DMD and unstable (Code 91)
+%    - leading modes slow (|lambda| 0.94-0.995), top 3 carry 44% of the 20-step forecast; 8x faster than NN via closed form (Code 94)
+%    - features are mostly quadratic in the main POD modes (Code 95): the NN rediscovers mode products
+%    - limit: like the NN, relaxes to the mean flow over long runs
 
 \subsection{Summary of Forecasters}
 
@@ -333,11 +341,12 @@ Snapshot NN + refit ($d=2$) & 0.469 & 0.527 & 200/234 \\
 Snapshot NN + refit ($d=5$) & 0.463 & 0.517 & 208/234 \\
 Snapshot NN alone ($d=5$) & 0.441 & 0.498 & 223/234 \\
 Snapshot NN alone, DMD-100 subspace & 0.433 & 0.492 & 213/234 \\
+Koopman (EDMD-DL, linear $K$) & 0.440 & 0.499 & 218/234 \\
 Persistence & 0.511 & 0.571 & -- \\
 Measured future operators & 0.279 & 0.294 & 234/234 \\
 \hline
 \end{tabular}}
-\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored twice, each time with models fixed beforehand (Codes 74 and 89).}
+\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored three times, each time with models fixed beforehand (Codes 74, 89 and 93).}
 \label{tab:kol-summary}
 \end{table}
 
