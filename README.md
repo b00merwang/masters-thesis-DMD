@@ -1,4 +1,4 @@
-# Master's Thesis: Dynamic Mode Decomposition
+# Master's Thesis: From Window Operators to Learned Koopman Coordinates
 
 MATLAB experiments on Dynamic Mode Decomposition (DMD) and neural-network forecasting for scalar signals and velocity fields.
 
@@ -6,6 +6,7 @@ MATLAB experiments on Dynamic Mode Decomposition (DMD) and neural-network foreca
 
 - **Irrational-frequency flow:** the state-input NN operator forecast beats persistence on untouched data at 8 of 8 origins (Codes 17–18).
 - **Kolmogorov flow:** confirmed on untouched data. The flow is predictable from its full state (twin runs), rank 200 leaves room (measured operators 0.270 vs persistence 0.490), and learned models failed forward in time on the shorter records. With four long independent runs (Codes 70–74), the NN snapshot forecast with exact Ã refits beats persistence on an untouched run: 0.527 vs 0.571 at 4 time units, 200 of 234 origins. The operator-history NN, given the same rank and data, only reproduces frozen DMD (Code 75). See the [Kolmogorov index](kolmogorov_flow/README.md#codes-6275-fortran-generated-data-extended-record-fine-record-long-runs).
+- **Koopman model (Codes 90–97):** DMD in learned coordinates (EDMD with dictionary learning; Li et al. 2017, Constante-Amores et al. 2024). The purely linear forecast x(t+h) = P K^h [x; g(x)] ties the snapshot NN on Kolmogorov flow: 0.440 on run 3 and 0.499 on run 4 (NN 0.441 / 0.498), tracks the flow rather than damping (Code 92), and beats a fixed quadratic dictionary (Code 96). Learned eigenvalues on fixed DMD modes fail (Code 91). Irrational-flow counterpart: Code 20.
 - **Key idea:** the [operator-update identity](notes/operator_update_identity.md): the next window operator is determined by the next snapshot.
 
 ## Use of AI tools
@@ -20,8 +21,8 @@ ChatGPT Edu was used to generate and revise MATLAB code, and to translate the Fo
 | [pulsating_flow/](pulsating_flow/) | Pulsating velocity field: SVD, DMD, and neural-network forecasting | 6 | 1 |
 | [kinematic_flow/](kinematic_flow/) | Kinematic flow with a rational frequency ratio: window comparisons, loss functions, diagnostics, and evaluation | 11 | 5 |
 | [kinematic_irrational/](kinematic_irrational/) | Kinematic flow with an irrational frequency ratio: SVD, DMD, neural networks, and diagnostics | 5 | 5 |
-| [kinematic_irrational_long/](kinematic_irrational_long/) | Longer-record irrational-frequency flow: training, validation, future tests, delay-DMD and LANDO baselines, state-input NN (Codes 17–18) | 18 | 19 |
-| [kolmogorov_flow/](kolmogorov_flow/) | Kolmogorov flow: POD, rank sweeps, ordinary and shift-constrained piDMD, neural-network forecasting, Fortran-generated records (Codes 62–75), and diagnostics | 76 | 5 |
+| [kinematic_irrational_long/](kinematic_irrational_long/) | Longer-record irrational-frequency flow: training, validation, future tests, delay-DMD and LANDO baselines, state-input NN (Codes 17–18), snapshot NN (Code 19), Koopman model (Code 20) | 20 | 19 |
+| [kolmogorov_flow/](kolmogorov_flow/) | Kolmogorov flow: POD, rank sweeps, ordinary and shift-constrained piDMD, neural-network forecasting, Fortran-generated records (Codes 62–75), long-run snapshot, DMD-structure and Koopman experiments (Codes 76–97), and diagnostics | 99 | 5 |
 
 Each folder keeps its scripts and saved results together. Counts above cover numbered experiment scripts. The Kolmogorov folder also includes `readdens.m`, `export_new_kolmogorov_plots.m`, replot helpers for Codes 44 and 52, and saved-run check/recovery helpers for Code 54.
 
