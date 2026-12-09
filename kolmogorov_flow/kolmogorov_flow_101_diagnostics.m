@@ -39,7 +39,7 @@ Zall = pc(B3); o = origins(round(no/2));
 XK = forecastConf(models,R,cf,B3(:,o),HL); XN = nnfc(B3(:,o-4:o),HL);
 XG = zeros(r,HL); x = B3(:,o); for h = 1:HL, x = Ag*x; XG(:,h) = x; end
 for pane = 1:2
-    if pane == 1, n = 60; tag = 'diag_phase_short'; ttl = sprintf('60 steps from one origin (marker = step 20)');
+    if pane == 1, n = 60; tag = 'diag_phase_short'; ttl = '60 steps from one origin, zoomed (markers = step 20)';
     else, n = HL; tag = 'diag_phase_long'; ttl = sprintf('%d steps (long run)',HL); end
     f = newFig([760 640]); ax = gca; hold(ax,'on');
     plot(ax,Zall(1,:),Zall(2,:),'.','Color',cP,'MarkerSize',4);
@@ -53,6 +53,7 @@ for pane = 1:2
     end
     m2 = pc(mbar); plot(ax,m2(1),m2(2),'k+','MarkerSize',14,'LineWidth',2);
     xlabel(ax,'principal coordinate 1'); ylabel(ax,'principal coordinate 2'); axis(ax,'equal');
+    if pane == 1, A = [T K2 N2 G2]; c0 = mean([min(A,[],2) max(A,[],2)],2); hw = 0.65*max(max(A,[],2)-min(A,[],2)); xlim(ax,c0(1)+[-hw hw]); ylim(ax,c0(2)+[-hw hw]); end
     legend(ax,{'run 3 (all states)','truth','global DMD','snapshot NN','Koopman (multi-step)','start'},'Location','southoutside','NumColumns',3,'Color','w','TextColor','k');
     title(ax,ttl,'FontWeight','normal','Color','k'); save1(f,out,tag);
 end
