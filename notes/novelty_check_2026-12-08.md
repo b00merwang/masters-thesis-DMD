@@ -39,3 +39,32 @@
 work. A systematic search (Web of Science / Scopus, terms: "windowed DMD"
 forecasting neural network; "time-varying Koopman operator" learning;
 EDMD-DL turbulence Kolmogorov) should precede submission.
+
+## 3. Second check (2026-12-09): Koopman models on turbulent Kolmogorov flow
+
+Found, so "first Koopman/linear model on turbulent Kolmogorov flow" is NOT
+a safe claim:
+
+- Cheng et al., "Learning Chaos in a Linear Way" (PFNN, arXiv:2503.14702,
+  ICLR 2025): autoencoder + learned linear latent operators (contraction and
+  unitary), 2D Kolmogorov flow on 64×64; compares with a Koopman baseline,
+  FNO, MNO, LSTM; emphasizes long-term statistics.
+- Koopman neural operator family (Xiong et al., arXiv:2301.10022 and
+  KoopmanLab): 2D Navier–Stokes benchmarks incl. long-term prediction.
+- Quantum-informed ML (arXiv:2507.19861): a Koopman-based transformer
+  surrogate tested on 2D Kolmogorov flow.
+- Many neural-operator papers use the 2D Kolmogorov benchmark (DINO,
+  compensated KNO, IMNO).
+
+Not found: state-inclusive EDMD-DL with a least-squares K (no autoencoder or
+decoder), forecasting by matrix powers on rank-200 POD of long DNS runs,
+compared head to head with a neural flow map, a fixed quadratic dictionary
+and re-lifting, with pre-registered held-out tests; nor the link to
+sliding-window operator forecasting.
+
+Safe wording: "To our knowledge, this is the first test of matrix-power
+EDMD-DL (state-inclusive dictionary, least-squares Koopman matrix) on
+turbulent Kolmogorov flow, and the first comparison of it with a neural
+flow map, a fixed dictionary and re-lifting on held-out runs. Other linear
+latent-space and Koopman neural-operator models have been applied to 2D
+Kolmogorov flow (Cheng et al. 2025; Xiong et al. 2023)."
