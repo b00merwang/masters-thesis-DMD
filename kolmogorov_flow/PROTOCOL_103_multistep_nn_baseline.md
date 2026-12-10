@@ -29,3 +29,21 @@ block bootstrap (blocks of 5 origins, 10,000 resamples, rng(1)) of the per-origi
 - "NN-ms better": g < -1% and the 95% interval lies below 0.
 - otherwise "tie": the earlier gain is attributed to the training loss; Koopman ties a multi-step NN.
 Runs 3 and 4: same statistics, reported, no separate rule. Also reported: NN-ms vs one-step NN.
+
+## Outcome (2026-12-10, run once; 2,493 s training)
+Undertraining check: loss drop over the last 10 epochs 0.07-0.13% per seed (< 1%), not flagged.
+
+| 20-step standard_Q | Run 3 | Run 4 | Run 5 |
+|---|---|---|---|
+| Koopman, multi-step loss (Code 98) | 0.4250 | 0.4866 | 0.4335 |
+| Snapshot NN, multi-step loss (new) | 0.4246 | 0.4846 | 0.4320 |
+| Snapshot NN, one-step loss (Code 77) | 0.4405 | 0.4976 | 0.4446 |
+| Persistence | 0.5106 | 0.5712 | 0.5136 |
+
+Koopman vs NN-ms gain at 20 steps: run 3 -0.1% [-0.7%, 0.9%], run 4 -0.4% [-0.9%, 0.8%],
+run 5 -0.4% [-1.0%, 0.7%]; Koopman better at 124/235, 116/234, 128/247 origins.
+NN-ms vs one-step NN: 3.6%, 2.6%, 2.8%. Both multi-step models are worse than the one-step NN at 1 step.
+
+**Primary decision (run 5): tie.** The earlier Koopman gain over the snapshot NN (Codes 98-100) is
+attributed to the 20-step training loss, not to the linear Koopman structure. With the same loss, the
+linear Koopman forecaster ties the nonlinear snapshot NN on all three runs.
