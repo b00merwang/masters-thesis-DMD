@@ -293,70 +293,6 @@ The Koopman models of Constante-Amores et al.\ \cite{constanteamores2024koopman}
 \draw[floop] (a5.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{$\hat{\tilde x}_{k+1}$ fed back to the NN} (a1.south);
 \end{tikzpicture}}
 \end{figure}
-\subsection{Tracking from Sparse Sensors: Kalman Filtering}
-\label{sec:kalman}
-% OUTLINE ONLY -- write in your own words.
-% - identical-twin setting: readings sampled from new simulations (runs 6, 7), filters see only readings; truth used for scoring only
-% - Kalman filter is exact here because both the DMD step (psi -> K psi) and the sensor map (psi -> H psi) are linear
-% - baselines: NN EnKF / ETKF (ensemble, approximate), global DMD KF, sensor-only estimate (held and decaying); Codes 104-107
-% - closest work: somasekharan2026deepkoopmansensing (EKF, Burgers/cylinder/dambreak/sphere, no sensor-only baseline, readings every step);
-%   ozalp2025realtime (autoencoder + ESN + EnKF on chaotic Kolmogorov, no linear or sensor-only baseline)
-
-The Kalman filter \cite{kalman1960} alternates a model forecast with a correction from each new measurement, as shown below. Somasekharan et al.\ \cite{somasekharan2026deepkoopmansensing} found that linear (Koopman) latent models assimilate sparse sensor data better than nonlinear ones on laminar and unsteady flows; this thesis tests the question on turbulent Kolmogorov flow.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[node distance=5mm]
-\node[vbox] (p1) {start of step $k$: estimate $\hat x_k$ and its uncertainty $P_k$};
-\node[vbox,below=of p1] (p2) {model forecast\\ $\hat x^-_{k+1}=A\,\hat x_k$};
-\node[vbox,below=of p2] (p3) {uncertainty grows\\ $P^-_{k+1}=A\,P_k\,A^{\top}+Q$};
-\node[dec,below=6mm of p3] (d) {sensor reading\\ at step $k+1$?};
-\node[vbox,below=7mm of d] (u1) {surprise\\ $y_{k+1}-H\,\hat x^-_{k+1}$};
-\node[vbox,below=of u1] (u2) {Kalman gain\\ $G=P^-_{k+1}H^{\top}\big(HP^-_{k+1}H^{\top}+R\big)^{-1}$};
-\node[vbox,below=of u2] (u3) {correct the forecast\\ $\hat x_{k+1}=\hat x^-_{k+1}+G\,\big(y_{k+1}-H\hat x^-_{k+1}\big)$};
-\node[vbox,below=of u3] (u4) {uncertainty shrinks\\ $P_{k+1}=(I-GH)\,P^-_{k+1}$};
-\node[vbox,text width=40mm,right=14mm of d] (n1) {no correction\\ $\hat x_{k+1}=\hat x^-_{k+1}$,\ $P_{k+1}=P^-_{k+1}$};
-\node[sbox,left=12mm of u1] (y) {sensors\\ $y_{k+1}=H\,x_{k+1}+v$\\ (noise $v$, covariance $R$)};
-\draw[->] (p1)--(p2); \draw[->] (p2)--(p3); \draw[->] (p3)--(d);
-\draw[->] (d)--node[right,font=\small]{yes}(u1); \draw[->] (d)--node[above,font=\small]{no}(n1);
-\draw[->] (u1)--(u2); \draw[->] (u2)--(u3); \draw[->] (u3)--(u4); \draw[->] (y)--(u1);
-\coordinate (rr) at ($(n1.east)+(6mm,0)$);
-\draw[floop] (u4.east) -| (rr) |- node[pos=0.75,above,font=\small]{next step, $k\to k+1$} (p1.east);
-\draw[floop] (n1.east) -- (rr);
-\node[flab,left=22mm of p2] {Predict};
-\node[flab,left=22mm of u3,anchor=east] {Update};
-\end{tikzpicture}
-\end{figure}
-
-In this thesis the model forecast is the DMD matrix $K$ acting on the learned coordinates $\psi=[\tilde x;\,g_\theta(\tilde x)]$, as shown below.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[node distance=5mm]
-\node[vbox] (p1) {start of step $k$: estimate $\hat\psi_k\in\mathbb{R}^{400}$ and its uncertainty $P_k$};
-\node[vbox,below=of p1] (p2) {DMD step\\ $\hat\psi^-_{k+1}=K\,\hat\psi_k$};
-\node[vbox,below=of p2] (p3) {uncertainty grows\\ $P^-_{k+1}=K\,P_k\,K^{\top}+Q$};
-\node[dec,below=6mm of p3] (d) {sensor reading?\\ (every 25 saves)};
-\node[vbox,below=7mm of d] (u1) {surprise\\ $y_{k+1}-\big(H\,\hat\psi^-_{k+1}+Cm\big)$};
-\node[vbox,below=of u1] (u2) {Kalman gain\\ $G=P^-_{k+1}H^{\top}\big(HP^-_{k+1}H^{\top}+R\big)^{-1}$};
-\node[vbox,below=of u2] (u3) {correct the DMD forecast\\ $\hat\psi_{k+1}=\hat\psi^-_{k+1}+G\,(\text{surprise})$};
-\node[vbox,below=of u3] (u4) {uncertainty shrinks\\ $P_{k+1}=(I-GH)\,P^-_{k+1}$};
-\node[vbox,text width=40mm,right=14mm of d] (n1) {no correction\\ (24 of every 25 steps)};
-\node[sbox,left=12mm of p2] (tr) {trained once on runs 1--2:\\ $g_\theta$, $K=\Psi_Y\Psi_X^{+}$,\\ $Q=\operatorname{cov}(\psi_{k+1}-K\psi_k)$};
-\node[sbox,left=12mm of u1] (y) {16 sensors ($4\times4$ grid):\\ velocity $+$ 10\% noise $\to y$;\\ $H=C\,\mathrm{diag}(s)\,[\,I\;\;0\,]$,\\ $R=\sigma^2I+$ POD truncation};
-\node[vbox,text width=40mm,below=10mm of n1] (o) {flow estimate\\ $\hat{\tilde x}_{k+1}=m+s\odot\hat\psi_{k+1}(1{:}200)$};
-\draw[->] (p1)--(p2); \draw[->] (p2)--(p3); \draw[->] (p3)--(d);
-\draw[->] (d)--node[right,font=\small]{yes}(u1); \draw[->] (d)--node[above,font=\small]{no}(n1);
-\draw[->] (u1)--(u2); \draw[->] (u2)--(u3); \draw[->] (u3)--(u4);
-\draw[->] (y)--(u1); \draw[->] (tr)--(p2); \draw[->] (tr.south) |- (p3.west);
-\coordinate (rr) at ($(n1.east)+(6mm,0)$);
-\draw[floop] (u4.east) -| (rr) |- node[pos=0.75,above,font=\small]{next step, $k\to k+1$} (p1.east);
-\draw[floop] (n1.east) -- (rr);
-\draw[->] (u4.east) -| (o.south);
-\draw[->] (n1.south) -- (o.north);
-\end{tikzpicture}
-\end{figure}
-
 \subsection{Training}
 
 Networks are trained with L-BFGS \cite{liu1989lbfgs}.
@@ -639,6 +575,17 @@ Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 & 0.190 & 0.699 \\
 % - Code 81 per-origin count printed with the wrong shape (pooled numbers correct, fixed afterwards); Code 91 long-run table counted overflowing runs as finite
 
 \section{Conclusion}
+
+\subsection{Future Work}
+% OUTLINE ONLY -- write in your own words.
+% - Data assimilation: put the DMD forecaster (K on learned coordinates) inside a Kalman filter fed by sparse, noisy sensors.
+%   Exact Kalman filter, because both the DMD step and the sensor map are linear in psi.
+% - Motivation: Somasekharan et al. (2026) \cite{somasekharan2026deepkoopmansensing} found linear Koopman models assimilate better than nonlinear ones on laminar/unsteady
+%   flows; untested on turbulence.
+% - Exploratory runs (Codes 104-106, run 4, 16 sensors, 10% noise): readings every 1 time unit -> no filter beats the sensors alone;
+%   readings every 5 time units -> Koopman KF beats a decaying sensor-only estimate by ~4% and an NN ensemble filter by 2-3%.
+%   Not confirmed on fresh runs (Code 107 stopped by choice); state as preliminary.
+% - Other open directions: a second Reynolds number; error bars from noise in the learned coordinates.
 
 \bibliographystyle{plain}
 \bibliography{references}
