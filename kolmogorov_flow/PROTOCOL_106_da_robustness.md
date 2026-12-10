@@ -28,3 +28,18 @@ Claims, decided on run 6, configuration 1 (4x4 grid, every 5 time units, 10% noi
 - Claim 1: the Koopman KF beats the decaying static estimate: gain > 1% and 95% interval above 0.
 - Claim 2: the Koopman KF beats the NN EnKF (N = 100): gain > 1% and 95% interval above 0.
 A claim that fails is reported as failed. All other configurations on run 6 are reported without rules.
+
+## Part 1 outcome (2026-12-10, runs 3-4; run 6 still being generated, unread)
+Run 4, E_all; gains of the Koopman KF with 95% block-bootstrap intervals:
+| Configuration | Koopman KF | NN EnKF | Static held | Static decaying | vs decaying static | vs NN EnKF |
+|---|---|---|---|---|---|---|
+| 4x4, every 25 (primary) | 0.635 | 0.657 | 0.678 | 0.659 | 3.6% [2.7, 4.6] | 3.4% [2.3, 4.4] |
+| 8x8, every 25 | 0.587 | 0.599 | 0.667 | 0.628 | 6.5% [5.4, 7.7] | 2.0% [1.0, 2.9] |
+| 4x4, every 10 | 0.539 | 0.628 | 0.544 | 0.539 | 0.1% [-0.4, 0.8] | 14.2% [12.4, 16.0] |
+| 8x8, every 10 | 0.426 | 0.487 | 0.450 | 0.440 | 3.0% [2.4, 3.6] | 12.4% [11.3, 13.4] |
+| 16 random, every 25 | 0.633 | 0.657 | 0.675 | 0.661 | 4.1% [3.1, 5.0] | 3.6% [2.6, 4.8] |
+| 4x4, every 25, 20% noise | 0.637 | 0.659 | 0.678 | 0.661 | 3.6% [2.7, 4.6] | 3.3% [2.4, 4.2] |
+NN EnKF with 200 members (primary configuration): 0.648 (vs 0.657 with 100), still behind the Koopman KF (0.635).
+Reading: the decaying baseline removes about 40% of the Code 105 gain over the static estimate (6.4% -> 3.6% in the
+primary configuration), but a gain remains in 5 of 6 configurations; the exception is 16 sensors read every
+2 time units (tie). The ordering is unchanged by sensor layout, noise level and ensemble size.
