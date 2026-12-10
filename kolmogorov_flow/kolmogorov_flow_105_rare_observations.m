@@ -106,6 +106,8 @@ elseif g < -0.01 && c(2) < 0, verdict = "static estimate better";
 else, verdict = "tie: no added information"; end
 fprintf('\nPrimary decision (run 4, readings every 25 saves, S = 16, Koopman KF vs static): %s\n',verdict);
 
+save(fullfile(out,'long_105_results.mat'),'cfg','best','bestI','D3','E4','Eo','Eb','G','CI','verdict','-v7');
+save(fullfile(out,'long_105_errors.mat'),'ERR','-v7');
 %% 7. Figure: error vs time since last reading, run 4, readings every 25 saves, S = 16
 cols = [0.80 0.33 0.10; 0.30 0.60 0.25; 0.95 0.60 0.30; 0.15 0.40 0.70; 0.45 0.45 0.45]; sty = {'-','-','--','-',':'};
 f = figure('Color','w','Position',[100 100 900 480]); try, f.Theme = 'light'; catch, end
@@ -118,7 +120,6 @@ set(ax,'Color','w','XColor','k','YColor','k','FontSize',13); xlabel(ax,'time sin
 legend(ax,fnames,'Location','northwest','Color','w','TextColor','k'); title(ax,'Run 4, 16 sensors, readings every 5 time units','FontWeight','normal','Color','k');
 exportgraphics(f,fullfile(out,'error_vs_time_since_reading.png'),'Resolution',200,'BackgroundColor','white');
 exportgraphics(f,fullfile(out,'error_vs_time_since_reading.pdf'),'BackgroundColor','white','ContentType','vector');
-save(fullfile(out,'long_105_results.mat'),'cfg','best','bestI','D3','E4','Eo','Eb','G','CI','verdict','-v7');
 fprintf('Code 105 finished. Results in %s\n',out);
 
 % =============================================================== helpers
