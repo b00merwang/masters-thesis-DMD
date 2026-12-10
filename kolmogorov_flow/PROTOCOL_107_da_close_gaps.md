@@ -32,3 +32,9 @@ Configuration 1 (4x4 grid, every 5 time units, 10% Gaussian noise), selected Koo
   on run 6 AND on run 7.
 - Claim 2: Koopman filter beats the selected NN filter (same test) on run 6 AND on run 7.
 A claim that fails on either run is reported as failed. All other configurations reported without rules.
+
+## Stopped (2026-12-10 16:31, by choice)
+Stopped by Brandon before any result: the thesis stays focused on forecasting and data assimilation becomes future work.
+At the stop, part A had finished tuning configuration 1 on run 3 only (printed in log_107.txt; no run-4 scores, no
+setup file written). Runs 6 and 7 were being generated (1,660 and 1,080 saves) and were never read. Code 107b never
+ran. Nothing from runs 6 and 7 has been looked at, so both remain untouched for any future test.

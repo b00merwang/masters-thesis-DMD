@@ -43,3 +43,6 @@ NN EnKF with 200 members (primary configuration): 0.648 (vs 0.657 with 100), sti
 Reading: the decaying baseline removes about 40% of the Code 105 gain over the static estimate (6.4% -> 3.6% in the
 primary configuration), but a gain remains in 5 of 6 configurations; the exception is 16 sensors read every
 2 time units (tie). The ordering is unchanged by sensor layout, noise level and ensemble size.
+
+## Part 2 status
+Superseded by Code 107 before run 6 was read; Code 107 was then stopped by choice (see PROTOCOL_107). Run 6 was never read.
