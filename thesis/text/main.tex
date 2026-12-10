@@ -5,12 +5,15 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
 \newcommand{\pend}{\textit{tbd}}   % run-5 values, filled in after Code 100
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 % Flowchart styles
 \tikzset{>={Stealth[length=2mm]},
   fbox/.style={draw,rounded corners=2pt,minimum height=9mm,minimum width=24mm,align=center,font=\small},
   flab/.style={font=\small\bfseries,anchor=west},
-  floop/.style={->,dashed}}
+  floop/.style={->,dashed},
+  vbox/.style={draw,rounded corners=2pt,minimum height=9mm,text width=62mm,align=flush center,font=\small},
+  sbox/.style={draw,rounded corners=2pt,minimum height=9mm,text width=44mm,align=flush center,font=\small,fill=black!4},
+  dec/.style={draw,diamond,aspect=2.6,inner sep=1pt,align=center,font=\small}}
 
 \title{From Window Operators to Learned Koopman Coordinates:\\ Neural Networks and Dynamic Mode Decomposition\\ for Forecasting Fluid Flows}
 \author{Brandon Wang}
@@ -303,56 +306,55 @@ The Kalman filter \cite{kalman1960} alternates a model forecast with a correctio
 
 \begin{figure}[H]
 \centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}
-\node[flab,align=left] at (0,0) {Predict\\ (every step)};
-\node[fbox] (p1) at (5,0) {estimate $\hat x_k$,\\ uncertainty $P_k$};
-\node[fbox] (p2) at (9.8,0) {model step\\ $\hat x^-=A\hat x_k$};
-\node[fbox] (p3) at (14.6,0) {uncertainty grows\\ $P^-=AP_kA^{\top}+Q$};
-\node[fbox] (p4) at (19.4,0) {reading\\ at step $k+1$?};
-\node[fbox] (p5) at (24.2,0) {no: keep\\ $\hat x^-$ and $P^-$};
-\draw[->] (p1)--(p2); \draw[->] (p2)--(p3); \draw[->] (p3)--(p4); \draw[->] (p4)--(p5);
-\node[flab,align=left] at (0,-2.3) {Update\\ (when a\\ reading arrives)};
-\node[fbox] (u1) at (5,-2.3) {reading $y=Hx+v$\\ (noise $v$, covariance $R$)};
-\node[fbox] (u2) at (9.8,-2.3) {surprise\\ $y-H\hat x^-$};
-\node[fbox] (u3) at (14.6,-2.3) {gain\\ $G=P^-H^{\top}(HP^-H^{\top}+R)^{-1}$};
-\node[fbox] (u4) at (19.4,-2.3) {correct\\ $\hat x=\hat x^-+G\,(y-H\hat x^-)$};
-\node[fbox] (u5) at (24.2,-2.3) {uncertainty shrinks\\ $P=(I-GH)P^-$};
-\draw[->] (u1)--(u2); \draw[->] (u2)--(u3); \draw[->] (u3)--(u4); \draw[->] (u4)--(u5);
-\draw[->] (p4.south) -- node[right,font=\footnotesize]{yes} (u4.north);
-\draw[floop] (u5.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{$k\to k+1$, predict again} (u1.south);
-\end{tikzpicture}}
+\begin{tikzpicture}[node distance=5mm]
+\node[vbox] (p1) {start of step $k$: estimate $\hat x_k$ and its uncertainty $P_k$};
+\node[vbox,below=of p1] (p2) {model forecast\\ $\hat x^-_{k+1}=A\,\hat x_k$};
+\node[vbox,below=of p2] (p3) {uncertainty grows\\ $P^-_{k+1}=A\,P_k\,A^{\top}+Q$};
+\node[dec,below=6mm of p3] (d) {sensor reading\\ at step $k+1$?};
+\node[vbox,below=7mm of d] (u1) {surprise\\ $y_{k+1}-H\,\hat x^-_{k+1}$};
+\node[vbox,below=of u1] (u2) {Kalman gain\\ $G=P^-_{k+1}H^{\top}\big(HP^-_{k+1}H^{\top}+R\big)^{-1}$};
+\node[vbox,below=of u2] (u3) {correct the forecast\\ $\hat x_{k+1}=\hat x^-_{k+1}+G\,\big(y_{k+1}-H\hat x^-_{k+1}\big)$};
+\node[vbox,below=of u3] (u4) {uncertainty shrinks\\ $P_{k+1}=(I-GH)\,P^-_{k+1}$};
+\node[vbox,text width=40mm,right=14mm of d] (n1) {no correction\\ $\hat x_{k+1}=\hat x^-_{k+1}$,\ $P_{k+1}=P^-_{k+1}$};
+\node[sbox,left=12mm of u1] (y) {sensors\\ $y_{k+1}=H\,x_{k+1}+v$\\ (noise $v$, covariance $R$)};
+\draw[->] (p1)--(p2); \draw[->] (p2)--(p3); \draw[->] (p3)--(d);
+\draw[->] (d)--node[right,font=\small]{yes}(u1); \draw[->] (d)--node[above,font=\small]{no}(n1);
+\draw[->] (u1)--(u2); \draw[->] (u2)--(u3); \draw[->] (u3)--(u4); \draw[->] (y)--(u1);
+\coordinate (rr) at ($(n1.east)+(6mm,0)$);
+\draw[floop] (u4.east) -| (rr) |- node[pos=0.75,above,font=\small]{next step, $k\to k+1$} (p1.east);
+\draw[floop] (n1.east) -- (rr);
+\node[flab,left=22mm of p2] {Predict};
+\node[flab,left=22mm of u3,anchor=east] {Update};
+\end{tikzpicture}
 \end{figure}
 
-In this thesis the model step is the DMD matrix $K$ acting on the learned coordinates, as shown below.
+In this thesis the model forecast is the DMD matrix $K$ acting on the learned coordinates $\psi=[\tilde x;\,g_\theta(\tilde x)]$, as shown below.
 
 \begin{figure}[H]
 \centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}
-\node[flab,align=left] at (0,0) {Set-up\\ (runs 1--2)};
-\node[fbox] (s1) at (5,0) {Koopman model\\ $g_\theta$, $K=\Psi_Y\Psi_X^{+}$};
-\node[fbox] (s2) at (9.8,0) {one-step residuals\\ $\psi_{k+1}-K\psi_k$};
-\node[fbox] (s3) at (14.6,0) {model error\\ $Q=\operatorname{cov}(\text{residuals})$};
-\node[fbox] (s4) at (19.4,0) {sensor map\\ $H=C\,\mathrm{diag}(s)\,[\,I\;\;0\,]$};
-\node[fbox] (s5) at (24.2,0) {sensor error\\ $R=\sigma^2I+$ POD truncation};
-\draw[->] (s1)--(s2); \draw[->] (s2)--(s3); \draw[->] (s3)--(s4); \draw[->] (s4)--(s5);
-\node[flab,align=left] at (0,-2.2) {Sensors\\ (test runs)};
-\node[fbox] (r1) at (5,-2.2) {velocity field\\ $(u,w)$, $256\times256$};
-\node[fbox] (r2) at (9.8,-2.2) {16 points\\ ($4\times4$ grid)};
-\node[fbox] (r3) at (14.6,-2.2) {$+$ noise\\ ($10\%$ of rms velocity)};
-\node[fbox] (r4) at (19.4,-2.2) {reading $y$\\ every 25 saves};
-\draw[->] (r1)--(r2); \draw[->] (r2)--(r3); \draw[->] (r3)--(r4);
-\node[flab,align=left] at (0,-4.4) {Koopman\\ Kalman filter};
-\node[fbox] (k1) at (5,-4.4) {$\hat\psi_k\in\mathbb{R}^{400}$\\ and $P_k$};
-\node[fbox] (k2) at (9.8,-4.4) {DMD step\\ $\hat\psi^-=K\hat\psi_k$,\ $P^-=KP_kK^{\top}+Q$};
-\node[fbox] (k3) at (14.6,-4.4) {predicted reading\\ $\hat y=H\hat\psi^-+Cm$};
-\node[fbox] (k4) at (19.4,-4.4) {if a reading arrives:\\ $\hat\psi=\hat\psi^-+G\,(y-\hat y)$};
-\node[fbox] (k5) at (24.2,-4.4) {flow estimate\\ $\hat{\tilde x}=m+s\odot\hat\psi_{1:200}$};
-\draw[->] (k1)--(k2); \draw[->] (k2)--(k3); \draw[->] (k3)--(k4); \draw[->] (k4)--(k5);
-\draw[->] (r4.south) -- (k4.north);
-\draw[floop] (k4.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{next step} (k1.south);
-\end{tikzpicture}}
+\begin{tikzpicture}[node distance=5mm]
+\node[vbox] (p1) {start of step $k$: estimate $\hat\psi_k\in\mathbb{R}^{400}$ and its uncertainty $P_k$};
+\node[vbox,below=of p1] (p2) {DMD step\\ $\hat\psi^-_{k+1}=K\,\hat\psi_k$};
+\node[vbox,below=of p2] (p3) {uncertainty grows\\ $P^-_{k+1}=K\,P_k\,K^{\top}+Q$};
+\node[dec,below=6mm of p3] (d) {sensor reading?\\ (every 25 saves)};
+\node[vbox,below=7mm of d] (u1) {surprise\\ $y_{k+1}-\big(H\,\hat\psi^-_{k+1}+Cm\big)$};
+\node[vbox,below=of u1] (u2) {Kalman gain\\ $G=P^-_{k+1}H^{\top}\big(HP^-_{k+1}H^{\top}+R\big)^{-1}$};
+\node[vbox,below=of u2] (u3) {correct the DMD forecast\\ $\hat\psi_{k+1}=\hat\psi^-_{k+1}+G\,(\text{surprise})$};
+\node[vbox,below=of u3] (u4) {uncertainty shrinks\\ $P_{k+1}=(I-GH)\,P^-_{k+1}$};
+\node[vbox,text width=40mm,right=14mm of d] (n1) {no correction\\ (24 of every 25 steps)};
+\node[sbox,left=12mm of p2] (tr) {trained once on runs 1--2:\\ $g_\theta$, $K=\Psi_Y\Psi_X^{+}$,\\ $Q=\operatorname{cov}(\psi_{k+1}-K\psi_k)$};
+\node[sbox,left=12mm of u1] (y) {16 sensors ($4\times4$ grid):\\ velocity $+$ 10\% noise $\to y$;\\ $H=C\,\mathrm{diag}(s)\,[\,I\;\;0\,]$,\\ $R=\sigma^2I+$ POD truncation};
+\node[vbox,text width=40mm,below=10mm of n1] (o) {flow estimate\\ $\hat{\tilde x}_{k+1}=m+s\odot\hat\psi_{k+1}(1{:}200)$};
+\draw[->] (p1)--(p2); \draw[->] (p2)--(p3); \draw[->] (p3)--(d);
+\draw[->] (d)--node[right,font=\small]{yes}(u1); \draw[->] (d)--node[above,font=\small]{no}(n1);
+\draw[->] (u1)--(u2); \draw[->] (u2)--(u3); \draw[->] (u3)--(u4);
+\draw[->] (y)--(u1); \draw[->] (tr)--(p2); \draw[->] (tr.south) |- (p3.west);
+\coordinate (rr) at ($(n1.east)+(6mm,0)$);
+\draw[floop] (u4.east) -| (rr) |- node[pos=0.75,above,font=\small]{next step, $k\to k+1$} (p1.east);
+\draw[floop] (n1.east) -- (rr);
+\draw[->] (u4.east) -| (o.south);
+\draw[->] (n1.south) -- (o.north);
+\end{tikzpicture}
 \end{figure}
 
 \subsection{Training}
