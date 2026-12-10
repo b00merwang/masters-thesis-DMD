@@ -359,8 +359,8 @@ Measured future operators & 0.061 & 8/8 \\
 %    - psi = [x; g_theta(x)] (200 POD + 200 learned), K = Psi_Y Psi_X^+ inside the loss; forecast x_{t+h} = P K^h psi(x_t), NN used once
 %    - run 3: 0.440 (= snapshot NN 0.441; same-input NN 0.472; global DMD 0.469); run 4: 0.499 vs NN 0.498, 218/234
 %    - tracks, not damps: ACC20 0.779 vs NN 0.783 vs damped persistence 0.721 (Code 92); five-seed ensemble helps 4%
-%    - projected version (the papers' choice) 0.466; learned eigenvalues on fixed modes (Lusch-type) worse than DMD and unstable (Code 91)
-%    - leading modes slow (|lambda| 0.94-0.995), top 3 carry 44% of the 20-step forecast; 8x faster than NN via closed form (Code 94)
+%    - projected version (the papers' choice) 0.466; learned eigenvalues on fixed modes (Lusch-type) worse than DMD and unstable under one-step training (Code 91; Lusch et al. used multi-step losses)
+%    - leading modes slow (|lambda| 0.94-0.995), top 3 carry 44% of the 20-step forecast; about 2x faster than the NN for all 20 steps (21 vs 48 ms), 6 ms if only step 20 is needed (Code 94)
 %    - features are not linear in the state; quadratics of the top 20 modes + energy explain a median 68% (Code 95); best single match is total energy (|corr| ~0.65), no single mode product dominates
 %    - limit: like the NN, relaxes to the mean flow over long runs
 %    - vs literature: constanteamores2024koopman, buzhardt2024koopmannode found the linear (matrix-power) version drifts/diverges and preferred re-lifting; boger2026revisiting found re-lifting usually better and fixed dictionaries as good as learned ones under matrix power
@@ -431,6 +431,9 @@ Global DMD & 0.469 & 0.756 & -- \\
 % Code 98: multi-step loss (holdout 0.867 vs 0.897) chosen; DMD-100 start also helps alone but not combined; constant no help; 5-state dictionary diverges under K^h
 % run 3: 0.425 (NN 0.441); run 4 (Code 99): 0.487 vs NN 0.498, 154/234 origins, ACC20 0.717 vs 0.706; worse at one step
 % run 5 (Code 100, final test, new independent run): 0.434 vs NN 0.445 (2.5%), 161/247 origins, 95% interval 1.9-3.5%; one-step Koopman ties NN (0.445); NN + refit still best operator forecaster (0.627)
+% Code 103 (fair baseline): the snapshot NN trained with the same 20-step loss TIES the multi-step Koopman model on all three runs:
+%   run 3 0.425 vs 0.425, run 4 0.485 vs 0.487, run 5 0.432 vs 0.434 (gain -0.1/-0.4/-0.4%, intervals include 0). The earlier gain came from the loss, not the linear structure.
+%   Same loss helps the NN by 3.6/2.6/2.8%. Both multi-step models are worse than the one-step NN at 1 step. Run 5 read a second time here (declared).
 
 \begin{table}[H]
 \centering
@@ -451,8 +454,24 @@ Multi-step + DMD-100 & 1.564 & 0.937 & 0.923 & 0.892 \\
 \label{tab:kol-improve}
 \end{table}
 
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\hline
+20-step field error $Q_{20}$ & Run 3 & Run 4 & Run 5 \\
+\hline
+Koopman (linear $K$), multi-step loss & 0.425 & 0.487 & 0.434 \\
+Snapshot NN ($d=5$), multi-step loss & 0.425 & 0.485 & 0.432 \\
+Snapshot NN ($d=5$), one-step loss & 0.441 & 0.498 & 0.445 \\
+Persistence & 0.511 & 0.571 & 0.514 \\
+\hline
+\end{tabular}
+\caption{Kolmogorov flow: the Koopman model and the snapshot NN trained with the same 20-step loss (Code 103). Differences between the first two rows are below 0.5\% on every run, with 95\% block-bootstrap intervals that include zero.}
+\label{tab:kol-fair}
+\end{table}
+
 \subsection{Koopman Spectrum, Modes, Features and Cost}
-% Codes 94-95: slow leading modes, energy-like quadratic features, 8x faster closed-form forecast
+% Codes 94-95: slow leading modes, energy-like quadratic features; about 2x faster than the NN for the full 20-step forecast, 8x if only step 20 is needed
 
 \begin{table}[H]
 \centering
@@ -502,11 +521,12 @@ Snapshot NN alone ($d=5$) & 0.441 & 0.498 & 223/234 & 0.445 & 239/247 \\
 Snapshot NN alone, DMD-100 subspace & 0.433 & 0.492 & 213/234 & -- & -- \\
 Koopman (EDMD-DL, linear $K$) & 0.440 & 0.499 & 218/234 & 0.445 & 237/247 \\
 Koopman (EDMD-DL, linear $K$, multi-step loss) & 0.425 & 0.487 & 223/234 & 0.434 & 240/247 \\
+Snapshot NN alone ($d=5$, multi-step loss) & 0.425 & 0.485 & 216/234 & 0.432 & 234/247 \\
 Persistence & 0.511 & 0.571 & -- & 0.514 & -- \\
 Measured future operators & 0.279 & 0.294 & 234/234 & 0.270 & 247/247 \\
 \hline
 \end{tabular}}
-\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored four times, each time with models fixed beforehand (Codes 74, 89, 93 and 99). Run 5 is a new independent run, generated after all models were fixed and read once (Code 100).}
+\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored five times, each time with models fixed beforehand (Codes 74, 89, 93, 99 and 103). Run 5 is a new independent run, generated after all models were fixed; it was read by Code 100 and a second time by Code 103 for the multi-step NN, which never saw it.}
 \label{tab:kol-summary}
 \end{table}
 
@@ -532,12 +552,23 @@ Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 & 0.190 & 0.699 \\
 \subsection{Why the Snapshot Route Works}
 \subsection{Learning the Coordinates, Not the Operator}
 \subsection{Linear Koopman Forecasts versus Re-lifting}
+\subsection{Where the Gain Comes From: Model or Loss?}
+% OUTLINE ONLY -- write in your own words.
+% - Koopman beat the one-step NN by 2-3.5% only after its loss changed to 20 steps (Codes 98-100)
+% - with the same 20-step loss the NN ties it on runs 3, 4 and 5 (Code 103, Table tab:kol-fair)
+% - so: a linear operator on 400 learned coordinates matches a nonlinear flow map; the training horizon, not the architecture, set the accuracy
+% - what Koopman adds at equal accuracy: spectrum, modes, eigenfunctions (slow ones linear over 20 steps, Code 101), about 2x cheaper forecasts
 \subsection{Predictability, Learnability and Data}
 \subsection{Limitations}
 % - Koopman B needs the five-seed ensemble to tie the NN; one seed is 4% worse (Code 92)
 % - learned dictionary has no constant observable (Boger et al. 2026 include one)
 % - Koopman and snapshot NN both relax to the mean flow in long runs: claims are short-term (20 steps)
-% - run 4 scored three times (Codes 74, 89, 93), models fixed each time
+% - run 4 scored five times (Codes 74, 89, 93, 99, 103), models fixed each time; run 5 scored twice (Codes 100, 103)
+% - run 3 informed about 25 design decisions: it is a development set, not an independent check
+% - accuracy: Koopman ties, not beats, a NN trained with the same 20-step loss (Code 103)
+% - tuning effort was uneven: the Koopman model had an improvement search (Code 98); the NN only searches over inputs (d, features) and kept one tanh layer of 256 units
+% - learned-eigenvalue result (Code 91) holds only for one-step training
+% - the error metric rewards damping; report ACC alongside (Koopman keeps slightly less energy at 20 steps, Code 101)
 % - Code 81 per-origin count printed with the wrong shape (pooled numbers correct, fixed afterwards); Code 91 long-run table counted overflowing runs as finite
 
 \section{Conclusion}

@@ -68,3 +68,8 @@ turbulent Kolmogorov flow, and the first comparison of it with a neural
 flow map, a fixed dictionary and re-lifting on held-out runs. Other linear
 latent-space and Koopman neural-operator models have been applied to 2D
 Kolmogorov flow (Cheng et al. 2025; Xiong et al. 2023)."
+
+## Update 2026-12-10 (Code 103)
+The comparison claim stands, but its result changed: with the same 20-step loss, the snapshot NN ties the
+linear Koopman model on runs 3-5. Claim accuracy parity ("matches"), not superiority. The "neural flow map"
+in the claim wording should be the multi-step-trained NN.
