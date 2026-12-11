@@ -66,7 +66,7 @@ for row = 1:2
 end
 title(tl,'Run 3: predicted versus true value of the most energetic POD coefficient','Color','k'); sv(f,out,'fig_parity');
 
-%% F4 flow fields: truth vs forecasts (streamwise velocity), one typical starting point
+%% F4 flow fields: truth vs forecasts (x-velocity u), one typical starting point
 [~,ord] = sort(oq(6,:)); j0 = ord(round(no/2)); o = origins(j0); Q = readQ(root,3,s3(o:o+H),dop); X0 = B3(:,o);
 Fk = fcs{6}(o); Fn = fcs{4}(o); f = nf([1500 900]); tl = tiledlayout(f,3,5,'TileSpacing','compact','Padding','compact');
 for c = 1:3
@@ -80,10 +80,10 @@ for c = 1:3
     end
 end
 cb = colorbar(nexttile(tl,3)); cb.Layout.Tile = 'east';
-title(tl,sprintf('Run 3, streamwise velocity, starting time %.0f (median-error start); rows: %.1f, %.0f and %.0f time units ahead',o*dt,hs*dt),'Color','k');
+title(tl,sprintf('Run 3, x-velocity u, starting time %.0f (median-error start); rows: %.1f, %.0f and %.0f time units ahead',o*dt,hs*dt),'Color','k');
 sv(f,out,'fig_flow_fields');
 
-%% F10 vorticity snapshots: truth vs forecasts, same start as F4 (dim 2 = streamwise x, dim 1 = z)
+%% F10 vorticity snapshots: truth vs forecasts, same start as F4 (dim 1 = x, dim 2 = z; shown with x horizontal)
 vort = @(U) vortField(U,dc.lx,dc.lz); f = nf([1500 900]); tl = tiledlayout(f,3,5,'TileSpacing','compact','Padding','compact');
 for c = 1:3
     h = hs(c); T = vort(reshape(Q(:,h+1),256,256,2)); K = vort(recon(Fk(:,h),bas)); N = vort(recon(Fn(:,h),bas)); cl = prctile(abs(T(:)),99.5);
@@ -164,9 +164,9 @@ Q = reshape(q,256,256,2); E2 = sum(abs(fft2(Q)).^2,3)/256^4; [kx,ky] = ndgrid([0
 E = accumarray(kr(:)+1,E2(:),[182 1])'; E = E(2:end); E(end+1) = 0; E = E(1:182);
 end
 function W = vortField(U,lx,lz)
-% spectral vorticity on the periodic grid; U(:,:,1) = u, U(:,:,2) = w; dim 2 = x (length lx), dim 1 = z (length lz)
-n = size(U,1); kx = 2*pi/lx*[0:n/2-1 -n/2:-1]; kz = 2*pi/lz*[0:n/2-1 -n/2:-1]';
-dudz = real(ifft(1i*kz.*fft(U(:,:,1),[],1),[],1)); dwdx = real(ifft(1i*kx.*fft(U(:,:,2),[],2),[],2)); W = dudz-dwdx;
+% spectral vorticity on the periodic grid; U(:,:,1) = u, U(:,:,2) = w; arrays are nx x nz (diablo_transform): dim 1 = x, dim 2 = z
+n1 = size(U,1); n2 = size(U,2); kx = 2*pi/lx*[0:n1/2-1 -n1/2:-1]'; kz = 2*pi/lz*[0:n2/2-1 -n2/2:-1];
+dudz = real(ifft(1i*kz.*fft(U(:,:,1),[],2),[],2)); dwdx = real(ifft(1i*kx.*fft(U(:,:,2),[],1),[],1)); W = dudz-dwdx;
 end
 function c = redblue()
 n = 128; a = linspace(0,1,n)'; c = [[a a ones(n,1)]; [ones(n,1) flipud(a) flipud(a)]];
