@@ -219,6 +219,10 @@ Each time step, the $(2,2)$ vorticity mode receives a random-phase addition: wit
 \beta=\operatorname{Re}\bigl(\widehat\omega_{2,2}\,\bar\rho\bigr),
 \]
 where $E_0=2.5$, so $|\widehat\omega_{2,2}|^2$ stays $2.5$ while its direction changes slightly. All Kolmogorov records use this forcing, which reproduces the original BIN files, and start from a numerical restart.
+% OUTLINE (data integrity, Code 113) -- optional sentence or appendix:
+% - 25 save pairs across runs 1-5: restarting the stored Fortran binary from save k for 100 steps lands within
+%   1e-4 to 1e-3 (relative vorticity) of save k+1, vs 0.17-0.35 for persistence and 1.0-1.8 for a random-phase field
+%   with the same spectrum. The data are solver output.
 
 \begin{figure}[H]
 \centering
