@@ -18,3 +18,11 @@ error. If the MATLAB port and the Fortran build differ (single-precision constan
 mismatch is expected; it is reported as is.
 
 **No model is trained or scored.** Run 5 raw fields are read for this check only (third read; no forecast scored).
+
+## Part B (registered 2026-12-11 after Part A, before running Part B)
+Part A's MATLAB port uses code0's deterministic forcing; the runs were written by the random-phase build
+(diablo_randphase, documented in diablo_matlab/README.md), so Part A cannot match exactly. Part B uses the
+binary that is stored in each run folder: for the same 25 pairs, copy save k to diablo.start, run 100 steps
+(same input file, N_TIME_STEPS = 100, SAVE_FLOW_INT = 100) in a scratch folder, compare vorticity with save k+1.
+The random-phase noise stream cannot be restarted at step k, so an exact match is not expected; the README
+reports about 3e-4 for this situation. Same pass rule as Part A (below 1% of persistence).
