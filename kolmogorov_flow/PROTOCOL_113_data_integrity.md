@@ -26,3 +26,31 @@ binary that is stored in each run folder: for the same 25 pairs, copy save k to 
 (same input file, N_TIME_STEPS = 100, SAVE_FLOW_INT = 100) in a scratch folder, compare vorticity with save k+1.
 The random-phase noise stream cannot be restarted at step k, so an exact match is not expected; the README
 reports about 3e-4 for this situation. Same pass rule as Part A (below 1% of persistence).
+
+## Outcome (2026-12-11)
+
+**Part A (MATLAB port, deterministic forcing):** stepped error 2e-4 to 2.6e-2 (median about 8e-3), persistence 0.17–0.35,
+fake same-spectrum field 1.0–1.8. Pre-registered rule (below 1% of persistence) passed for 3 of 25 pairs: **fails as written**.
+Cause: the port implements code0's rescaling forcing; the runs were written with random-phase forcing (documented in
+diablo_matlab/README.md, where the same port-vs-record gap of about 1e-2 per interval was found in Dec 2026).
+
+**Part B (the Fortran binary stored in each run folder):** stepped error 1.0e-4 to 1.0e-3 (median about 3e-4) on all
+25 pairs in runs 1–5, **25 of 25 pass**: 200–3,000 times smaller than persistence and 1,000–10,000 times smaller than a
+same-spectrum random field. The residual is the documented size for a restarted random-phase forcing stream (3e-4).
+
+**Conclusion:** every checked snapshot follows from the previous one under the Navier–Stokes solver that wrote it.
+The flow data are solver output, not generated numbers.
+
+## Every use of random numbers in the code (audit, 2026-12-11)
+| Use | Where | Role |
+|---|---|---|
+| Forcing phase in the solver | diablo_randphase (Fortran) | physics model: random-phase forcing of the (2,2) mode, described in the thesis |
+| Network initialisation and minibatch order | Codes 77, 90, 98, 103, 108 and earlier NN codes | standard training; fixed seeds, five-seed ensembles |
+| Random-feature dictionary | Codes 109, 110, 111, 112 | the method itself (random weights W, b), fixed seeds |
+| Block bootstrap of per-origin errors | Codes 100, 102, 103, 108, 109, 110 | confidence intervals only; resamples computed errors |
+| Synthetic sensor noise, ensemble members | Codes 104–107 (data assimilation) | twin experiment, labelled as such; future work only, not in thesis results |
+| Input-noise augmentation | Codes 64, 67 (early) | training regulariser; superseded models |
+| Test fields | diablo_verify.m; Code 113 control | solver unit test; fake-field control |
+| Toy-map initial points | koopman_toy_01 | worked example on a known map, labelled as such |
+No reported table value is drawn from a random generator; plotted values hard-coded in Code 111 (ablation bars, cost bars)
+are copies of protocol outcomes (Codes 87–110 and 94).
