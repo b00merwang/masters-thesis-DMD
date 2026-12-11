@@ -364,6 +364,47 @@ The Koopman models of Constante-Amores et al.\ \cite{constanteamores2024koopman}
 \draw[floop] (a5.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{$\hat{\tilde x}_{k+1}$ fed back to the NN} (a1.south);
 \end{tikzpicture}}
 \end{figure}
+
+\subsection{Random-Feature Forecaster}
+\label{sec:random-features}
+% OUTLINE (write in your own words; Codes 109, 110):
+% - same as KDL_oo, but the 200 learned coordinates g_theta are replaced by N = 5000 random ones that are never trained
+% - f(x) = sqrt(2/N) cos(W x + b), W entries ~ N(0, s^2/200) with s = 0.25, b ~ U(0, 2 pi); x standardised; W, b drawn once (seeds 1-5)
+% - K by ridge least squares on runs 1-2 (lambda = 1e-6 relative to mean diag); forecast by K^h, read the first 200 entries;
+%   average the five seeds. Type, scale, N and lambda chosen on the run-2 hold-out (Code 110). Prior use: degennaro2019scalable
+% - river picture (optional, for intuition): the state is the water you see; each random feature is a gauge that reads a random
+%   mix of it through a wave (cos); K says how all gauge readings move together over one step; the forecast pushes the readings
+%   forward and reads the water back off them. Nothing is learned except K.
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[flab,align=left] at (0,1.9) {Set-up\\ (once)};
+\node[fbox] (s1) at (9.4,1.9) {random $W\in\mathbb{R}^{5000\times200}$, $b$\\ (fixed seeds, never trained)};
+\node[flab,align=left] at (0,0) {Training\\ (gives $K$)};
+\node[fbox] (t1) at (5,0) {training pairs\\ $(\tilde x_k,\tilde x_{k+1})$, runs 1--2};
+\node[fbox] (t2) at (9.4,0) {features\\ $f=\sqrt{2/N}\cos(W\tilde x+b)$};
+\node[fbox] (t3) at (13.6,0) {$\Psi_X,\ \Psi_Y$ with columns\\ $\psi=[\tilde x;\,f]\in\mathbb{R}^{5200}$};
+\node[fbox] (t4) at (18.4,0) {ridge DMD fit\\ $K=\Psi_Y\Psi_X^{\top}(\Psi_X\Psi_X^{\top}+\lambda I)^{-1}$};
+\draw[->] (t1)--(t2); \draw[->] (t2)--(t3); \draw[->] (t3)--(t4); \draw[->] (s1)--(t2);
+\node[flab,align=left] at (0,-2.4) {Forecast\\ (linear)};
+\node[fbox] (f1) at (5,-2.4) {POD state now\\ $\tilde x_k\in\mathbb{R}^{200}$};
+\node[fbox] (f2) at (9.4,-2.4) {features\\ $\cos(W\tilde x_k+b)$, once};
+\node[fbox] (f3) at (13.6,-2.4) {$\psi_k=[\tilde x_k;\,f]$\\ $\in\mathbb{R}^{5200}$};
+\node[fbox] (f4) at (18.4,-2.4) {$\psi_{k+h}=K^h\psi_k$};
+\node[fbox] (f5) at (23,-2.4) {first 200 entries:\\ $\hat{\tilde x}_{k+h}$ (mean of 5 seeds)};
+\draw[->] (f1)--(f2); \draw[->] (f2)--(f3); \draw[->] (f3)--(f4); \draw[->] (f4)--(f5);
+\draw[floop] (t2)--node[right,font=\footnotesize]{same $W,b$}(f2);
+\draw[->] (t4)--node[right,font=\footnotesize]{$K$}(f4);
+\draw[floop] (f4.south east) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{repeat $K$} (f4.south west);
+% River picture (remove this row if you prefer a plain figure)
+\node[flab,align=left,text=black!60] at (0,-4.4) {River picture};
+\foreach \n/\t in {f1/{the water\\ you see now},f2/{5000 random gauges\\ read it},f3/{all readings\\ in one list},f4/{how the readings\\ move together},f5/{read the water back\\ off the gauges}}
+  \node[font=\footnotesize\itshape,text=black!60,align=center] at ([yshift=-20mm]\n) {\t};
+\end{tikzpicture}}
+\caption{Random-feature forecaster (Codes 109--110): ordinary DMD in 5,200 coordinates, of which 5,000 are random and never trained. Only $K$ is fitted.}
+\label{fig:rf-forecaster}
+\end{figure}
 \subsection{Training}
 
 The one-step snapshot NN is trained with L-BFGS \cite{liu1989lbfgs}; the Koopman models and the snapshot NN with the 20-step loss are trained with Adam \cite{kingma2015adam}.
