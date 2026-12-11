@@ -95,6 +95,23 @@ We impose shift equivariance through physics-informed DMD \cite{baddoo}.
 % EDMD (williams2015edmd), EDMD-DL (li2017edmddl), matrix-power vs re-lifted forecasts (constanteamores2024koopman, buzhardt2024koopmannode, boger2026revisiting)
 % Koopman-type models already applied to 2D Kolmogorov flow: cheng2025linearchaos (autoencoder + linear latent operators), xiong2023kno (Koopman neural operator); ours differs: state-inclusive EDMD-DL, least-squares K, matrix powers, POD-200
 % multi-step training for Koopman / one-step EDMD error accumulation: tan2026multistep, lusch2018deep
+% WORKED EXAMPLE (outline -- write in your own words; numbers from koopman_toy/README.md):
+% - map x1' = a x1, x2' = b x2 + c x1^2 (a = 0.9, b = 0.5, c = 1), after brunton2016invariant; nonlinear in x
+% - with psi = (x1, x2, x1^2): psi' = K psi exactly, K = [a 0 0; 0 b c; 0 0 a^2]; eigenvalues a, b, a^2
+% - eigenfunctions: phi_1 = x1 (a), phi_3 = x1^2 (a^2), phi_2 = x2 - c x1^2/(b - a^2) (b); check phi_2' = b phi_2 by hand
+% - forecast x(t+h) = sum_i lambda_i^h phi_i(x(t)) v_i  (same formula used for Kolmogorov in Section ...)
+% - data: plain DMD on x is biased (eigenvalues 0.900, 0.882; 15-step error 1.28);
+%   EDMD with the right dictionary recovers K to 1e-15; EDMD-DL learns g ~ -0.05 x1^2 + linear (R^2 0.9999 vs 0.9602 without x1^2),
+%   eigenvalues 0.507, 0.809, 0.900, forecast error 0.10
+% - point: here the learned observable is identifiable (x1^2), which is what makes reading K's spectrum meaningful;
+%   on Kolmogorov flow the learned features are only partly readable (energy-like, ~2/3 quadratic, Code 95)
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/koopman_toy_example.pdf}
+\caption{Worked example $x_1' = a x_1$, $x_2' = b x_2 + c x_1^2$ ($a=0.9$, $b=0.5$, $c=1$) \cite{brunton2016invariant}. Left: forecasts from $x_0=(0.9,-0.6)$. Middle: the learned observable minus its linear part against $x_1^2$. Right: eigenvalues of plain DMD, EDMD with $\psi=(x_1,x_2,x_1^2)$, and EDMD-DL, with the exact values $a$, $b$, $a^2$.}
+\label{fig:koopman-toy}
+\end{figure}
 
 \subsection{Other Operator and State Models}
 
