@@ -47,3 +47,11 @@ NN-ms vs one-step NN: 3.6%, 2.6%, 2.8%. Both multi-step models are worse than th
 **Primary decision (run 5): tie.** The earlier Koopman gain over the snapshot NN (Codes 98-100) is
 attributed to the 20-step training loss, not to the linear Koopman structure. With the same loss, the
 linear Koopman forecaster ties the nonlinear snapshot NN on all three runs.
+
+## Addendum (2026-12-10): origins beating persistence (from long_103_results.mat, per-origin errors; no new run)
+| | Run 3 | Run 4 | Run 5 |
+|---|---|---|---|
+| Koopman, multi-step loss | 225 / 235 | 223 / 234 | 240 / 247 |
+| Snapshot NN, multi-step loss | 221 / 235 | 216 / 234 | 234 / 247 |
+| Snapshot NN, one-step loss | 227 / 235 | 223 / 234 | 239 / 247 |
+Koopman and one-step NN counts agree with Codes 98, 99 and 100.
