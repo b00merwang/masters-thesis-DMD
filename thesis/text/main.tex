@@ -4,7 +4,6 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,graphicx,float}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
-\newcommand{\pend}{\textit{tbd}}   % run-5 values, filled in after Code 100
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,patterns}
 % Flowchart styles
 \tikzset{>={Stealth[length=2mm]},
@@ -232,7 +231,7 @@ where $E_0=2.5$, so $|\widehat\omega_{2,2}|^2$ stays $2.5$ while its direction c
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_data_and_pod.pdf}
-\caption{Kolmogorov flow, run 3. Top: vorticity $\partial u/\partial z-\partial w/\partial x$ at six times. Bottom: the actual field, its projection on the 200 POD modes, and the difference (small scales the POD discards).}
+\caption{Kolmogorov flow, run 3. Top: vorticity $\omega=w_x-u_z$ at six times. Bottom: the actual field, its projection on the 200 POD modes, and the difference (small scales the POD discards).}
 \label{fig:kol-data}
 \end{figure}
 
@@ -275,11 +274,18 @@ The roles of the Kolmogorov runs are shown below.
 \node[font=\small,anchor=west,align=left] at (10.9,-4) {simulated after all models were fixed};
 \end{tikzpicture}}
 \end{figure}
-% NOTE for Brandon: segment lengths are to scale (1 cm ~ 1,000 saves, save interval 0.2 time units). Runs start from
-% different states of one long Code 62 simulation; the first saves of each new run are discarded. Check the run-5 count
-% (5,251 generated, first 250 discarded) and whether run 2's training part is 8,755 saves in your own records.
+% Segment lengths are to scale (1 cm ~ 1,000 saves, save interval 0.2 time units). Counts checked against the data files
+% (2026-12-10): run 1 9,755; run 2 9,755 = 8,755 training + 1,000 hold-out; run 3 4,766; run 4 4,749; run 5 5,251 generated, first 250 discarded.
 
 \subsection{States and Window Operators}
+% OUTLINE (piDMD, where it is and is not used) -- write in your own words:
+% - piDMD (shift-equivariant, one block per z-wavenumber, Section 2.3) is used for every *window* operator A_k
+%   (Oakley's feedback/frozen DMD, snapshot NN + refit, measured future operators) and for the global DMD baseline (Code 87).
+% - The Koopman operator K and the random-feature operators are ordinary least-squares DMD in the lifted coordinates
+%   (K = Psi_Y Psi_X^+; ridge for N = 5000). No shift constraint: the learned/random features are not shift-equivariant,
+%   so the piDMD structure does not carry over to K.
+% - The constraint barely matters for a single global fit here: global piDMD 0.4692 vs unconstrained DMD on the state 0.4695
+%   (run 3, 20 steps; Codes 87, 90).
 \subsection{Forecasters}
 \label{sec:forecasters}
 
@@ -349,7 +355,7 @@ The Koopman models of Constante-Amores et al.\ \cite{constanteamores2024koopman}
 \end{figure}
 \subsection{Training}
 
-Networks are trained with L-BFGS \cite{liu1989lbfgs}.
+The one-step snapshot NN is trained with L-BFGS \cite{liu1989lbfgs}; the Koopman models and the snapshot NN with the 20-step loss are trained with Adam \cite{kingma2015adam}.
 
 
 \begin{figure}[H]
@@ -442,7 +448,7 @@ Run 3 & $Q_1$ & $Q_5$ & $Q_{10}$ & $Q_{20}$ & beats persistence \\
 \hline
 KDL$_{oo}$ (linear $K$) & 0.107 & 0.240 & 0.342 & 0.440 & 221/235 \\
 KDL$_{so}$ (re-lifted) & 0.107 & 0.240 & 0.348 & 0.466 & 191/235 \\
-Plain DMD on the state & 0.112 & 0.254 & 0.363 & 0.470 & 197/235 \\
+Plain DMD on the state (no shift constraint) & 0.112 & 0.254 & 0.363 & 0.470 & 197/235 \\
 Snapshot NN alone ($d=5$) & 0.097 & 0.232 & 0.340 & 0.441 & 227/235 \\
 Snapshot NN alone ($d=1$) & 0.112 & 0.255 & 0.365 & 0.472 & 202/235 \\
 Persistence & 0.105 & 0.271 & 0.388 & 0.511 & -- \\
@@ -535,6 +541,7 @@ Persistence & 0.511 & 0.651 & 0.721 & 1.001 \\
 
 \begin{table}[H]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccc}
 \hline
 Run 3 & $Q_{20}$ & anomaly correlation & closure residual (observables) \\
@@ -543,15 +550,15 @@ Learned dictionary, five-seed ensemble & 0.440 & 0.779 & -- \\
 Learned dictionary, one seed & 0.459 & 0.765 & 0.003--0.022 \\
 Fixed quadratic dictionary (391 terms) & 0.465 & 0.750 & 0.139 \\
 Fixed quadratic, re-lifted & diverges & -- & -- \\
-Global DMD & 0.469 & 0.756 & -- \\
+Global DMD (piDMD) & 0.469 & 0.756 & -- \\
 \hline
 Random features, $N=200$, five seeds & 0.460 & -- & -- \\
 Random features, $N=1000$, five seeds & 0.437 & -- & -- \\
 Random features, $N=2000$, five seeds & 0.428 & -- & -- \\
 Random features, $N=5000$, ridge, five seeds & 0.415 & -- & -- \\
 \hline
-\end{tabular}
-\caption{Kolmogorov flow, run 3: learned, fixed and random EDMD dictionaries, matrix-power forecasts, $K$ by one-step least squares (Codes 96 and 109). Learned and random dictionaries keep the 200 POD coordinates and add $N$ (learned: 200) nonlinear features.}
+\end{tabular}}
+\caption{Kolmogorov flow, run 3: learned, fixed and random EDMD dictionaries, matrix-power forecasts, $K$ by one-step least squares (Codes 96 and 109; ridge-regularized for $N=5000$, Code 110). Learned and random dictionaries keep the 200 POD coordinates and add $N$ (learned: 200) nonlinear features.}
 \label{tab:kol-dictionary}
 \end{table}
 
@@ -607,7 +614,8 @@ Persistence & 0.511 & 0.571 & 0.514 \\
 \end{table}
 
 \subsection{Koopman Spectrum, Modes, Features and Cost}
-% Codes 94-95: slow leading modes, energy-like quadratic features; about 2x faster than the NN for the full 20-step forecast, 8x if only step 20 is needed
+% Codes 94-95: slow leading modes, energy-like quadratic features; about 2x faster than the NN for the full 20-step forecast (21 vs 48 ms),
+%   8x if only step 20 is needed (5.9 ms via K^20, vs 48 ms because the NN must still step 20 times)
 
 \begin{table}[H]
 \centering
@@ -670,7 +678,7 @@ Persistence & 0.511 & 0.571 & -- & 0.514 & -- \\
 Measured future operators & 0.279 & 0.294 & 234/234 & 0.270 & 247/247 \\
 \hline
 \end{tabular}}
-\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored five times, each time with models fixed beforehand (Codes 74, 89, 93, 99 and 103). Run 5 is a new independent run, generated after all models were fixed; it was read by Code 100 and a second time by Code 103 for the multi-step NN, which never saw it.}
+\caption{Kolmogorov flow, rank 200, long independent runs. 20-step ($4$ time units) field error $Q_{20}$. Both operator-output NNs kept their untrained checkpoints and equal frozen DMD (Codes 75--76). Run 4 was scored seven times, each time with models fixed beforehand (Codes 74, 89, 93, 99, 103, 109 and 110). Run 5 is a new independent run, generated after all models were fixed; it was read by Code 100 and a second time by Code 103 for the multi-step NN, which never saw it.}
 \label{tab:kol-summary}
 \end{table}
 
@@ -709,7 +717,8 @@ Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 & 0.190 & 0.699 \\
 % - Koopman B needs the five-seed ensemble to tie the NN; one seed is 4% worse (Code 92)
 % - learned dictionary has no constant observable (Boger et al. 2026 include one)
 % - Koopman and snapshot NN both relax to the mean flow in long runs: claims are short-term (20 steps)
-% - run 4 scored five times (Codes 74, 89, 93, 99, 103), models fixed each time; run 5 scored twice (Codes 100, 103)
+% - run 4 scored seven times (Codes 74, 89, 93, 99, 103, 109, 110), models fixed each time, and used for the exploratory
+%   data-assimilation runs (Codes 104-106); run 5 scored twice (Codes 100, 103)
 % - run 3 informed about 25 design decisions: it is a development set, not an independent check
 % - accuracy: Koopman ties, not beats, a NN trained with the same 20-step loss (Code 103)
 % - tuning effort: the Koopman model had an improvement search (Code 98); a capacity search for the NN (Code 108: wider 512, deeper 2x256, 3x256 GELU) found no better architecture, so the 1x256 NN stands

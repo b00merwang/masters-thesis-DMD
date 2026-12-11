@@ -41,7 +41,7 @@ tl = tiledlayout(f,2,3,'TileSpacing','compact','Padding','compact'); ax = gobjec
 for p = 1:6
     ax(p) = nexttile(tl); im(p) = imagesc(ax(p),zeros(256)); axis(ax(p),'image','off'); set(ax(p),'YDir','normal'); clim(ax(p),[-cl cl]); colormap(ax(p),redblue());
 end
-cb = colorbar(ax(3)); cb.Layout.Tile = 'east'; cb.Label.String = 'vorticity'; cb.Color = 'k';
+cb = colorbar(ax(3)); cb.Layout.Tile = 'east'; cb.Label.String = 'vorticity \omega'; cb.Color = 'k';
 for h = 0:H
     for p = 1:6
         if p == 1, W = vort(reshape(Q(:,h+1),256,256,2));
@@ -86,7 +86,7 @@ end
 function W = vortField(U,lx,lz)
 % spectral vorticity on the periodic grid; U(:,:,1) = u, U(:,:,2) = w; arrays are nx x nz (diablo_transform): dim 1 = x, dim 2 = z
 n1 = size(U,1); n2 = size(U,2); kx = 2*pi/lx*[0:n1/2-1 -n1/2:-1]'; kz = 2*pi/lz*[0:n2/2-1 -n2/2:-1];
-dudz = real(ifft(1i*kz.*fft(U(:,:,1),[],2),[],2)); dwdx = real(ifft(1i*kx.*fft(U(:,:,2),[],1),[],1)); W = dudz-dwdx;
+dudz = real(ifft(1i*kz.*fft(U(:,:,1),[],2),[],2)); dwdx = real(ifft(1i*kx.*fft(U(:,:,2),[],1),[],1)); W = dwdx-dudz;   % omega = w_x - u_z, as defined in the thesis (fixed 2026-12-10; was u_z - w_x)
 end
 function c = redblue()
 n = 128; a = linspace(0,1,n)'; c = [[a a ones(n,1)]; [ones(n,1) flipud(a) flipud(a)]];
