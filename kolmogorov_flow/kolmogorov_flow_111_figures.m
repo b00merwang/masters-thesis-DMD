@@ -109,12 +109,13 @@ for p = 1:3
 end
 title(tl,'Kolmogorov flow, run 3: vorticity over time (top) and what the rank-200 POD keeps (bottom)','Color','k'); sv(f,out,'fig_data_and_pod');
 
-%% F5 kinetic-energy spectrum at 20 steps
-f = nf([820 560]); ax = gca; hold(ax,'on'); k = 1:size(SP,2); Sm = mean(SP,3);
-lab = ["actual field","truth projected on 200 POD modes","Koopman, 4 time units ahead","NN, 4 time units ahead"]; sc = [0 0 0; 0.5 0.5 0.5; cols(6,:); cols(4,:)]; ss = {'-','--','-','-'};
-for i = 1:4, loglog(ax,k,Sm(i,:),ss{i},'Color',sc(i,:),'LineWidth',2); end
-set(ax,'XScale','log','YScale','log'); xlabel(ax,'radial wavenumber (grid index)'); ylabel(ax,'kinetic energy');
-legend(ax,lab,'Location','southwest','Color','w','TextColor','k'); title(ax,'Run 3: energy spectrum (average of starting points)','FontWeight','normal','Color','k'); sv(f,out,'fig_energy_spectrum');
+%% F5 kinetic-energy spectrum at 20 steps (replotted 2026-12-10: wavenumbers up to the 2/3 dealiasing limit, 85)
+f = nf([820 560]); ax = gca; hold(ax,'on'); kmax = 85; k = 1:kmax; Sm = mean(SP,3);
+lab = ["actual field","truth projected on 200 POD modes","Koopman (20-step loss), 4 time units ahead","NN (20-step loss), 4 time units ahead"]; sc = [0 0 0; 0.5 0.5 0.5; cols(6,:); cols(4,:)]; ss = {'-','--','-','-'};
+for i = 1:4, plot(ax,k,Sm(i,k),ss{i},'Color',sc(i,:),'LineWidth',2); end
+set(ax,'XScale','log','YScale','log'); xlim(ax,[1 kmax]); ylim(ax,[min(Sm(:,k),[],'all')/3 2*max(Sm(:,k),[],'all')]);
+xlabel(ax,'radial wavenumber (grid index, up to the 2/3 dealiasing limit)'); ylabel(ax,'kinetic energy');
+legend(ax,lab,'Location','southwest','Color','w','TextColor','k'); title(ax,'Run 3: energy spectrum, average over 40 starting points','FontWeight','normal','Color','k'); sv(f,out,'fig_energy_spectrum');
 
 %% F6 error along the run
 f = nf([1100 420]); ax = gca; hold(ax,'on');
@@ -136,9 +137,9 @@ end
 fprintf('Code 98 (Koopman, 20-step loss) did not save training curves; not plotted.\n');
 
 %% F8 which parts matter (run 3, 20-step score; numbers from Codes 87-110 protocols)
-vals = [0.470 0.465 0.466 0.460 0.437 0.428 0.440 0.425 0.441 0.425];
-lbl = ["Plain DMD","Quadratic dictionary","Learned, re-lifted","Random, 200","Random, 1,000","Random, 2,000","Learned, one-step","Learned, 20-step","NN, one-step","NN, 20-step"];
-f = nf([1000 520]); ax = gca; b = barh(ax,vals,'FaceColor','flat'); b.CData = repmat([0.6 0.6 0.6],numel(vals),1); b.CData([7 8],:) = repmat(cols(6,:),2,1); b.CData([4 5 6],:) = repmat(cols(7,:),3,1); b.CData([9 10],:) = repmat(cols(4,:),2,1);
+vals = [0.470 0.465 0.466 0.460 0.437 0.428 0.415 0.440 0.425 0.441 0.425];   % 5,000 random (ridge) from Code 110
+lbl = ["Plain DMD","Quadratic dictionary","Learned, re-lifted","Random, 200","Random, 1,000","Random, 2,000","Random, 5,000 (ridge)","Learned, one-step","Learned, 20-step","NN, one-step","NN, 20-step"];
+f = nf([1000 520]); ax = gca; b = barh(ax,vals,'FaceColor','flat'); b.CData = repmat([0.6 0.6 0.6],numel(vals),1); b.CData([8 9],:) = repmat(cols(6,:),2,1); b.CData(4:7,:) = repmat(cols(7,:),4,1); b.CData([10 11],:) = repmat(cols(4,:),2,1);
 set(ax,'YTick',1:numel(vals),'YTickLabel',lbl); xlim(ax,[0.40 0.48]); xlabel(ax,'20-step error, run 3 (lower is better)'); title(ax,'Which parts matter?','FontWeight','normal','Color','k');
 for i = 1:numel(vals), text(ax,vals(i)+0.001,i,sprintf('%.3f',vals(i)),'VerticalAlignment','middle','Color','k'); end
 sv(f,out,'fig_ablation');

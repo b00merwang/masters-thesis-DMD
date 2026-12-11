@@ -228,6 +228,14 @@ where $E_0=2.5$, so $|\widehat\omega_{2,2}|^2$ stays $2.5$ while its direction c
 \label{fig:pp-kolmogorov}
 \end{figure}
 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_data_and_pod.pdf}
+\caption{Kolmogorov flow, run 3. Top: vorticity $\partial u/\partial z-\partial w/\partial x$ at six times. Bottom: the actual field, its projection on the 200 POD modes, and the difference (small scales the POD discards).}
+\label{fig:kol-data}
+\end{figure}
+
 \subsection{Flow Details}
 
 The synthetic examples use $\Delta t=0.02$ and $10\times10$ grids, omitting the repeated endpoint on periodic domains.
@@ -343,6 +351,14 @@ The Koopman models of Constante-Amores et al.\ \cite{constanteamores2024koopman}
 
 Networks are trained with L-BFGS \cite{liu1989lbfgs}.
 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig_training_nn.pdf}
+\caption{Training loss of the snapshot NN with the 20-step loss (Code 103), five seeds (thin) and their mean (thick).}
+\label{fig:kol-training}
+\end{figure}
+
 \subsection{Forecast Loop, Baselines and Errors}
 
 Frozen DMD keeps the last fitted operator fixed over the forecast,
@@ -436,6 +452,28 @@ Persistence & 0.105 & 0.271 & 0.388 & 0.511 & -- \\
 \label{tab:kol-edmddl}
 \end{table}
 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_error_vs_time.pdf}
+\caption{Kolmogorov flow, run 3: relative error against the actual field at each forecast time, averaged over 235 starting points (Code 111).}
+\label{fig:kol-error-time}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_error_distribution.pdf}
+\caption{Run 3: distribution of the 20-step error over the 235 starting points (box: middle 50\%, whiskers: 5--95\%).}
+\label{fig:kol-error-dist}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_error_along_run.pdf}
+\caption{Run 3: 20-step error at each starting point along the run.}
+\label{fig:kol-error-run}
+\end{figure}
+
 \subsection{Tracking or Damping?}
 % Code 92: anomaly correlation, amplitude, damped persistence, single seeds, long runs
 
@@ -456,13 +494,44 @@ Persistence & 0.511 & 0.651 & 0.721 & 1.001 \\
 \label{tab:kol-damping}
 \end{table}
 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_vorticity_fields.pdf}
+\caption{Run 3, vorticity: truth, Koopman and NN forecasts (both with the 20-step loss) and their absolute errors, 0.2, 2 and 4 time units after a typical (median-error) starting point.}
+\label{fig:kol-vorticity}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_flow_fields.pdf}
+\caption{As Figure~\ref{fig:kol-vorticity}, for the velocity component $u$.}
+\label{fig:kol-velocity}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_parity.pdf}
+\caption{Run 3: predicted versus true value of the most energetic POD coefficient at steps 1, 10 and 20.}
+\label{fig:kol-parity}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig_energy_spectrum.pdf}
+\caption{Run 3: kinetic-energy spectrum of the actual field, of its projection on the 200 POD modes, and of the 4-time-unit forecasts, averaged over 40 starting points.}
+\label{fig:kol-spectrum}
+\end{figure}
+
 \subsection{Learned, Fixed and Random Dictionaries}
 % Code 96: fixed quadratic EDMD 0.465 vs learned 0.459 (one seed) / 0.440 (ensemble); closure residuals
 % Code 109: random untrained features (tanh / random Fourier), K by one-step DMD least squares, five seeds:
 %   N = 200: 0.460 (4.5% worse than learned 200); N = 1000: 0.437 (0.8% better); N = 2000: 0.428 (2.8% better, run 4 2.6%)
 %   -> a rich nonlinear dictionary is what matters; learning makes it compact (200 learned ~ 1000 random), not more accurate
 %   -> 2000 random features (no network training) land level with the learned 20-step model (0.428 vs 0.425; run 4 0.486 vs 0.487)
-% Code 110 (running): larger N, smaller scales, ridge-regularised K; fill in when done
+% Code 110: ridge-regularised K, larger N: N = 5000 random Fourier features (scale 0.25) give 0.415 (run 3) / 0.474 (run 4),
+%   2.5% better than the learned 20-step Koopman model and 2.2-2.4% better than the 20-step NN (intervals exclude 0; not the pre-registered
+%   primary comparison). N = 8000 failed numerically (K stored in single precision, non-finite forecasts at a few starts); not interpretable.
 
 \begin{table}[H]
 \centering
@@ -479,11 +548,20 @@ Global DMD & 0.469 & 0.756 & -- \\
 Random features, $N=200$, five seeds & 0.460 & -- & -- \\
 Random features, $N=1000$, five seeds & 0.437 & -- & -- \\
 Random features, $N=2000$, five seeds & 0.428 & -- & -- \\
+Random features, $N=5000$, ridge, five seeds & 0.415 & -- & -- \\
 \hline
 \end{tabular}
 \caption{Kolmogorov flow, run 3: learned, fixed and random EDMD dictionaries, matrix-power forecasts, $K$ by one-step least squares (Codes 96 and 109). Learned and random dictionaries keep the 200 POD coordinates and add $N$ (learned: 200) nonlinear features.}
 \label{tab:kol-dictionary}
 \end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_ablation.pdf}
+\caption{Run 3, 20-step error of DMD on different coordinates (Codes 87--110), with the snapshot NNs for reference.}
+\label{fig:kol-ablation}
+\end{figure}
 
 \subsection{Improving the Koopman Model}
 % Code 98: multi-step loss (holdout 0.867 vs 0.897) chosen; DMD-100 start also helps alone but not combined; constant no help; 5-state dictionary diverges under K^h
@@ -555,6 +633,14 @@ Snapshot NN alone ($d=5$) & 48 \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/koopman_modes_top3.pdf}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig_cost.pdf}
+\caption{Forecast cost per starting point (Code 94, MacBook Air).}
+\label{fig:kol-cost}
 \end{figure}
 
 \subsection{Summary of Forecasters}
