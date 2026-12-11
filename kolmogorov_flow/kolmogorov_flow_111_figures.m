@@ -83,6 +83,32 @@ cb = colorbar(nexttile(tl,3)); cb.Layout.Tile = 'east';
 title(tl,sprintf('Run 3, streamwise velocity, starting time %.0f (median-error start); rows: %.1f, %.0f and %.0f time units ahead',o*dt,hs*dt),'Color','k');
 sv(f,out,'fig_flow_fields');
 
+%% F10 vorticity snapshots: truth vs forecasts, same start as F4 (dim 2 = streamwise x, dim 1 = z)
+vort = @(U) vortField(U,dc.lx,dc.lz); f = nf([1500 900]); tl = tiledlayout(f,3,5,'TileSpacing','compact','Padding','compact');
+for c = 1:3
+    h = hs(c); T = vort(reshape(Q(:,h+1),256,256,2)); K = vort(recon(Fk(:,h),bas)); N = vort(recon(Fn(:,h),bas)); cl = prctile(abs(T(:)),99.5);
+    panels = {T,K,N,abs(K-T),abs(N-T)}; ttl = {sprintf('truth, t + %.1f',h*dt),'Koopman (20-step loss)','NN (20-step loss)','|Koopman - truth|','|NN - truth|'};
+    for p = 1:5
+        ax = nexttile(tl); imagesc(ax,panels{p}'); axis(ax,'image','off'); set(ax,'YDir','normal');
+        if p <= 3, clim(ax,[-cl cl]); colormap(ax,redblue()); else, clim(ax,[0 cl]); colormap(ax,flipud(gray)); end
+        title(ax,ttl{p},'FontWeight','normal','Color','k');
+    end
+end
+title(tl,sprintf('Run 3, vorticity \\partial u/\\partial z - \\partial w/\\partial x, starting time %.0f; rows: %.1f, %.0f and %.0f time units ahead',o*dt,hs*dt),'Color','k');
+sv(f,out,'fig_vorticity_fields');
+
+%% F11 the data: true vorticity at six times of run 3, and what 200 POD modes keep
+tt = round(linspace(1,size(B3,2),6)); Qg = readQ(root,3,s3(tt),dop); f = nf([1500 560]); tl = tiledlayout(f,2,6,'TileSpacing','compact','Padding','compact');
+cl = prctile(abs(vort(reshape(Qg(:,1),256,256,2))),99.5,'all');
+for i = 1:6, ax = nexttile(tl); imagesc(ax,vort(reshape(Qg(:,i),256,256,2))'); axis(ax,'image','off'); set(ax,'YDir','normal'); clim(ax,[-cl cl]); colormap(ax,redblue()); title(ax,sprintf('t = %.0f',tt(i)*dt),'FontWeight','normal','Color','k'); end
+T = vort(reshape(Qg(:,3),256,256,2)); P = vort(recon(B3(:,tt(3)),bas));
+for p = 1:3
+    ax = nexttile(tl,[1 2]); M = {T,P,abs(P-T)}; imagesc(ax,M{p}'); axis(ax,'image','off'); set(ax,'YDir','normal');
+    if p < 3, clim(ax,[-cl cl]); colormap(ax,redblue()); else, clim(ax,[0 cl]); colormap(ax,flipud(gray)); end
+    lbls = ["actual field","200 POD modes","difference (lost small scales)"]; title(ax,lbls(p)+sprintf(' (t = %.0f)',tt(3)*dt),'FontWeight','normal','Color','k');
+end
+title(tl,'Kolmogorov flow, run 3: vorticity over time (top) and what the rank-200 POD keeps (bottom)','Color','k'); sv(f,out,'fig_data_and_pod');
+
 %% F5 kinetic-energy spectrum at 20 steps
 f = nf([820 560]); ax = gca; hold(ax,'on'); k = 1:size(SP,2); Sm = mean(SP,3);
 lab = ["actual field","truth projected on 200 POD modes","Koopman, 4 time units ahead","NN, 4 time units ahead"]; sc = [0 0 0; 0.5 0.5 0.5; cols(6,:); cols(4,:)]; ss = {'-','--','-','-'};
@@ -136,6 +162,11 @@ end
 function E = radSpec(q)
 Q = reshape(q,256,256,2); E2 = sum(abs(fft2(Q)).^2,3)/256^4; [kx,ky] = ndgrid([0:127 -128:-1]); kr = round(sqrt(kx.^2+ky.^2));
 E = accumarray(kr(:)+1,E2(:),[182 1])'; E = E(2:end); E(end+1) = 0; E = E(1:182);
+end
+function W = vortField(U,lx,lz)
+% spectral vorticity on the periodic grid; U(:,:,1) = u, U(:,:,2) = w; dim 2 = x (length lx), dim 1 = z (length lz)
+n = size(U,1); kx = 2*pi/lx*[0:n/2-1 -n/2:-1]; kz = 2*pi/lz*[0:n/2-1 -n/2:-1]';
+dudz = real(ifft(1i*kz.*fft(U(:,:,1),[],1),[],1)); dwdx = real(ifft(1i*kx.*fft(U(:,:,2),[],2),[],2)); W = dudz-dwdx;
 end
 function c = redblue()
 n = 128; a = linspace(0,1,n)'; c = [[a a ones(n,1)]; [ones(n,1) flipud(a) flipud(a)]];
