@@ -15,3 +15,7 @@ wavenumber (piDMD in lifted coordinates), tested on 2D turbulent Kolmogorov flow
 
 Conclusion: the ingredients exist separately; the combination and the controlled test on 2D turbulence appear new.
 Claim to make: "to our knowledge", with these citations. Not claimed: equivariant EDMD itself (Harder et al.), slicing.
+
+## Outcome (Code 114)
+Negative: the flow's forcing pins the (2,2) mode's phase (std 0.14 rad), so z-translation symmetry does not hold.
+Equivariant random features were 7-10% worse than plain random features on runs 3, 4, 6, 7. See PROTOCOL_114.

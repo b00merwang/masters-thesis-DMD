@@ -36,3 +36,46 @@ first 250 saves discarded; about 38 origins, pooled). Run 5 not used.
 - otherwise "tie".
 Reported without rules: all sizes, comparisons with the learned Koopman model and NN, the ablation, runs 6+7,
 operator size (parameters).
+
+## Outcome (2026-12-11, run once)
+
+Holdout selection (run-2 hold-out ratio; Code 110 for comparison: random N = 5000 0.8716, N = 8000 0.8675):
+N = 1000 0.9071 (tanh, 0.5, eps 0.1, ridge 1e-2); 2000 0.9021 (same); 5000 0.8942 (fourier, 0.5, eps 0.3, 1e-4);
+10000 0.8776 (tanh, 0.1, eps 0.3, 1e-6); 20000 0.8625 (fourier, 0.25, eps 0.3, 1e-6). All final models stable (max |eig| <= 0.999999).
+
+| 20-step standard_Q | Run 3 | Run 4 | Run 6 | Run 7 |
+|---|---|---|---|---|
+| Learned dictionary, 20-step loss (Code 98) | 0.4250 | 0.4866 | 0.3926 | 0.4848 |
+| Snapshot NN, 20-step loss (Code 103) | 0.4246 | 0.4846 | 0.3921 | 0.4903 |
+| Random features N = 5000 (Code 110 setting, double) | **0.4145** | **0.4741** | **0.3813** | 0.4855 |
+| Equivariant features N = 5000, unconstrained K (ablation) | 0.4359 | 0.4937 | 0.4033 | 0.4991 |
+| Equivariant, block-diagonal K, N = 1000 | 0.4571 | 0.5117 | 0.4252 | 0.5238 |
+| N = 2000 | 0.4519 | 0.5058 | 0.4218 | 0.5195 |
+| N = 5000 | 0.4523 | 0.5058 | 0.4197 | 0.5196 |
+| N = 10000 | 0.4570 | 0.5023 | 0.4291 | 0.5202 |
+| N = 20000 | 0.4518 | 0.4917 | 0.4234 | 0.5149 |
+| Persistence | 0.5106 | 0.5712 | 0.4755 | 0.5886 |
+
+Equivariant N = 5000 vs random N = 5000: +9.0% [+7.7, +10.2] (run 3), +6.9% [+5.7, +8.2] (run 4);
+runs 6+7 pooled (37 origins) +9.9% [+7.3, +13.6]. Vs learned Koopman +6.4% / +4.1%; vs NN +6.2% / +4.2%.
+Block-diagonal vs unconstrained K (same features): +3.6% [+2.5, +4.6] (run 3), +2.3% [+0.8, +3.8] (run 4).
+Operator size at N = 5000: 1.9 million real parameters (block-diagonal) vs 27 million (unconstrained).
+
+**Decision (pre-registered, runs 3 and 4): "random features (N = 5000) beat equivariant features (N = 5000)".**
+The idea failed: worse on every run, at every size, and both parts (the invariant features and the block constraint) hurt.
+
+## Post-hoc diagnosis (not part of the rule)
+The block constraint should cost nothing if the flow were z-shift symmetric; it cost 2-4% on four independent runs.
+Reading the forcing (diablo_matlab/original_fortran/periodic.f, random-phase line used by diablo_randphase):
+omega_22 <- omega_22 + alpha * rho, rho = exp(i theta), theta uniform on (-pi/50, pi/50). The kick points along an
+almost fixed direction (near the real axis), so it pins the phase of the forced (2,2) mode. Measured over 150 saves per run:
+phase mean -0.002 / 0.004 / 0.015 rad, std 0.142 / 0.136 / 0.162 rad, range within +-0.43 rad (runs 1, 3, 6); |omega_22|^2 = 2.500.
+So the forcing sits at a fixed place, as in classic Kolmogorov flow: the flow is NOT symmetric under z-shifts (only under a
+half-domain shift, and under diagonal x-z shifts that the POD-in-x basis cannot express). The design assumed a symmetry the
+data do not have. Consequences: (1) Code 114's negative result is explained; (2) piDMD's shift-equivariance (window and global
+DMD) is an approximation for this flow -- harmless for the linear fit (global piDMD 0.4692 vs unconstrained 0.4695, Codes 87, 90)
+but harmful once nonlinear features can exploit the fixed forcing position.
+
+## By-product: fresh confirmation of Code 110 on runs 6+7 (never read before; post hoc, descriptive)
+Random features N = 5000 vs learned 20-step Koopman: -2.0% [-3.1, -0.3]; vs 20-step NN: -2.5% [-4.2, -0.5];
+learned Koopman vs NN: -0.6% [-2.3, +0.9] (tie). Same direction and size as runs 3 and 4.
