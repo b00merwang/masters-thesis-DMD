@@ -410,8 +410,13 @@ Persistence & 0.511 & 0.651 & 0.721 & 1.001 \\
 \label{tab:kol-damping}
 \end{table}
 
-\subsection{Learned versus Fixed Dictionaries}
+\subsection{Learned, Fixed and Random Dictionaries}
 % Code 96: fixed quadratic EDMD 0.465 vs learned 0.459 (one seed) / 0.440 (ensemble); closure residuals
+% Code 109: random untrained features (tanh / random Fourier), K by one-step DMD least squares, five seeds:
+%   N = 200: 0.460 (4.5% worse than learned 200); N = 1000: 0.437 (0.8% better); N = 2000: 0.428 (2.8% better, run 4 2.6%)
+%   -> a rich nonlinear dictionary is what matters; learning makes it compact (200 learned ~ 1000 random), not more accurate
+%   -> 2000 random features (no network training) land level with the learned 20-step model (0.428 vs 0.425; run 4 0.486 vs 0.487)
+% Code 110 (running): larger N, smaller scales, ridge-regularised K; fill in when done
 
 \begin{table}[H]
 \centering
@@ -425,8 +430,12 @@ Fixed quadratic dictionary (391 terms) & 0.465 & 0.750 & 0.139 \\
 Fixed quadratic, re-lifted & diverges & -- & -- \\
 Global DMD & 0.469 & 0.756 & -- \\
 \hline
+Random features, $N=200$, five seeds & 0.460 & -- & -- \\
+Random features, $N=1000$, five seeds & 0.437 & -- & -- \\
+Random features, $N=2000$, five seeds & 0.428 & -- & -- \\
+\hline
 \end{tabular}
-\caption{Kolmogorov flow, run 3: learned versus fixed EDMD dictionaries, matrix-power forecasts (Code 96).}
+\caption{Kolmogorov flow, run 3: learned, fixed and random EDMD dictionaries, matrix-power forecasts, $K$ by one-step least squares (Codes 96 and 109). Learned and random dictionaries keep the 200 POD coordinates and add $N$ (learned: 200) nonlinear features.}
 \label{tab:kol-dictionary}
 \end{table}
 
@@ -554,6 +563,8 @@ Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 & 0.190 & 0.699 \\
 \subsection{Why Operator-Output Forecasts Fail}
 \subsection{Why the Snapshot Route Works}
 \subsection{Learning the Coordinates, Not the Operator}
+% - outline addition (Code 109): it is the nonlinear coordinates, not their learning, that make DMD work; learning buys compactness
+%   (200 learned ~ 1000 random); with 2000 random features, pure DMD with no network training matches the best learned model
 \subsection{Linear Koopman Forecasts versus Re-lifting}
 \subsection{Where the Gain Comes From: Model or Loss?}
 % OUTLINE ONLY -- write in your own words.
@@ -569,7 +580,7 @@ Frozen DMD & 0.187 & 0.688 & 0.191 & 0.698 & 0.190 & 0.699 \\
 % - run 4 scored five times (Codes 74, 89, 93, 99, 103), models fixed each time; run 5 scored twice (Codes 100, 103)
 % - run 3 informed about 25 design decisions: it is a development set, not an independent check
 % - accuracy: Koopman ties, not beats, a NN trained with the same 20-step loss (Code 103)
-% - tuning effort was uneven: the Koopman model had an improvement search (Code 98); the NN only searches over inputs (d, features) and kept one tanh layer of 256 units
+% - tuning effort: the Koopman model had an improvement search (Code 98); a capacity search for the NN (Code 108: wider 512, deeper 2x256, 3x256 GELU) found no better architecture, so the 1x256 NN stands
 % - learned-eigenvalue result (Code 91) holds only for one-step training
 % - the error metric rewards damping; report ACC alongside (Koopman keeps slightly less energy at 20 steps, Code 101)
 % - Code 81 per-origin count printed with the wrong shape (pooled numbers correct, fixed afterwards); Code 91 long-run table counted overflowing runs as finite
