@@ -19,3 +19,17 @@ Registered 2026-12-10, before running.
 **Output.** drive_mirror/long_112/flow_forecasts_run3.mp4 (10 frames per second) and a still of the last scored frame (step 20).
 
 **Checks.** All forecasts finite at all 60 steps (otherwise the panel is labelled "non-finite" and this is reported). The step-20 errors should agree with Code 111's per-start values for this start (Koopman and NN).
+
+## Outcome (2026-12-10)
+
+- Start: index 2011 (time 402.2), as registered. Random-feature fits (double precision) took 49 s.
+- All five forecasts finite at all 60 steps.
+- Check against Code 111 (20-step score at this start): Koopman 0.3855 vs 0.3855, NN 0.3860 vs 0.3860 — exact match.
+- Relative error against the actual field at steps 1 / 10 / 20 / 40 / 60:
+  - truth on 200 POD modes: 0.06 / 0.06 / 0.06 / 0.06 / 0.08
+  - Koopman, 20-step loss: 0.09 / 0.39 / 0.51 / 0.72 / 0.83
+  - NN, 20-step loss: 0.09 / 0.39 / 0.52 / 0.74 / 0.89
+  - random features (5,000): 0.10 / 0.39 / 0.50 / 0.70 / 0.82
+  - global DMD: 0.10 / 0.42 / 0.61 / 0.81 / 0.88
+- Visual: beyond about 4 time units all learned forecasts lose the fine filaments and settle into a smooth, slowly moving pattern of large vortices; the actual flow keeps its thin shear layers.
+- Output: drive_mirror/long_112/flow_forecasts_run3.mp4 (3000×2000, 79 frames at 10 fps; start and step 20 held 1 s), still at step 20.
