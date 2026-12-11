@@ -24,3 +24,9 @@ Decision: gain g = (Q20(bigger NN) - Q20(Koopman)) / Q20(bigger NN) with the Cod
 - otherwise "tie: Koopman matches the bigger NN".
 Run 5 is not used (read twice). Runs 6 and 7 are incomplete and unread; not used.
 A smoke test (1 epoch, seed 1, holdout only) checked the code; it read no test data.
+
+## Outcome (2026-12-10, run once)
+Run-2 holdout, 20-step error / persistence (2 seeds each): base 0.9002, wide 0.9222, deep2 0.9043, deep3gelu 0.9294.
+No bigger architecture beats base; base kept and the study stopped by the pre-registered rule (runs 3 and 4 not scored).
+**"Koopman matches the NN" stands**: larger snapshot NNs trained with the same 20-step loss did not improve on the
+Code 103 network.
