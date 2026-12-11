@@ -89,6 +89,11 @@ We use exact DMD in a POD basis \cite{schmid,tu2014exact,kutz2016}. Windowed DMD
 \subsection{Physics-Informed DMD}
 
 We impose shift equivariance through physics-informed DMD \cite{baddoo}.
+% OUTLINE (check before you write this section): the flow is only approximately shift-symmetric. The forcing pins the
+% phase of the forced (2,2) mode near 0 (std 0.14 rad in runs 1, 3, 6; Code 114 diagnosis), so the forcing pattern
+% sits at a fixed place, as in classic Kolmogorov flow; exact symmetry only under a half-domain shift (and diagonal x-z
+% shifts). Present piDMD's constraint as a modelling assumption that costs nothing for the linear fit here
+% (global piDMD 0.4692 vs unconstrained DMD 0.4695, Codes 87, 90).
 
 \subsection{Koopman Operator, Extended DMD and Dictionary Learning}
 % EDMD (williams2015edmd), EDMD-DL (li2017edmddl), matrix-power vs re-lifted forecasts (constanteamores2024koopman, buzhardt2024koopmannode, boger2026revisiting)
@@ -218,7 +223,9 @@ Each time step, the $(2,2)$ vorticity mode receives a random-phase addition: wit
 \alpha=\sqrt{\beta^2-|\widehat\omega_{2,2}|^2+E_0}-\beta,\qquad
 \beta=\operatorname{Re}\bigl(\widehat\omega_{2,2}\,\bar\rho\bigr),
 \]
-where $E_0=2.5$, so $|\widehat\omega_{2,2}|^2$ stays $2.5$ while its direction changes slightly. All Kolmogorov records use this forcing, which reproduces the original BIN files, and start from a numerical restart.
+where $E_0=2.5$, so $|\widehat\omega_{2,2}|^2$ stays $2.5$ while its direction changes slightly.
+% OUTLINE: because rho stays within pi/50 of 1, the kick keeps the forced mode's phase near 0 (measured std 0.14 rad):
+% the forcing location is fixed in space, so the flow is not translation-invariant (Code 114). All Kolmogorov records use this forcing, which reproduces the original BIN files, and start from a numerical restart.
 % OUTLINE (data integrity, Code 113) -- optional sentence or appendix:
 % - 25 save pairs across runs 1-5: restarting the stored Fortran binary from save k for 100 steps lands within
 %   1e-4 to 1e-3 (relative vorticity) of save k+1, vs 0.17-0.35 for persistence and 1.0-1.8 for a random-phase field
@@ -542,6 +549,13 @@ Persistence & 0.511 & 0.651 & 0.721 & 1.001 \\
 % Code 110: ridge-regularised K, larger N: N = 5000 random Fourier features (scale 0.25) give 0.415 (run 3) / 0.474 (run 4),
 %   2.5% better than the learned 20-step Koopman model and 2.2-2.4% better than the 20-step NN (intervals exclude 0; not the pre-registered
 %   primary comparison). N = 8000 failed numerically (K stored in single precision, non-finite forecasts at a few starts); not interpretable.
+% Fresh check on runs 6+7 (never read before, Code 114 by-product): random N = 5000 vs learned Koopman -2.0% [-3.1, -0.3],
+%   vs NN -2.5% [-4.2, -0.5]; learned vs NN tie (-0.6% [-2.3, +0.9]).
+% Code 114 (negative result, optional paragraph or appendix): random features made shift-equivariant, K block-diagonal per
+%   z-wavenumber (piDMD in lifted coordinates, after harder2025gcedmd). 7-10% WORSE than plain random features on runs 3, 4, 6, 7,
+%   at every size up to N = 20000; the block constraint itself cost 2-4%. Reason: the forcing pins the (2,2) phase, so the
+%   z-shift symmetry it assumes does not hold. Lesson: plain random features can use the fixed forcing position; symmetry
+%   constraints must match the actual forcing.
 
 \begin{table}[H]
 \centering
