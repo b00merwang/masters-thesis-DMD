@@ -397,10 +397,6 @@ The Koopman models of Constante-Amores et al.\ \cite{constanteamores2024koopman}
 \draw[floop] (t2)--node[right,font=\footnotesize]{same $W,b$}(f2);
 \draw[->] (t4)--node[right,font=\footnotesize]{$K$}(f4);
 \draw[floop] (f4.south east) -- ++(0,-4mm) -| node[pos=0.25,below,font=\footnotesize]{repeat $K$} (f4.south west);
-% River picture (remove this row if you prefer a plain figure)
-\node[flab,align=left,text=black!60] at (0,-4.4) {River picture};
-\foreach \n/\t in {f1/{the water\\ you see now},f2/{5000 random gauges\\ read it},f3/{all readings\\ in one list},f4/{how the readings\\ move together},f5/{read the water back\\ off the gauges}}
-  \node[font=\footnotesize\itshape,text=black!60,align=center] at ([yshift=-20mm]\n) {\t};
 \end{tikzpicture}}
 \caption{Random-feature forecaster (Codes 109--110): ordinary DMD in 5,200 coordinates, of which 5,000 are random and never trained. Only $K$ is fitted.}
 \label{fig:rf-forecaster}
