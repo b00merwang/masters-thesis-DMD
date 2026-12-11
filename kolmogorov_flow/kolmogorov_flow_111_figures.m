@@ -94,7 +94,7 @@ for c = 1:3
         title(ax,ttl{p},'FontWeight','normal','Color','k');
     end
 end
-title(tl,sprintf('Run 3, vorticity \\partial u/\\partial z - \\partial w/\\partial x, starting time %.0f; rows: %.1f, %.0f and %.0f time units ahead',o*dt,hs*dt),'Color','k');
+title(tl,sprintf('Run 3, vorticity \\omega = \\partial w/\\partial x - \\partial u/\\partial z, starting time %.0f; rows: %.1f, %.0f and %.0f time units ahead',o*dt,hs*dt),'Color','k');
 sv(f,out,'fig_vorticity_fields');
 
 %% F11 the data: true vorticity at six times of run 3, and what 200 POD modes keep
@@ -138,7 +138,7 @@ fprintf('Code 98 (Koopman, 20-step loss) did not save training curves; not plott
 
 %% F8 which parts matter (run 3, 20-step score; numbers from Codes 87-110 protocols)
 vals = [0.470 0.465 0.466 0.460 0.437 0.428 0.415 0.440 0.425 0.441 0.425];   % 5,000 random (ridge) from Code 110
-lbl = ["Plain DMD","Quadratic dictionary","Learned, re-lifted","Random, 200","Random, 1,000","Random, 2,000","Random, 5,000 (ridge)","Learned, one-step","Learned, 20-step","NN, one-step","NN, 20-step"];
+lbl = ["Plain DMD (no constraint)","Quadratic dictionary","Learned, re-lifted","Random, 200","Random, 1,000","Random, 2,000","Random, 5,000 (ridge)","Learned, one-step","Learned, 20-step","NN, one-step","NN, 20-step"];
 f = nf([1000 520]); ax = gca; b = barh(ax,vals,'FaceColor','flat'); b.CData = repmat([0.6 0.6 0.6],numel(vals),1); b.CData([8 9],:) = repmat(cols(6,:),2,1); b.CData(4:7,:) = repmat(cols(7,:),4,1); b.CData([10 11],:) = repmat(cols(4,:),2,1);
 set(ax,'YTick',1:numel(vals),'YTickLabel',lbl); xlim(ax,[0.40 0.48]); xlabel(ax,'20-step error, run 3 (lower is better)'); title(ax,'Which parts matter?','FontWeight','normal','Color','k');
 for i = 1:numel(vals), text(ax,vals(i)+0.001,i,sprintf('%.3f',vals(i)),'VerticalAlignment','middle','Color','k'); end
@@ -146,7 +146,7 @@ sv(f,out,'fig_ablation');
 
 %% F9 forecast cost (Code 94 timing, MacBook Air)
 f = nf([760 380]); ax = gca; t = [48 21 5.9]; b = barh(ax,t,'FaceColor','flat'); b.CData = [cols(4,:); cols(6,:); cols(6,:)*0.8];
-set(ax,'YTick',1:3,'YTickLabel',["NN, 20 steps","Koopman, 20 steps (stepping)","Koopman, step 20 only (K^{20})"]); xlabel(ax,'milliseconds per forecast');
+set(ax,'YTick',1:3,'YTickLabel',["NN, 20 steps","Koopman, 20 steps (stepping)","Koopman, step 20 only (K^{20})"]); xlabel(ax,'milliseconds per forecast'); xlim(ax,[0 58]);
 for i = 1:3, text(ax,t(i)+0.8,i,sprintf('%.1f ms',t(i)),'Color','k'); end; title(ax,'Forecast cost','FontWeight','normal','Color','k'); sv(f,out,'fig_cost');
 fprintf('Code 111 finished. Figures in %s\n',out);
 
@@ -167,7 +167,7 @@ end
 function W = vortField(U,lx,lz)
 % spectral vorticity on the periodic grid; U(:,:,1) = u, U(:,:,2) = w; arrays are nx x nz (diablo_transform): dim 1 = x, dim 2 = z
 n1 = size(U,1); n2 = size(U,2); kx = 2*pi/lx*[0:n1/2-1 -n1/2:-1]'; kz = 2*pi/lz*[0:n2/2-1 -n2/2:-1];
-dudz = real(ifft(1i*kz.*fft(U(:,:,1),[],2),[],2)); dwdx = real(ifft(1i*kx.*fft(U(:,:,2),[],1),[],1)); W = dudz-dwdx;
+dudz = real(ifft(1i*kz.*fft(U(:,:,1),[],2),[],2)); dwdx = real(ifft(1i*kx.*fft(U(:,:,2),[],1),[],1)); W = dwdx-dudz;   % omega = w_x - u_z, as defined in the thesis (fixed 2026-12-10; was u_z - w_x)
 end
 function c = redblue()
 n = 128; a = linspace(0,1,n)'; c = [[a a ones(n,1)]; [ones(n,1) flipud(a) flipud(a)]];

@@ -33,3 +33,7 @@ Registered 2026-12-10, before running.
   - global DMD: 0.10 / 0.42 / 0.61 / 0.81 / 0.88
 - Visual: beyond about 4 time units all learned forecasts lose the fine filaments and settle into a smooth, slowly moving pattern of large vortices; the actual flow keeps its thin shear layers.
 - Output: drive_mirror/long_112/flow_forecasts_run3.mp4 (3000×2000, 79 frames at 10 fps; start and step 20 held 1 s), still at step 20.
+
+## Amendment (2026-12-10): vorticity sign
+Rerun with omega = w_x - u_z (was u_z - w_x, colours flipped). Same start (index 2011), all forecasts finite, scores match Code 111
+again (0.3855 / 0.3860). Errors are sign-independent and unchanged.
