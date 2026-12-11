@@ -5,7 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
 \newcommand{\pend}{\textit{tbd}}   % run-5 values, filled in after Code 100
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,patterns}
 % Flowchart styles
 \tikzset{>={Stealth[length=2mm]},
   fbox/.style={draw,rounded corners=2pt,minimum height=9mm,minimum width=24mm,align=center,font=\small},
@@ -224,6 +224,35 @@ Snapshots are saved every 100 steps ($0.2$ time units), measured by reproducing 
 \subsection{Data, Splits and Pre-Registration}
 
 The Kolmogorov records are generated with the Diablo solver \cite{diablo}, compiled with FFTW 2.1.5 \cite{frigo1998fftw}.
+
+The roles of the Kolmogorov runs are shown below.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{seg/.style={draw,minimum height=7mm,anchor=west,font=\small,inner sep=2pt}}
+\node[flab,anchor=east] at (-0.3,0) {Run 1};
+\node[seg,minimum width=9.6cm,fill=black!12] at (0,0) {training (9,755 saves)};
+\node[flab,anchor=east] at (-0.3,-1) {Run 2};
+\node[seg,minimum width=8.6cm,fill=black!12] at (0,-1) {training (8,755 saves)};
+\node[seg,minimum width=1.0cm,fill=black!30] at (8.6,-1) {hold-out};
+\node[flab,anchor=east] at (-0.3,-2) {Run 3};
+\node[seg,minimum width=4.8cm,pattern=north east lines,pattern color=black!40] at (0,-2) {validation (4,766)};
+\node[flab,anchor=east] at (-0.3,-3) {Run 4};
+\node[seg,minimum width=4.8cm,draw,dashed] at (0,-3) {repeated check (4,749)};
+\node[flab,anchor=east] at (-0.3,-4) {Run 5};
+\node[seg,minimum width=5.0cm,very thick] at (0,-4) {final test (5,001, read twice)};
+\node[font=\small,anchor=west,align=left] at (10.9,0) {fit POD basis, scaling,\\ all models};
+\node[font=\small,anchor=west,align=left] at (10.9,-1) {last 1,000 saves: choose\\ between model variants};
+\node[font=\small,anchor=west,align=left] at (10.9,-2) {develop and validate};
+\node[font=\small,anchor=west,align=left] at (10.9,-3) {check with fixed models};
+\node[font=\small,anchor=west,align=left] at (10.9,-4) {simulated after all models were fixed};
+\end{tikzpicture}}
+\end{figure}
+% NOTE for Brandon: segment lengths are to scale (1 cm ~ 1,000 saves, save interval 0.2 time units). Runs start from
+% different states of one long Code 62 simulation; the first saves of each new run are discarded. Check the run-5 count
+% (5,251 generated, first 250 discarded) and whether run 2's training part is 8,755 saves in your own records.
 
 \subsection{States and Window Operators}
 \subsection{Forecasters}
