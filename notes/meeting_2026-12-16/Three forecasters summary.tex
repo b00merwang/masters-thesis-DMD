@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=0.9in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz,float,caption}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz,float,caption,array}
 \usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
 \definecolor{cRF}{HTML}{257DE0}\definecolor{cDL}{HTML}{F47230}\definecolor{cNN}{HTML}{00B894}
 \captionsetup{font=small}
@@ -144,6 +144,36 @@ Parameters per seed & 0.31 M & 0.20 M $+$ 0.16 M ($K$) & 27 M ($K$)\\
 \end{tabular}}
 \end{table}
 
+\section{Where the Models Come From}
+
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
+\toprule
+Model & Source papers & What we take from them\\
+\midrule
+All three & Sirovich \cite{sirovich1987turbulence}; Berkooz, Holmes \& Lumley \cite{berkooz1993pod}; Kutz et al.\ \cite{kutz2016}; Tu et al.\ \cite{tu2014exact} & POD state, DMD and its notation ($X$, $X'$, $^{*}$, $^{\dagger}$)\\
+\midrule
+Snapshot NN & Hesthaven \& Ubbiali \cite{hesthaven2018podnn}; San, Maulik \& Ahmed \cite{san2019ann}; Mohan \& Gaitonde \cite{mohan2018lstm} & an NN that advances POD coefficients (non-intrusive reduced-order model)\\
+\midrule
+EDMD with NN & Williams, Kevrekidis \& Rowley \cite{williams2015edmd} & EDMD: DMD on a dictionary $\psi(x)$ that keeps the state\\
+ & Li, Dietrich, Bollt \& Kevrekidis \cite{li2017edmddl} & EDMD with dictionary learning: NN dictionary trained with $K$ solved by least squares inside the loss\\
+ & Lusch, Kutz \& Brunton \cite{lusch2018deep} & multistep prediction loss for learned Koopman coordinates\\
+\midrule
+EDMD, random features & Rahimi \& Recht \cite{rahimi2007random} & random Fourier features $\sqrt{2/N}\cos(Wu+b)$\\
+ & DeGennaro \& Urban \cite{degennaro2019scalable} & EDMD with a random-feature dictionary (closest prior method)\\
+ & Gottwald \& Reich \cite{gottwald2021supervised}; Mandal, Gottwald \& Cranch \cite{mandal2024internal} & random feature maps forecast chaotic systems; untrained weights can beat trained ones\\
+ & Hoerl \& Kennard \cite{hoerl1970ridge} & ridge regression for $K$\\
+\midrule
+Related context & Pathak et al.\ \cite{pathak2018model}; Bollt \cite{bollt2021explaining} & reservoir computing: fixed random nonlinearity plus a trained linear readout\\
+\midrule
+Training \& statistics & Kingma \& Ba \cite{kingma2015adam}; K{\"u}nsch \cite{kunsch1989bootstrap} & Adam optimizer; block bootstrap for correlated origins\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What is new here is the comparison, not the models: the three are trained on the same data, scored the same way, and compared on fresh runs.
+
 \section{Summary Statistics}
 
 \begin{table}[H]\centering\small
@@ -243,4 +273,8 @@ EDMD with NN vs snapshot NN & 3 & $-0.1$ & $[-0.9,\ +0.7]$ & 53 \\
 
 \textbf{In one line:} the two learned models (snapshot NN and EDMD with NN) are statistically tied; EDMD with 5,000 random features is 2--3\% better than both on every run except the 11-origin run 7, and a larger learned dictionary does not close the gap.
 
+
+\bibliographystyle{plain}
+\small
+\bibliography{refs}
 \end{document}
