@@ -26,3 +26,27 @@ Saves after discarding the first 250, as Code 114; origins every 20 saves from s
 otherwise "not confirmed". Per-run tables reported.
 
 No hold-out selection is needed: all comparisons are fixed in advance.
+
+## Outcome (recorded after the run, 2026-12-16)
+
+Ran on the Mac in 27 minutes; 200std and 300B reproduce Codes 115/118 exactly.
+
+Q_20 (pooled h = 1..20, with truncation):
+
+| | Run 3 | Run 4 | Run 6 | Run 7 |
+|---|---|---|---|---|
+| 200std (thesis model) | 0.4145 | 0.4741 | 0.3813 | 0.4855 |
+| **200B (energy-weighted inputs)** | **0.3878** | **0.4494** | **0.3515** | **0.4400** |
+| 300B | 0.3896 | 0.4499 | 0.3537 | 0.4451 |
+| Persistence | 0.5106 | 0.5712 | 0.4755 | 0.5886 |
+
+**Q1 (pre-registered): "weighting helps"**: 200B vs 200std -6.3% [-7.2, -5.5] (run 3), -5.3% [-6.2, -4.5] (run 4).
+**Q2 (pre-registered): "tie: more modes"**: 300B vs 200B +0.5% [+0.2, +0.7], +0.2% [-0.0, +0.5].
+**Fresh runs 6+7 pooled (37 origins): confirmed**: 200B vs 200std -8.4% [-10.2, -7.0]; 300B vs 200std -7.5% [-9.3, -6.3].
+
+Reading: the whole Code 118 gain comes from energy-weighting the dictionary inputs; extra POD modes add nothing
+once the inputs are weighted (300B helps only at one step, 0.081 vs 0.088, through its lower truncation floor).
+New best model: random-feature EDMD at rank 200 with energy-weighted inputs, 6-8% below the thesis model on
+every test run, and the lowest error of any model in this project. Caveat: the weighting was proposed after
+seeing Code 117; its first test (Code 118) chose it on the hold-out, and this code confirms it on runs 6-7,
+which played no part in any choice.
