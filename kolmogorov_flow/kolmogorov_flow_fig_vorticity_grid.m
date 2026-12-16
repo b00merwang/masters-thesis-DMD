@@ -3,7 +3,7 @@
 clear; clc;
 root = fullfile(userpath,'drive_mirror'); addpath(fullfile(userpath,'masters-thesis-DMD','diablo_matlab'));
 dc = diablo_config('case1'); dop = diablo_operators(dc);
-out = fullfile(root,'fig_vorticity'); if ~isfolder(out), mkdir(out); end
+out = fullfile(root,'fig_vorticity_v2'); if ~isfolder(out), mkdir(out); end
 L = load(fullfile(root,'long_71','long_71_bases.mat'),'bases','Bs','steps','cfg');
 M77 = load(fullfile(root,'long_77','long_77_models.mat'),'m0','bs'); M87 = load(fullfile(root,'long_87','long_87_models.mat'),'Ag');
 M98 = load(fullfile(root,'long_98','long_98_models.mat'),'models','R','cf'); M103 = load(fullfile(root,'long_103','long_103_models.mat'),'nets');
@@ -18,13 +18,15 @@ assert(o+H <= size(B3,2),'run 3 too short for the horizon');
 %% random features N = 5000 (Code 110 setting), refitted in double precision
 U1 = (B1-m0)./bs; U2 = (B2-m0)./bs; RF = cell(1,5); tic;
 for q = 1:5, rf = rfMake('fourier',0.25,5000,r,q); [G,A] = rfGram({U1,U2},rf); RF{q} = rfSolveD(G,A,1e-6,rf,r); clear G A; end
+pre = bs/sqrt(mean(bs.^2)); RFw = cell(1,5);   % energy-weighted inputs (Code 119 model): cos(W*(pre.*u)+b)
+for q = 1:5, rf = rfMake('fourier',0.25,5000,r,q); rf.W = rf.W.*pre'; [G,A] = rfGram({U1,U2},rf); RFw{q} = rfSolveD(G,A,1e-6,rf,r); clear G A; end
 fprintf('random-feature fits done (%.0f s)\n',toc);
 
 %% forecasts (POD coefficients)
 F = {B3(:,o+(1:H)), ...   % 1: projection of the truth on the 200 POD modes
      forecastConf(M98.models,M98.R,M98.cf,B3(:,o),H), nnForecast(M103.nets,m0,bs,B3(:,o-4:o),H), ...
-     m0+bs.*rfForecast(RF,(B3(:,o)-m0)./bs,H), dmdF(M87.Ag,B3(:,o),H)};
-names = ["actual flow","200 POD modes (best possible)","Koopman, 20-step loss","NN, 20-step loss","random features (5,000)","global DMD"];
+     m0+bs.*rfForecast(RF,(B3(:,o)-m0)./bs,H), dmdF(M87.Ag,B3(:,o),H), m0+bs.*rfForecast(RFw,(B3(:,o)-m0)./bs,H)};
+names = ["actual flow","200 POD modes (best possible)","Koopman, 20-step loss","NN, 20-step loss","random features (5,000)","global DMD","random features, energy-weighted"];
 for m = 1:numel(F), fprintf('%-30s finite at all steps: %d\n',names(m+1),all(isfinite(F{m}),'all')); end
 
 %% truth fields and errors
@@ -36,9 +38,9 @@ fprintf('20-step score at this start: Koopman %.4f (Code 111: %.4f), NN %.4f (Co
 cl = prctile(abs(vort(reshape(Q(:,1),256,256,2))),99.5,'all');
 
 %% grids: rows = actual, random features, EDMD with NN, snapshot NN; columns = forecast times
-hs = [1 5 10 20 40]; rows = {0,4,2,3}; rn = ["Actual flow","EDMD, random features","EDMD with NN","Snapshot NN"];
+hs = [1 5 10 20 40]; rows = {0,6,4,2,3}; rn = ["Actual flow","EDMD, random features (energy-weighted, new best)","EDMD, random features (standardized)","EDMD with NN","Snapshot NN"];
 for kind = 1:2
-    f = figure('Color','w','Position',[50 50 1700 1400],'Visible','off'); try, f.Theme = 'light'; catch, end
+    f = figure('Color','w','Position',[50 50 1700 1720],'Visible','off'); try, f.Theme = 'light'; catch, end
     tl = tiledlayout(f,numel(rows),numel(hs),'TileSpacing','tight','Padding','compact');
     for i = 1:numel(rows)
         for j = 1:numel(hs)
@@ -47,8 +49,8 @@ for kind = 1:2
             if kind == 2 && rows{i} ~= 0, W = abs(W-WT); end
             imagesc(ax,W'); axis(ax,'image'); set(ax,'YDir','normal','XTick',[],'YTick',[]);
             if kind == 1 || rows{i} == 0, clim(ax,[-cl cl]); colormap(ax,redblue()); else, clim(ax,[0 cl]); colormap(ax,flipud(gray)); end
-            if i == 1, title(ax,sprintf('t + %.1f',h*dt),'FontWeight','normal','FontSize',14); end
-            if j == 1, ylabel(ax,rn(i),'FontSize',14); end
+            if i == 1, title(ax,sprintf('%d step%s ahead (t + %.1f)',h,repmat('s',1,h>1),h*dt),'FontWeight','normal','FontSize',14); end
+            if j == 1, ylabel(ax,cellstr(split(replace(rn(i),' (','|('),'|')),'FontSize',12); end
             if rows{i} ~= 0, text(ax,8,244,sprintf('error %.2f',err(rows{i},h)),'FontSize',11,'BackgroundColor','w','Margin',1); end
         end
     end
