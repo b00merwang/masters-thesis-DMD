@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz,float,caption}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\definecolor{cRF}{HTML}{257DE0}\definecolor{cDL}{HTML}{F47230}\definecolor{cNN}{HTML}{00B894}
+\captionsetup{font=small}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\tikzset{box/.style={draw,rounded corners=2pt,align=center,font=\small,minimum height=10mm,inner sep=4pt},
+  trained/.style={box,fill=#1!18,draw=#1!80!black,thick},
+  arr/.style={-{Stealth[length=2.5mm]},thick},
+  loop/.style={-{Stealth[length=2.5mm]},thick,dashed}}
+\title{Three Forecasters for the Kolmogorov Flow:\\ Definitions, Flowcharts and Summary Statistics}
+\author{Brandon Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{Common Setup}
+
+\textbf{Data.} Two-dimensional forced turbulence (Kolmogorov flow) on a $256\times256$ periodic grid, $\nu=10^{-3}$, saved every $\Delta t=0.2$ time units. Runs 1--2 are used for training (the last 1,000 saves of run 2 are held out for choosing model settings); runs 3, 4, 6 and 7 are independent test runs. Runs 6 and 7 were read once, after all models were fixed.
+
+\textbf{State.} Every model works on the same rank-200 POD state. With $x_k\in\mathbb{R}^n$ the velocity field at save $k$ and $U_r$ the first $r=200$ POD modes (computed per Fourier wavenumber in $z$),
+$$
+\tilde x_k = U_r^{*}x_k\in\mathbb{R}^{200},\qquad u_k = (\tilde x_k-\bar x)\oslash s,
+$$
+where $\bar x$ and $s$ are the training mean and standard deviation of each coordinate ($\oslash$: entrywise division). Forecasts $\hat u_{k+h}$ are mapped back to fields by $\hat x_{k+h}=U_r(\bar x+s\odot\hat u_{k+h})$.
+
+\textbf{Error.} Forecasts start at origins $o$ every 20 saves (4 time units apart) and run $h=1,\dots,20$ steps (up to 4 time units). The headline score is the pooled relative field error against the true field (so it includes what the 200 POD modes cannot represent),
+$$
+Q_h=\left(\frac{\sum_o\|x_{o+h}-\hat x_{o+h}\|^2}{\sum_o\|x_{o+h}\|^2}\right)^{1/2}.
+$$
+Per-origin errors $e_o=\|x_{o+20}-\hat x_{o+20}\|/\|x_{o+20}\|$ are used for the distributions and the paired comparisons. The reference is \emph{persistence}, $\hat x_{o+h}=x_o$.
+
+\textbf{Comparing two models $A$ and $B$.} Difference $=100\,(\bar e_A-\bar e_B)/\bar e_B$ (negative: $A$ better), with a 95\% block-bootstrap interval (blocks of 5 consecutive origins, 10,000 resamples), since neighbouring origins are correlated.
+
+\section{The Three Models}
+
+All three forecast the next POD state and are rolled forward 20 steps. All three are five-seed ensembles; the reported forecast is the ensemble mean.
+
+\subsection{Snapshot NN (no operator)}
+
+\textbf{Definition.} A neural network maps the last five standardized states to the next one, as a residual update:
+$$
+\hat u_{k+1}=u_k+f_\theta\bigl(u_k,u_{k-1},\dots,u_{k-4}\bigr),
+$$
+with $f_\theta:\mathbb{R}^{1000}\to\mathbb{R}^{200}$ one hidden layer of 256 tanh units. Forecasts feed each prediction back in as the newest input.
+
+\textbf{Training.} 20-step rollout loss
+$$
+L(\theta)=\frac1{20}\sum_{h=1}^{20}\operatorname{mean}_k\frac{\|u_{k+h}-\hat u_{k+h}\|}{\|u_{k+h}\|}+\tfrac{10^{-6}}2\|\theta_W\|^2,
+$$
+Adam with a one-cycle learning rate (peak $10^{-3}$), batch 5,000, 100 epochs, five seeds. 307,656 trained parameters per seed.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=7mm]
+\node[box] (a) {last five states\\ $u_k,\dots,u_{k-4}\in\mathbb{R}^{200}$};
+\node[trained=cNN,right=of a] (b) {NN $f_\theta$\\ 1000$\to$256$\to$200};
+\node[box,right=of b] (c) {$\hat u_{k+1}=u_k+f_\theta(\cdot)$};
+\node[box,right=of c] (d) {field\\ $\hat x_{k+1}=U_r(\bar x+s\odot\hat u_{k+1})$};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\draw[loop] (c.south) -- ++(0,-6mm) -| node[pos=0.25,below,font=\footnotesize]{shift window, repeat 20 times} (a.south);
+\end{tikzpicture}}
+\caption{Snapshot NN. Shaded: trained by gradient descent.}
+\end{figure}
+
+\subsection{EDMD with NN (EDMD-DL, learned Koopman dictionary)}
+
+\textbf{Definition.} A network $g_\theta:\mathbb{R}^{200}\to\mathbb{R}^{200}$ (four hidden layers of 200 GELU units) provides nonlinear observables. The lifted state keeps the POD coordinates:
+$$
+\psi(u)=\begin{bmatrix}u\\ g_\theta(u)\end{bmatrix}\in\mathbb{R}^{400}.
+$$
+With the snapshot pairs lifted into $\Psi=[\psi(u_1),\dots,\psi(u_{m-1})]$ and $\Psi'=[\psi(u_2),\dots,\psi(u_m)]$, DMD in the lifted coordinates gives
+$$
+K=\Psi'\Psi^{\dagger}\in\mathbb{R}^{400\times400},\qquad \hat u_{k+h}=\bigl[K^{h}\psi(u_k)\bigr]_{1:200}.
+$$
+The forecast is linear in the lifted coordinates, so $K$ has eigenvalues and modes like ordinary DMD.
+
+\textbf{Training.} $K$ is recomputed from each batch inside the loss, so the network learns observables that $K$ advances well:
+$$
+L(\theta)=\frac1{20}\sum_{h=1}^{20}\operatorname{mean}_k\frac{\|u_{k+h}-[K^h\psi(u_k)]_{1:200}\|}{\|u_{k+h}\|}
++\operatorname{mean}_k\frac{\|g_\theta(u_{k+1})-[K\psi(u_k)]_{201:400}\|}{\|g_\theta(u_{k+1})\|}+\tfrac{10^{-6}}2\|\theta_W\|^2.
+$$
+Adam, learning rate $10^{-3}$, batch 5,000, 300 epochs, five seeds; after training $K$ is refitted on all training pairs. 201,000 network parameters plus a $400\times400$ $K$ per seed.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=6mm]
+\node[box] (a) {state\\ $u_k\in\mathbb{R}^{200}$};
+\node[trained=cDL,right=of a] (b) {NN $g_\theta$\\ 4$\times$200 GELU};
+\node[box,right=of b] (c) {lift\\ $\psi_k=[u_k;\,g_\theta(u_k)]\in\mathbb{R}^{400}$};
+\node[box,right=of c] (d) {advance\\ $K^{h}\psi_k$};
+\node[box,right=of d] (e) {read first 200\\ $\hat u_{k+h}$};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\node[box,above=of d,fill=cDL!8] (k) {$K=\Psi'\Psi^{\dagger}$\\ (DMD on lifted pairs)};
+\draw[arr] (k)--(d);
+\node[font=\footnotesize,align=left,anchor=west] at ($(k.east)+(2mm,0)$) {fitted inside the training loss,\\ refitted on all training data};
+\end{tikzpicture}}
+\caption{EDMD with NN. Shaded: trained by gradient descent; light: fitted by least squares.}
+\end{figure}
+
+\subsection{EDMD with Random Features}
+
+\textbf{Definition.} Identical to EDMD-DL except that the observables are random and never trained (random Fourier features):
+$$
+g(u)=\sqrt{2/N}\,\cos(Wu+b),\qquad W_{ij}\sim\mathcal N\!\bigl(0,\sigma^2/r\bigr),\quad b_i\sim\mathcal U(0,2\pi),
+$$
+with $N=5000$ features and $\sigma=0.25$; $W$ and $b$ are drawn once from a fixed seed. Then $\psi(u)=[u;\,g(u)]\in\mathbb{R}^{5200}$ and $K$ is a ridge-regularized DMD fit,
+$$
+K=\Psi'\Psi^{*}\bigl(\Psi\Psi^{*}+\lambda I\bigr)^{-1},\qquad \lambda=10^{-6}\operatorname{mean}\operatorname{diag}(\Psi\Psi^{*}),
+$$
+on all one-step training pairs, with $\hat u_{k+h}=[K^h\psi(u_k)]_{1:200}$ as before.
+
+\textbf{Training.} None by gradient descent: one linear least-squares solve per seed. $N$, $\sigma$ and the ridge were chosen on the run-2 hold-out (Code 110). Five seeds, i.e.\ five independent draws of $(W,b)$. $K$ has $5200^2\approx2.7\times10^7$ entries, all fitted in closed form.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=6mm]
+\node[box] (a) {state\\ $u_k\in\mathbb{R}^{200}$};
+\node[box,right=of a,fill=black!5] (b) {random features\\ $\sqrt{2/N}\cos(Wu_k+b)$};
+\node[box,right=of b] (c) {lift\\ $\psi_k=[u_k;\,g(u_k)]\in\mathbb{R}^{5200}$};
+\node[box,right=of c] (d) {advance\\ $K^{h}\psi_k$};
+\node[box,right=of d] (e) {read first 200\\ $\hat u_{k+h}$};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\node[box,above=of d,fill=cRF!12] (k) {$K=\Psi'\Psi^{*}(\Psi\Psi^{*}+\lambda I)^{-1}$\\ (ridge DMD, one solve)};
+\draw[arr] (k)--(d);
+\node[box,above=of b,font=\footnotesize] (w) {$W,b$ drawn once\\ (fixed seed, never trained)};
+\draw[arr] (w)--(b);
+\end{tikzpicture}}
+\caption{EDMD with random features. Nothing is trained by gradient descent; only $K$ is fitted.}
+\end{figure}
+
+\subsection{At a Glance}
+
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+& Snapshot NN & EDMD with NN & EDMD, random features\\
+\midrule
+Coordinates & POD state (5 lags) & $[u;\,g_\theta(u)]$, 400 & $[u;\,g(u)]$, 5,200\\
+Nonlinear part & trained NN & trained NN & random, fixed\\
+Time stepping & NN, step by step & linear, $K^h$ & linear, $K^h$\\
+Fitted by & Adam, 20-step loss & Adam, 20-step loss, $K$ by least squares & least squares only\\
+Has eigenvalues and modes & no & yes & yes\\
+Parameters per seed & 0.31 M & 0.20 M $+$ 0.16 M ($K$) & 27 M ($K$)\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Summary Statistics}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llcccc}
+\toprule
+Run (origins) & Model & $Q_1$ (0.2) & $Q_5$ (1) & $Q_{10}$ (2) & $Q_{20}$ (4)\\
+\midrule
+Run 3 (235) & EDMD, random features & 0.106 & \textbf{0.232} & \textbf{0.324} & \textbf{0.415} \\
+ & EDMD with NN & 0.109 & 0.240 & 0.335 & 0.425 \\
+ & Snapshot NN & 0.108 & 0.242 & 0.338 & 0.425 \\
+ & Persistence & \textbf{0.105} & 0.271 & 0.388 & 0.511 \\
+\midrule
+Run 4 (234) & EDMD, random features & 0.121 & \textbf{0.265} & \textbf{0.369} & \textbf{0.474} \\
+ & EDMD with NN & 0.121 & 0.271 & 0.380 & 0.487 \\
+ & Snapshot NN & 0.119 & 0.271 & 0.381 & 0.485 \\
+ & Persistence & \textbf{0.116} & 0.298 & 0.430 & 0.571 \\
+\midrule
+Run 6 (26) & EDMD, random features & \textbf{0.101} & \textbf{0.213} & \textbf{0.292} & \textbf{0.381} \\
+ & EDMD with NN & 0.105 & 0.226 & 0.306 & 0.393 \\
+ & Snapshot NN & 0.105 & 0.228 & 0.308 & 0.392 \\
+ & Persistence & 0.104 & 0.262 & 0.363 & 0.476 \\
+\midrule
+Run 7 (11) & EDMD, random features & 0.116 & \textbf{0.263} & \textbf{0.372} & 0.485 \\
+ & EDMD with NN & 0.118 & 0.264 & 0.374 & \textbf{0.485} \\
+ & Snapshot NN & 0.118 & 0.267 & 0.379 & 0.490 \\
+ & Persistence & \textbf{0.115} & 0.293 & 0.428 & 0.589 \\
+\bottomrule
+\end{tabular}
+\caption{Pooled field error $Q_h$ by forecast horizon (time units in brackets). Bold: best model at each horizon.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llccccc}
+\toprule
+Run & Model & mean $e_o$ & median & 10th pct & 90th pct & \% beating persistence\\
+\midrule
+3 (235) & EDMD, random features & 0.404 & 0.380 & 0.289 & 0.575 & 97 \\
+ & EDMD with NN & 0.414 & 0.386 & 0.298 & 0.585 & 96 \\
+ & Snapshot NN & 0.415 & 0.387 & 0.302 & 0.594 & 94 \\
+ & Persistence & 0.497 & 0.467 & 0.345 & 0.714 & -- \\
+\midrule
+4 (234) & EDMD, random features & 0.457 & 0.427 & 0.298 & 0.663 & 97 \\
+ & EDMD with NN & 0.469 & 0.437 & 0.305 & 0.691 & 95 \\
+ & Snapshot NN & 0.468 & 0.442 & 0.311 & 0.664 & 92 \\
+ & Persistence & 0.552 & 0.511 & 0.367 & 0.790 & -- \\
+\midrule
+6--7 (37) & EDMD, random features & 0.403 & 0.381 & 0.301 & 0.542 & 95 \\
+ & EDMD with NN & 0.411 & 0.394 & 0.309 & 0.553 & 95 \\
+ & Snapshot NN & 0.413 & 0.391 & 0.331 & 0.558 & 95 \\
+ & Persistence & 0.500 & 0.475 & 0.369 & 0.659 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Distribution of the per-origin 20-step error $e_o$. Runs 6 and 7 are pooled (37 origins).}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llccc}
+\toprule
+Comparison & Run & Difference (\%) & 95\% interval & \% origins first better\\
+\midrule
+Random features vs EDMD with NN & 3 & {\boldmath$-2.5$} & $[-3.0,\ -1.9]$ & 74 \\
+ & 4 & {\boldmath$-2.6$} & $[-3.3,\ -2.0]$ & 73 \\
+ & 6 & {\boldmath$-2.7$} & $[-3.9,\ -1.0]$ & 69 \\
+ & 7 & $-0.5$ & $[-1.3,\ +2.2]$ & 55 \\
+ & 6--7 & {\boldmath$-2.0$} & $[-3.1,\ -0.3]$ & 65 \\
+\midrule
+Random features vs snapshot NN & 3 & {\boldmath$-2.6$} & $[-3.2,\ -1.9]$ & 72 \\
+ & 4 & {\boldmath$-2.5$} & $[-3.3,\ -1.8]$ & 75 \\
+ & 6 & {\boldmath$-3.1$} & $[-4.7,\ -1.0]$ & 69 \\
+ & 7 & $-1.4$ & $[-3.8,\ +2.2]$ & 64 \\
+ & 6--7 & {\boldmath$-2.5$} & $[-4.2,\ -0.5]$ & 68 \\
+\midrule
+EDMD with NN vs snapshot NN & 3 & $-0.1$ & $[-0.9,\ +0.7]$ & 53 \\
+ & 4 & $+0.1$ & $[-0.8,\ +0.9]$ & 50 \\
+ & 6 & $-0.4$ & $[-2.1,\ +1.2]$ & 62 \\
+ & 7 & $-0.9$ & $[-3.9,\ +1.8]$ & 64 \\
+ & 6--7 & $-0.6$ & $[-2.3,\ +0.9]$ & 62 \\
+\bottomrule
+\end{tabular}
+\caption{Paired 20-step comparisons (negative: first model better; bold: interval entirely below 0).}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig1_error_vs_horizon.pdf}
+\caption{Field error against forecast time on the four test runs. All three models beat persistence after the first step; random features are lowest on runs 3, 4 and 6, and the three models tie on run 7.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig2_pairwise_differences.pdf}
+\caption{Paired 20-step differences with 95\% intervals. Random features beat both learned models by 2--3\% on runs 3, 4, 6 and runs 6--7 pooled; EDMD with NN and the snapshot NN tie everywhere.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\textwidth]{fig3_dictionary_size.pdf}
+\caption{Run 3, 20-step error against dictionary size. Random features improve steadily with $N$ ($N\le2000$: Code 109 settings; $N=5000$: Code 110, with ridge). A learned dictionary of 200 matches about 2,000 random features, but 1,000 learned features do no better than 200 (Code 115, pre-registered).}
+\end{figure}
+
+\textbf{In one line:} the two learned models (snapshot NN and EDMD with NN) are statistically tied; EDMD with 5,000 random features is 2--3\% better than both on every run except the 11-origin run 7, and a larger learned dictionary does not close the gap.
+
+\end{document}
