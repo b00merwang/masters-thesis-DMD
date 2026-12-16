@@ -3,7 +3,7 @@
 clear; clc;
 root = fullfile(userpath,'drive_mirror'); addpath(fullfile(userpath,'masters-thesis-DMD','diablo_matlab'));
 dc = diablo_config('case1'); dop = diablo_operators(dc);
-out = fullfile(root,'fig_vorticity_v2'); if ~isfolder(out), mkdir(out); end
+out = fullfile(root,'fig_vorticity_v3'); if ~isfolder(out), mkdir(out); end
 L = load(fullfile(root,'long_71','long_71_bases.mat'),'bases','Bs','steps','cfg');
 M77 = load(fullfile(root,'long_77','long_77_models.mat'),'m0','bs'); M87 = load(fullfile(root,'long_87','long_87_models.mat'),'Ag');
 M98 = load(fullfile(root,'long_98','long_98_models.mat'),'models','R','cf'); M103 = load(fullfile(root,'long_103','long_103_models.mat'),'nets');
@@ -37,29 +37,41 @@ sc = @(m) sqrt(sum(sum((F{m}(:,1:Hs)-X(:,1:Hs)).^2,1)+PE(1:Hs))/sum(e2(1:Hs)));
 fprintf('20-step score at this start: Koopman %.4f (Code 111: %.4f), NN %.4f (Code 111: %.4f)\n',sc(2),D111.oq(6,j0),sc(3),D111.oq(4,j0));
 cl = prctile(abs(vort(reshape(Q(:,1),256,256,2))),99.5,'all');
 
-%% grids: rows = actual, random features, EDMD with NN, snapshot NN; columns = forecast times
-hs = [1 5 10 20 40]; rows = {0,6,4,2,3}; rn = ["Actual flow","EDMD, random features (energy-weighted, new best)","EDMD, random features (standardized)","EDMD with NN","Snapshot NN"];
+%% rank-400 model with energy-weighted inputs (Code 118 variant B basis): finer scales in the state
+S117 = load(fullfile(root,'long_117','bases_117.mat'),'bases'); bas4 = S117.bases{3}; st = L.steps;
+P4 = cell(1,3); for i = 1:3, P4{i} = zeros(bas4.r,numel(st{i})); for c0 = 1:50:numel(st{i}), cols = c0:min(c0+49,numel(st{i})); P4{i}(:,cols) = projectQ(readQ(root,i,st{i}(cols),dop),bas4); end, end
+m4 = mean([P4{1} P4{2}],2); s4 = std([P4{1} P4{2}],0,2); pre4 = s4/sqrt(mean(s4.^2)); RF4 = cell(1,5);
+for q = 1:5, rf = rfMake('fourier',0.25,5000,bas4.r,q); rf.W = rf.W.*pre4'; [G,A] = rfGram({(P4{1}-m4)./s4,(P4{2}-m4)./s4},rf); RF4{q} = rfSolveD(G,A,1e-6,rf,bas4.r); clear G A; end
+F4 = m4+s4.*rfForecast(RF4,(P4{3}(:,o)-m4)./s4,H); X4 = P4{3}(:,o+(1:H)); err4 = sqrt((sum((F4-X4).^2,1)+max(e2-sum(X4.^2,1),0))./e2);
+fprintf('rank-400 energy-weighted: error at steps 1/20/40 %.2f / %.2f / %.2f (%.0f s)\n',err4([1 20 40]),toc);
+
+%% grids: rows = actual, 200 modes (perfect forecast), rank 400 weighted, rank 200 weighted, EDMD with NN, snapshot NN
+hs = [1 5 10 20 40];
+R = {struct('nm',"Actual flow",'F',[],'bas',[],'e',[]), ...
+     struct('nm',"Actual flow on 200 POD modes (perfect forecast)",'F',F{1},'bas',bas,'e',err(1,:)), ...
+     struct('nm',"Random features, 400 modes (energy-weighted)",'F',F4,'bas',bas4,'e',err4), ...
+     struct('nm',"Random features, 200 modes (energy-weighted, best)",'F',F{6},'bas',bas,'e',err(6,:)), ...
+     struct('nm',"EDMD with NN",'F',F{2},'bas',bas,'e',err(2,:)), ...
+     struct('nm',"Snapshot NN",'F',F{3},'bas',bas,'e',err(3,:))};
 for kind = 1:2
-    f = figure('Color','w','Position',[50 50 1700 1720],'Visible','off'); try, f.Theme = 'light'; catch, end
-    tl = tiledlayout(f,numel(rows),numel(hs),'TileSpacing','tight','Padding','compact');
-    for i = 1:numel(rows)
+    f = figure('Color','w','Position',[50 50 1700 2050],'Visible','off'); try, f.Theme = 'light'; catch, end
+    tl = tiledlayout(f,numel(R),numel(hs),'TileSpacing','tight','Padding','compact');
+    for i = 1:numel(R)
         for j = 1:numel(hs)
             h = hs(j); ax = nexttile(tl); WT = vort(reshape(Q(:,h+1),256,256,2));
-            if rows{i} == 0, W = WT; else, W = vort(recon(F{rows{i}}(:,h),bas)); end
-            if kind == 2 && rows{i} ~= 0, W = abs(W-WT); end
+            if i == 1, W = WT; else, W = vort(recon(R{i}.F(:,h),R{i}.bas)); end
+            if kind == 2 && i > 1, W = abs(W-WT); end
             imagesc(ax,W'); axis(ax,'image'); set(ax,'YDir','normal','XTick',[],'YTick',[]);
-            if kind == 1 || rows{i} == 0, clim(ax,[-cl cl]); colormap(ax,redblue()); else, clim(ax,[0 cl]); colormap(ax,flipud(gray)); end
+            if kind == 1 || i == 1, clim(ax,[-cl cl]); colormap(ax,redblue()); else, clim(ax,[0 cl]); colormap(ax,flipud(gray)); end
             if i == 1, title(ax,sprintf('%d step%s ahead (t + %.1f)',h,repmat('s',1,h>1),h*dt),'FontWeight','normal','FontSize',14); end
-            if j == 1, ylabel(ax,cellstr(split(replace(rn(i),' (','|('),'|')),'FontSize',12); end
-            if rows{i} ~= 0, text(ax,8,244,sprintf('error %.2f',err(rows{i},h)),'FontSize',11,'BackgroundColor','w','Margin',1); end
+            if j == 1, ylabel(ax,cellstr(split(replace(R{i}.nm,' (','|('),'|')),'FontSize',12); end
+            if i > 1, text(ax,8,244,sprintf('error %.2f',R{i}.e(h)),'FontSize',11,'BackgroundColor','w','Margin',1); end
         end
     end
     if kind == 1
-        title(tl,sprintf('Kolmogorov flow, run 3, start time %.0f: vorticity of the actual flow and of each forecast',o*dt),'FontSize',15);
-        nm = 'vorticity_true_vs_forecast';
+        title(tl,sprintf('Kolmogorov flow, run 3, start time %.0f: vorticity of the actual flow and of each forecast',o*dt),'FontSize',15); nm = 'vorticity_true_vs_forecast';
     else
-        title(tl,sprintf('Run 3, start time %.0f: top row actual vorticity; other rows |forecast - actual| (darker = larger error)',o*dt),'FontSize',15);
-        nm = 'vorticity_forecast_errors';
+        title(tl,sprintf('Run 3, start time %.0f: top row actual vorticity; other rows |forecast - actual| (darker = larger error)',o*dt),'FontSize',15); nm = 'vorticity_forecast_errors';
     end
     exportgraphics(f,fullfile(out,[nm '.png']),'Resolution',150,'BackgroundColor','white');
     exportgraphics(f,fullfile(out,[nm '.pdf']),'ContentType','image','Resolution',200,'BackgroundColor','white'); close(f);
@@ -98,6 +110,13 @@ n = 128; a = linspace(0,1,n)'; c = [[a a ones(n,1)]; [ones(n,1) flipud(a) flipud
 end
 
 % =============================================================== helpers
+function C = projectQ(Q,bas)
+F = fft(reshape(Q,256,256,2,[]),[],2)/sqrt(256); C = zeros(bas.r,size(Q,2));
+for t = 1:numel(bas.blocks)
+    b = bas.blocks{t}; fb = reshape(F(:,b.f,:,:),512,[]);
+    if b.real_mode, C(b.rows,:) = b.U'*real(fb); else, c = b.U'*fb; C(b.rows,:) = sqrt(2)*[real(c);imag(c)]; end
+end
+end
 function Qr = recon(x,bas)
 F = zeros(256,256,2);
 for t = 1:numel(bas.blocks)
