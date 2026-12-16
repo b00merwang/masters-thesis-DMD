@@ -36,7 +36,6 @@ See the [delay-baseline instructions and papers](kinematic_irrational_long/READM
 
 ## Thesis manuscript
 
-[thesis/](thesis/) holds the LaTeX source, bibliography, figures and a compiled PDF of the manuscript, so the text and the code that produced its results live together. See its README for how it is kept in step with Overleaf.
 
 ## Running the experiments
 

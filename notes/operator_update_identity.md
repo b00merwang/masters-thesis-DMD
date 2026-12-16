@@ -74,4 +74,4 @@ linear in its output rows, so Ã_{k+1} is affine in b_{o+1}.
 - Sashidhar & Kutz (2022): BOP-DMD, bagging for stable DMD forecasts.
 - Arbabi & Mezić (2017): Hankel DMD (already used here).
 
-Not yet added to `thesis/references.bib`; choose what to cite.
+Not yet cited; choose what to cite.
