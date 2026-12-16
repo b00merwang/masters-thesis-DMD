@@ -1,0 +1,40 @@
+rank 200: 9 wavenumber blocks, training energy captured 0.9960 (missing 0.0040, rms fraction 0.064) (92 s)
+rank 1000: 20 wavenumber blocks, training energy captured 0.9997 (missing 0.0003, rms fraction 0.016) (92 s)
+rank 2000: 28 wavenumber blocks, training energy captured 0.9999 (missing 0.0001, rms fraction 0.008) (92 s)
+projected run 1 (125 s)
+projected run 2 (157 s)
+projected run 3 (173 s)
+projected run 4 (188 s)
+rank 200: Q20 run 3 0.3878, run 4 0.4494 | floor 0.0630, 0.0668 (634 s)
+rank 1000: Q20 run 3 0.3994, run 4 0.4562 | floor 0.0160, 0.0171 (1238 s)
+rank 2000: Q20 run 3 0.4073, run 4 0.4628 | floor 0.0079, 0.0085 (2148 s)
+control: rank-200 energy-weighted Q20 0.3878 / 0.4494 vs Code 119 0.3878 / 0.4494
+rank 1000 vs 200 (both energy-weighted): run 3 +3.1% [+2.5, +3.7], run 4 +1.9% [+1.3, +2.8] -> more modes hurt
+rank 2000 vs 200 (both energy-weighted): run 3 +5.2% [+4.4, +6.0], run 4 +3.5% [+2.7, +4.6] -> more modes hurt
+
+Run 3
+              forecast                Q_1         Q_5       Q_10       Q_20      Floor_20 
+    ____________________________    ________    _______    _______    _______    _________
+
+    "Rank 200, energy-weighted"      0.08819    0.19273    0.28718    0.38783     0.062999
+    "Rank 1000, energy-weighted"    0.082986    0.20985    0.30319    0.39939     0.015992
+    "Rank 2000, energy-weighted"    0.090547    0.22131    0.31359    0.40726    0.0079084
+
+
+Run 4
+              forecast                Q_1         Q_5       Q_10       Q_20      Floor_20 
+    ____________________________    ________    _______    _______    _______    _________
+
+    "Rank 200, energy-weighted"      0.10033    0.22628    0.33443    0.44942     0.066849
+    "Rank 1000, energy-weighted"    0.096428    0.24101    0.34632    0.45624     0.017069
+    "Rank 2000, energy-weighted"     0.10372    0.25146    0.35506    0.46275    0.0084912
+
+{Unrecognized function or variable 'vortField'.
+
+Error in kolmogorov_flow_120_many_modes>@(U)vortField(U,dc.lx,dc.lz) (line 77)
+Qf = readQ(root,3,steps{3}(o0:o0+Hf),dop); e2 = sum(Qf(:,2:end).^2,1); vort = @(U) vortField(U,dc.lx,dc.lz); cl = prctile(abs(vort(reshape(Qf(:,1),256,256,2))),99.5,'all');
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in kolmogorov_flow_120_many_modes (line 77)
+Qf = readQ(root,3,steps{3}(o0:o0+Hf),dop); e2 = sum(Qf(:,2:end).^2,1); vort = @(U) vortField(U,dc.lx,dc.lz); cl = prctile(abs(vort(reshape(Qf(:,1),256,256,2))),99.5,'all');
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

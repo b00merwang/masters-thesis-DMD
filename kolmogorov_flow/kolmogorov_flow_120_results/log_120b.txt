@@ -1,0 +1,10 @@
+rank 200: 9 wavenumber blocks, training energy captured 0.9960 (missing 0.0040, rms fraction 0.064) (93 s)
+rank 1000: 20 wavenumber blocks, training energy captured 0.9997 (missing 0.0003, rms fraction 0.016) (93 s)
+rank 2000: 28 wavenumber blocks, training energy captured 0.9999 (missing 0.0001, rms fraction 0.008) (93 s)
+projected run 1 (126 s)
+projected run 2 (159 s)
+projected run 3 (174 s)
+rank 200 fitted (224 s)
+rank 1000 fitted (297 s)
+rank 2000 fitted (435 s)
+Code 120b figure finished (453 s).

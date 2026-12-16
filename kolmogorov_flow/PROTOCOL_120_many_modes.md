@@ -48,3 +48,8 @@ Training energy captured: rank 200 0.9960 (field missed, rms 6.4%), rank 1000 0.
 Reading: the truncation floor falls almost to zero, and rank 1000 is better at one step, but from one time unit on
 both larger ranks forecast worse; the very small scales cannot be forecast and their errors add up. Rank 200 with
 energy-weighted inputs stays the best model.
+
+Figure (Code 120b, vorticity_many_modes.png): on 2000 modes the actual flow keeps its thin filaments (error 0.01).
+The rank-2000 and rank-1000 forecasts show those filaments at one step, keep some of them at one time unit, and
+from two time units on smooth into the same large-vortex pattern as rank 200, with slightly larger errors at four
+time units (0.50 / 0.48 vs 0.47 at this start).
