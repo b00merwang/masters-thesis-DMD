@@ -49,3 +49,30 @@ Final fits on all of runs 1-2 (seeds 1-5). Gain of the chosen rank over rank 200
 
 EDMD with NN and the snapshot NN are not retrained at higher rank (about 8 h and 1-2 h per rank); random-feature
 settings are not retuned per rank. Recorded as limitations.
+
+## Outcome (recorded after the run, 2026-12-16)
+
+Ran on the Mac in 30 minutes. Checks passed: rank-200 allocation equals Code 71's; bases nested (9 / 11 / 13
+wavenumber blocks for ranks 200 / 300 / 400); new rank-200 projection of run 3 equals Code 71's (|correlation| 1
+for every coordinate); rank-200 control reproduces Code 115 exactly (0.4145 / 0.4741).
+
+Hold-out Q20: rank 200 0.3830, rank 300 0.3907, rank 400 0.3965 -> **rank 200 chosen**.
+
+| Run 3 / run 4 | Q_1 | Q_20 | E200_20 (first 200 modes) | Floor_20 (truncation) |
+|---|---|---|---|---|
+| Rank 200 | 0.106 / 0.121 | **0.4145 / 0.4741** | 0.410 / 0.469 | 0.063 / 0.067 |
+| Rank 300 | 0.104 / 0.118 | 0.4253 / 0.4826 | 0.421 / 0.478 | 0.045 / 0.048 |
+| Rank 400 | 0.103 / 0.117 | 0.4315 / 0.4888 | 0.427 / 0.484 | 0.036 / 0.038 |
+| Persistence | 0.105 / 0.116 | 0.5106 / 0.5712 | | |
+
+Per-origin 20-step gain over rank 200: rank 300 +2.7% [+2.2, +3.1] (run 3), +1.9% [+1.4, +2.4] (run 4);
+rank 400 +4.2% [+3.5, +4.8], +3.3% [+2.7, +4.0] (positive = worse).
+
+**Decision (pre-registered rule): "no gain on the hold-out (rank 200 chosen)".** On the test runs more modes are
+worse, by 2-4%.
+
+Reading: more modes lower the truncation floor as expected (0.063 -> 0.036) and help at one step, but the error in
+the first 200 modes grows (0.410 -> 0.427): the extra small-scale coordinates are harder to forecast and their
+errors leak into the large scales through the shared dictionary, so there is no closure benefit for this model.
+Caveats: random-feature scale and ridge were not retuned per rank; EDMD with NN and the snapshot NN were not
+retrained at higher rank; run 4 has now been scored ten times.
