@@ -26,3 +26,25 @@ flow on 2000 modes (perfect forecast); the rank-2000, rank-1000 and rank-200 ene
 ## Not done
 
 No retuning per rank, no networks retrained.
+
+## Outcome (recorded after the run, 2026-12-16)
+
+Scoring finished in 36 minutes; the run then stopped at the figure (a vorticity helper missing from the script), so
+long_120_results.mat was not saved. The numbers below are from the log; the figure is made by
+kolmogorov_flow_120b_figure.m (same bases, fits and start, no scoring). The rank-200 control reproduces Code 119
+exactly (0.3878 / 0.4494).
+
+Training energy captured: rank 200 0.9960 (field missed, rms 6.4%), rank 1000 0.9997 (1.6%), rank 2000 0.9999 (0.8%).
+
+| Runs 3 / 4 | Q_1 | Q_5 | Q_20 | Floor_20 |
+|---|---|---|---|---|
+| Rank 200, energy-weighted | 0.088 / 0.100 | 0.193 / 0.226 | **0.3878 / 0.4494** | 0.063 / 0.067 |
+| Rank 1000, energy-weighted | 0.083 / 0.096 | 0.210 / 0.241 | 0.3994 / 0.4562 | 0.016 / 0.017 |
+| Rank 2000, energy-weighted | 0.091 / 0.104 | 0.221 / 0.251 | 0.4073 / 0.4628 | 0.008 / 0.008 |
+
+**Decisions (pre-registered rule): rank 1000 "more modes hurt"** (+3.1% [+2.5, +3.7], +1.9% [+1.3, +2.8]);
+**rank 2000 "more modes hurt"** (+5.2% [+4.4, +6.0], +3.5% [+2.7, +4.6]).
+
+Reading: the truncation floor falls almost to zero, and rank 1000 is better at one step, but from one time unit on
+both larger ranks forecast worse; the very small scales cannot be forecast and their errors add up. Rank 200 with
+energy-weighted inputs stays the best model.
