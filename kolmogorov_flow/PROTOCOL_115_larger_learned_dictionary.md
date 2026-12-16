@@ -27,3 +27,36 @@ Reported without rules: learned 1000 vs random 1000 (matched size), vs learned 2
 
 **Checkpointing.** Each trained seed is saved (long_115/model_1000_seedS.mat); an interrupted run resumes and retrains
 nothing already saved.
+
+## Outcome (recorded after the run, 2026-12-15)
+
+Ran on the Mac 08:10-16:59 (five seeds, 1.3-1.4 h each; two pauses from sleep/battery, no recomputation). Final training
+loss 0.854-0.855 for every seed (Code 98's 300 epochs; still falling slightly at epoch 300). max |eig(K)| = 1.000.
+Comparators reproduce earlier scores (learned 200: 0.425 / 0.487; random 5000: 0.415 / 0.474; NN: 0.425 / 0.485).
+
+20-step standard_Q:
+
+| Forecast | Run 3 (235 origins) | Run 4 (234 origins) |
+|---|---|---|
+| Learned, 1000 features (20-step loss) | 0.4258 | 0.4884 |
+| Learned, 200 features (Code 98) | 0.4250 | 0.4866 |
+| Random features, N = 5000 (Code 110) | 0.4145 | 0.4741 |
+| Random features, N = 1000 (Code 109 setting) | 0.4370 | 0.4949 |
+| Snapshot NN, 20-step loss (Code 103) | 0.4246 | 0.4846 |
+| Persistence | 0.5106 | 0.5712 |
+
+Learned 1000 relative to each comparator (negative = learned 1000 better; 95% block-bootstrap interval):
+
+| | Run 3 | Run 4 |
+|---|---|---|
+| vs random 5000 (primary) | +2.7% [+2.1, +3.4] | +3.0% [+2.3, +3.7] |
+| vs random 1000 (matched size) | -2.6% [-3.2, -2.0] | -1.4% [-1.9, -0.8] |
+| vs learned 200 | +0.2% [-0.1, +0.6] | +0.3% [-0.1, +0.7] |
+| vs snapshot NN | +0.1% [-0.6, +0.9] | +0.4% [-0.5, +1.2] |
+
+**Decision (pre-registered rule): "random (N = 5000) beats learned (1000 features)".**
+
+Reading: five times more learned features changes nothing (tie with learned 200 and with the NN), while random features
+keep improving with N. At matched size learned still beats random (by 1.4-2.6%). So learning buys compactness, not
+accuracy, and the size objection to the random-feature result is answered. Caveat: Code 98's settings were not retuned
+for 1000 features and the loss was still falling at epoch 300; this works against the learned model.
