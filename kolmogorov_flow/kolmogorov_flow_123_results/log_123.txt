@@ -1,0 +1,10 @@
+data ready (31 s)
+models ready (80 s)
+run 3 (235 origins): Q20 RF K^h 0.3878, RF re-lifted 0.3634 | NN-EDMD K^h 0.4250, re-lifted 0.4528 (509 s)
+run 4 (234 origins): Q20 RF K^h 0.4494, RF re-lifted 0.4268 | NN-EDMD K^h 0.4866, re-lifted 0.5149 (934 s)
+run 6 (26 origins): Q20 RF K^h 0.3515, RF re-lifted 0.3189 | NN-EDMD K^h 0.3926, re-lifted 0.4188 (981 s)
+run 7 (11 origins): Q20 RF K^h 0.4400, RF re-lifted 0.4013 | NN-EDMD K^h 0.4848, re-lifted 0.5135 (1001 s)
+controls: RF K^h 0.3878 / 0.4494 (Code 119: 0.3878 / 0.4494); NN-EDMD K^h 0.4250 / 0.4866 (Code 98: 0.4250 / 0.4866)
+Random features 200B: run 3 -6.5% [-7.7, -5.5], run 4 -6.5% [-8.0, -5.3] -> re-lifting helps; runs 6+7 -9.7% [-12.2, -7.5] -> confirmed
+EDMD with NN: run 3 +6.7% [+6.0, +7.4], run 4 +6.0% [+5.3, +6.6] -> re-lifting hurts; runs 6+7 +6.8% [+5.4, +8.4] -> not confirmed
+Code 123 finished (1002 s).

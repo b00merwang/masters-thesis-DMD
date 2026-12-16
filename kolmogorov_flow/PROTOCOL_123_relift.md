@@ -20,3 +20,27 @@ Per model, per-origin 20-step errors of R vs D, 95% block bootstrap (blocks of 5
 - fresh runs 6+7 pooled: "confirmed" if the interval lies entirely below 0.
 Controls: D must reproduce Code 119 (0.3878 / 0.4494) and Code 98/115 (0.4250 / 0.4866).
 Run 4 has been scored many times before; runs 6-7 are the clean check.
+
+## Outcome (recorded after the run, 2026-12-16)
+
+Ran on the Mac in 17 minutes. Controls reproduce Code 119 (0.3878 / 0.4494) and Code 98 (0.4250 / 0.4866) exactly.
+
+| Q20 | Run 3 | Run 4 | Run 6 | Run 7 |
+|---|---|---|---|---|
+| Random features 200B, K^h | 0.3878 | 0.4494 | 0.3515 | 0.4400 |
+| **Random features 200B, re-lifted** | **0.3634** | **0.4268** | **0.3189** | **0.4013** |
+| EDMD with NN, K^h | 0.4250 | 0.4866 | 0.3926 | 0.4848 |
+| EDMD with NN, re-lifted | 0.4528 | 0.5149 | 0.4188 | 0.5135 |
+
+**Decisions (pre-registered rule):**
+- Random features: **"re-lifting helps"**: run 3 -6.5% [-7.7, -5.5], run 4 -6.5% [-8.0, -5.3]; runs 6+7 pooled
+  -9.7% [-12.2, -7.5] -> **confirmed**.
+- EDMD with NN: **"re-lifting hurts"**: run 3 +6.7% [+6.0, +7.4], run 4 +6.0% [+5.3, +6.6]; runs 6+7 +6.8%
+  [+5.4, +8.4] (not confirmed as a gain; the harm repeats on the fresh runs).
+
+Reading: the random features are a fixed function of the state, so re-applying them to the forecast state keeps the
+lifted vector consistent with the state; K^h lets the 5,000 feature coordinates drift away from cos(W x + b). The
+learned dictionary was trained with the 20-step loss for the K^h rollout (KDL_oo), so it is tuned to that rule and
+re-lifting it moves the forecast off what it learned. New best deterministic model: random-feature EDMD, rank 200,
+energy-weighted inputs, re-lifted: 0.363 / 0.427 / 0.319 / 0.401, 12-17% below the thesis model of Table kol-main
+(0.415 / 0.474 / 0.381 / 0.486). Run 4 has now been scored sixteen times; runs 6-7 are the clean check.
