@@ -1,0 +1,47 @@
+run 3 projection check vs stored B3: 0.0e+00
+test data run 3: 235 origins (4 s)
+test data run 4: 234 origins (7 s)
+EDMD with NN, s = 1 refit vs Code 98 K: max relative difference 0.0e+00
+hold-out s = 1: random features 0.8447, EDMD with NN 0.7838 (53 s)
+hold-out s = 2: random features 0.8440, EDMD with NN 0.7782 (76 s)
+hold-out s = 4: random features 0.8593, EDMD with NN 0.7712 (94 s)
+hold-out s = 5: random features 0.8701, EDMD with NN 0.7703 (113 s)
+chosen stride: random features s = 1, EDMD with NN s = 4
+s = 1 done: E20 run 3 RF 0.5177 NN 0.5271 | run 4 RF 0.5941 NN 0.6068 | gap RF 0.000 NN 0.000 (444 s)
+s = 2 done: E20 run 3 RF 0.5144 NN 0.5184 | run 4 RF 0.5913 NN 0.5962 | gap RF 0.334 NN 0.187 (634 s)
+s = 4 done: E20 run 3 RF 0.5165 NN 0.5110 | run 4 RF 0.5950 NN 0.5870 | gap RF 0.622 NN 0.361 (755 s)
+s = 5 done: E20 run 3 RF 0.5196 NN 0.5098 | run 4 RF 0.5990 NN 0.5854 | gap RF 0.697 NN 0.402 (867 s)
+
+Random features: no stride chosen (hold-out prefers s = 1)
+EDMD with NN: stride 4 helps (run 3 -3.0% [-3.4, -2.6]; run 4 -3.2% [-3.6, -2.7])
+
+Run 3 (235 origins): field error at exactly h steps (NaN: h not a multiple of s)
+            forecast              E_4        E_5       E_10       E_20  
+    ________________________    _______    _______    _______    _______
+
+    "Random features, s = 1"    0.27612    0.31567    0.43381    0.51771
+    "Random features, s = 2"    0.27573        NaN    0.43071     0.5144
+    "Random features, s = 4"    0.28128        NaN        NaN    0.51652
+    "Random features, s = 5"        NaN    0.32192    0.43748    0.51964
+    "EDMD with NN, s = 1"       0.28657    0.32769    0.44649    0.52715
+    "EDMD with NN, s = 2"       0.28136        NaN    0.43487    0.51839
+    "EDMD with NN, s = 4"        0.2814        NaN        NaN    0.51103
+    "EDMD with NN, s = 5"           NaN    0.31935    0.42601    0.50978
+    "Persistence"                0.3262    0.37538    0.52747    0.65054
+
+
+Run 4 (234 origins): field error at exactly h steps (NaN: h not a multiple of s)
+            forecast              E_4        E_5       E_10       E_20  
+    ________________________    _______    _______    _______    _______
+
+    "Random features, s = 1"     0.3154    0.35946    0.49221    0.59406
+    "Random features, s = 2"    0.31757        NaN    0.49114    0.59127
+    "Random features, s = 4"    0.32727        NaN        NaN      0.595
+    "Random features, s = 5"        NaN     0.3742    0.50467    0.59898
+    "EDMD with NN, s = 1"       0.32332    0.36981    0.50853    0.60683
+    "EDMD with NN, s = 2"       0.31789        NaN    0.49563    0.59617
+    "EDMD with NN, s = 4"       0.31834        NaN        NaN    0.58698
+    "EDMD with NN, s = 5"           NaN     0.3616    0.48694     0.5854
+    "Persistence"               0.35908    0.41334    0.58751    0.73448
+
+Code 116 finished (879 s).

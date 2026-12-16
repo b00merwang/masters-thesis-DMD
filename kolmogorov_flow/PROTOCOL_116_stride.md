@@ -51,3 +51,38 @@ seeds; random features: seed 1), the 20 eigenvalues of largest |lambda|, and the
 
 No retraining of networks with stride pairs, no tuning of the random-feature scale or ridge per stride, no
 snapshot NN (it would need retraining). These are recorded as limitations.
+
+## Outcome (recorded after the run, 2026-12-16)
+
+Ran on the Mac in 15 minutes. Controls: run-3 projection equals the stored Code 71 states exactly; the s = 1
+EDMD-with-NN refit equals Code 98's K exactly (difference 0).
+
+Hold-out ratio (20-step error / persistence), s = 1 / 2 / 4 / 5:
+random features 0.8447 / 0.8440 / 0.8593 / 0.8701 -> **s = 1 chosen**; EDMD with NN 0.7838 / 0.7782 / 0.7712 /
+0.7703 -> **s = 4 chosen** (s = 5 within 1%, smaller stride wins).
+
+Field error at exactly 20 steps (4 time units), runs 3 / 4:
+
+| Stride | Random features | EDMD with NN |
+|---|---|---|
+| s = 1 | 0.5177 / 0.5941 | 0.5271 / 0.6068 |
+| s = 2 | 0.5144 / 0.5913 | 0.5184 / 0.5962 |
+| s = 4 | 0.5165 / 0.5950 | 0.5110 / 0.5870 |
+| s = 5 | 0.5196 / 0.5990 | 0.5098 / 0.5854 |
+| Persistence | 0.6505 / 0.7345 | |
+
+**Decisions (pre-registered rule):**
+- Random features: **"no stride chosen"** (hold-out prefers s = 1); on the test runs the strides differ by less than 1%.
+- EDMD with NN: **"stride 4 helps"**: run 3 -3.0% [-3.4, -2.6], run 4 -3.2% [-3.6, -2.7].
+
+Description (not part of the rule): with s = 4 or 5, EDMD with NN is slightly below random features at s = 1 at
+h = 20 (0.511 / 0.587 vs 0.518 / 0.594), i.e. the stride closes the gap between the learned and the random
+dictionary. Consistency gap ||K_s - K_1^s|| / ||K_s|| at s = 2 / 4 / 5: random features 0.33 / 0.62 / 0.70,
+EDMD with NN 0.19 / 0.36 / 0.40 (mean of seeds): neither one-step K is close to a Koopman semigroup.
+Spectra (stride_spectra.png): the frequencies of K_s stop at the Nyquist limit pi/(s Delta t) (7.9, 3.9, 3.1 for
+s = 2, 4, 5), so larger jumps cannot represent fast oscillations; the slow, weakly damped eigenvalues near
+omega = 0 agree across strides.
+
+Caveats: the EDMD-with-NN hold-out was seen in training (recorded in advance; the test runs are clean); run 4 has
+now been scored nine times; scale and ridge of random features were not retuned per stride; networks not
+retrained with stride pairs.
