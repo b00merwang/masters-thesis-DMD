@@ -42,5 +42,9 @@ Reading: the random features are a fixed function of the state, so re-applying t
 lifted vector consistent with the state; K^h lets the 5,000 feature coordinates drift away from cos(W x + b). The
 learned dictionary was trained with the 20-step loss for the K^h rollout (KDL_oo), so it is tuned to that rule and
 re-lifting it moves the forecast off what it learned. New best deterministic model: random-feature EDMD, rank 200,
-energy-weighted inputs, re-lifted: 0.363 / 0.427 / 0.319 / 0.401, 12-17% below the thesis model of Table kol-main
+energy-weighted inputs, re-lifted: 0.363 / 0.427 / 0.319 / 0.401, 10-17% below the thesis model of Table kol-main
 (0.415 / 0.474 / 0.381 / 0.486). Run 4 has now been scored sixteen times; runs 6-7 are the clean check.
+
+Erratum: the Q_1 column of run*_table.csv is invalid (for h = 1, squeeze gives a column and the truncation term a
+row, so MATLAB sums an origins-by-origins matrix). Q_5, Q_10, Q_20, the per-origin errors and the decisions use
+full H-by-origins arrays and are unaffected. Not fixed in the script, which has already run.
