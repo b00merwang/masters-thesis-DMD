@@ -30,3 +30,31 @@ Test on runs 3 and 4 (fits on all of runs 1-2, seeds 1-5); chosen vs rank 200 on
 ## Not done
 
 No retuning of scale or ridge per variant; no networks retrained.
+
+## Outcome (recorded after the run, 2026-12-16)
+
+Ran on the Mac in 47 minutes. Rank-200 baseline reproduces Codes 115/117 exactly (0.4145 / 0.4741).
+
+Hold-out Q20: rank 200 0.3830; 300A 0.3839; **300B 0.3698**; 400A 0.3842; 400B 0.3698 -> **300B chosen**
+(400B ties it; the smaller rank wins).
+
+| Runs 3 / 4 | Q_1 | Q_20 | E200_20 | Floor_20 | vs rank 200 (Q_20 per origin) |
+|---|---|---|---|---|---|
+| Rank 200 | 0.106 / 0.121 | 0.4145 / 0.4741 | 0.410 / 0.469 | 0.063 / 0.067 | |
+| Rank 300, A | 0.099 / 0.114 | 0.4159 / 0.4749 | 0.411 / 0.470 | 0.045 / 0.048 | +0.3% / +0.2% |
+| **Rank 300, B** | **0.081 / 0.094** | **0.3896 / 0.4499** | **0.385 / 0.445** | 0.045 / 0.048 | **-5.9% [-6.8, -5.1] / -5.1% [-6.1, -4.2]** |
+| Rank 400, A | 0.097 / 0.112 | 0.4178 / 0.4762 | 0.413 / 0.472 | 0.036 / 0.038 | +0.8% / +0.5% |
+| Rank 400, B | 0.079 / 0.093 | 0.3921 / 0.4504 | 0.387 / 0.446 | 0.036 / 0.038 | -5.3% / -4.9% |
+| Persistence | 0.105 / 0.116 | 0.5106 / 0.5712 | | | |
+
+**Decision (pre-registered rule): "more modes help (rank 300, B, energy-weighted inputs)"**, by 5-6% on both runs.
+
+Reading, with a caveat that the rule does not resolve:
+- Variant A (same features as rank 200, K also tracks the small scales) changes nothing (+0.2 to +0.8%): keeping the
+  small scales in the state neither helps nor hurts.
+- Variant B gains 5-6% and also improves the error in the first 200 modes (0.410 -> 0.385), at every horizon
+  including one step (0.106 -> 0.081). At the same rank, B beats A by about 6%, so most of the gain comes from
+  **energy-weighting the dictionary inputs, not from the extra modes**. Code 117's loss was caused by standardization.
+- Confound: energy-weighted inputs were not tried at rank 200, so this code cannot say how much of the 5-6% needs
+  more modes at all. A rank-200 B control is the necessary follow-up before the thesis claims "more modes help".
+- Run 4 has now been scored eleven times; the 6-7 fresh runs were not used.

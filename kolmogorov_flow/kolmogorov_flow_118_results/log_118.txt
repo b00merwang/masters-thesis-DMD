@@ -1,0 +1,46 @@
+projected run 1 (33 s)
+projected run 2 (65 s)
+projected run 3 (81 s)
+projected run 4 (96 s)
+Rank 200: hold-out 0.3830 | Q20 run 3 0.4145, run 4 0.4741 | E200 0.4097, 0.4694 (601 s)
+Rank 300, A (large-scale inputs): hold-out 0.3839 | Q20 run 3 0.4159, run 4 0.4749 | E200 0.4113, 0.4703 (1144 s)
+Rank 300, B (energy-weighted inputs): hold-out 0.3698 | Q20 run 3 0.3896, run 4 0.4499 | E200 0.3846, 0.4450 (1691 s)
+Rank 400, A (large-scale inputs): hold-out 0.3842 | Q20 run 3 0.4178, run 4 0.4762 | E200 0.4132, 0.4716 (2246 s)
+Rank 400, B (energy-weighted inputs): hold-out 0.3698 | Q20 run 3 0.3921, run 4 0.4504 | E200 0.3872, 0.4455 (2806 s)
+chosen: Rank 300, B (energy-weighted inputs)
+
+Run 3 (235 origins)
+                   forecast                     Q_1         Q_5       Q_10       Q_20      E200_20    Floor_20
+    ______________________________________    ________    _______    _______    _______    _______    ________
+
+    "Rank 200"                                 0.10599    0.23151    0.32415    0.41454    0.40972    0.062999
+    "Rank 300, A (large-scale inputs)"        0.099317     0.2315    0.32519     0.4159    0.41129    0.045242
+    "Rank 300, B (energy-weighted inputs)"    0.081084    0.19466    0.28942    0.38959    0.38464    0.045242
+    "Rank 400, A (large-scale inputs)"        0.097166    0.23232     0.3268    0.41777    0.41321    0.035761
+    "Rank 400, B (energy-weighted inputs)"    0.079478    0.19757    0.29244    0.39213    0.38723    0.035761
+    "Persistence"                              0.10487    0.27078    0.38815    0.51064        NaN         NaN
+
+Rank 300, A (large-scale inputs) vs rank 200: +0.3% [+0.2, +0.5]
+Rank 300, B (energy-weighted inputs) vs rank 200: -5.9% [-6.8, -5.1]
+Rank 400, A (large-scale inputs) vs rank 200: +0.8% [+0.6, +1.0]
+Rank 400, B (energy-weighted inputs) vs rank 200: -5.3% [-6.1, -4.5]
+
+Run 4 (234 origins)
+                   forecast                     Q_1         Q_5       Q_10       Q_20      E200_20    Floor_20
+    ______________________________________    ________    _______    _______    _______    _______    ________
+
+    "Rank 200"                                 0.12078    0.26479    0.36893     0.4741    0.46936    0.066849
+    "Rank 300, A (large-scale inputs)"         0.11431    0.26427    0.36957     0.4749    0.47028    0.048145
+    "Rank 300, B (energy-weighted inputs)"    0.093969    0.22752    0.33553    0.44987    0.44496    0.048145
+    "Rank 400, A (large-scale inputs)"         0.11219    0.26504    0.37103    0.47621    0.47162    0.038018
+    "Rank 400, B (energy-weighted inputs)"    0.092527       0.23    0.33743     0.4504     0.4455    0.038018
+    "Persistence"                               0.1161    0.29842    0.42985    0.57122        NaN         NaN
+
+Rank 300, A (large-scale inputs) vs rank 200: +0.2% [+0.1, +0.4]
+Rank 300, B (energy-weighted inputs) vs rank 200: -5.1% [-6.1, -4.2]
+Rank 400, A (large-scale inputs) vs rank 200: +0.5% [+0.3, +0.7]
+Rank 400, B (energy-weighted inputs) vs rank 200: -4.9% [-5.7, -4.1]
+
+Hold-out Q20: [0.383 0.3839 0.3698 0.3842 0.3698]
+Decision (runs 3 and 4): more modes help (Rank 300, B (energy-weighted inputs))
+Code 118 finished (2808 s).
