@@ -43,3 +43,27 @@ ensemble mean of S, and D.
 ## Not done
 
 No tuning of the noise (residuals used as they are), no temporal correlation in the noise, no networks.
+
+## Outcome (recorded after the run, 2026-12-16)
+
+Ran on the Mac in 47 minutes. Control: D reproduces Code 119 exactly (0.3878 / 0.4494). One-step residual rms
+(standardized coordinates) 0.26.
+
+| Run (origins) | Q20 D | Q20 R (re-lifted) | Q20 S (ens. mean) | ES/|y| D | ES/|y| S | spread/skill | distance from mean (truth = 1): S members, D |
+|---|---|---|---|---|---|---|---|
+| 3 (235) | 0.3878 | 0.3634 | 0.3643 | 0.560 | 0.414 | 0.67 | 1.01, 0.82 |
+| 4 (234) | 0.4494 | 0.4268 | 0.4270 | 0.646 | 0.479 | 0.73 | 1.03, 0.77 |
+| 6 (26) | 0.3515 | 0.3189 | 0.3213 | 0.543 | 0.384 | 0.69 | 1.04, 0.83 |
+| 7 (11) | 0.4400 | 0.4013 | 0.4030 | 0.668 | 0.475 | 0.62 | 1.03, 0.83 |
+
+Energy score S vs D: run 3 -26.2% [-27.4, -25.0], run 4 -25.8% [-27.6, -24.2]; fresh runs 6+7 pooled -29.2%
+[-32.2, -26.9]. **Decision (pre-registered): "stochastic ensemble is the better probabilistic forecast".**
+
+Reading:
+- The members stay as far from the mean state as the real flow (1.01-1.04), where the deterministic forecast
+  collapses towards it (0.77-0.83); the figure shows members keeping distinct vortices and red patches out to
+  8 time units, at the 200-mode resolution.
+- The ensemble is under-dispersed (spread/skill 0.62-0.73): the residual noise is too small or too uncorrelated.
+- **Unplanned finding (description only, needs its own pre-registered test):** re-lifting the state at every step
+  (R) instead of applying K^h lowers Q20 by 5-9% on all four runs (e.g. 0.3878 -> 0.3634, 0.4494 -> 0.4268,
+  0.3515 -> 0.3189, 0.4400 -> 0.4013); the stochastic ensemble mean adds nothing beyond R.
