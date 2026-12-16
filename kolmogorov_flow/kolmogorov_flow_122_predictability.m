@@ -15,14 +15,15 @@ s0 = diablo_restart('read',fileOf(O(1))); d = zeros(1,2);
 for sg = [1 -1], [u,w] = velFromOmega(s0.omega,op,sg,s0.u_hat(1,1),s0.w_hat(1,1)); d((3-sg)/2) = norm([u(:)-s0.u_hat(:);w(:)-s0.w_hat(:)])/norm([s0.u_hat(:);s0.w_hat(:)]); end
 [dm,isg] = min(d); sgn = 3-2*isg; om2 = op.dx.*s0.w_hat-op.dz.*s0.u_hat; dom = norm(om2(:)-s0.omega(:))/norm(s0.omega(:));
 fprintf('velocity from vorticity: relative difference %.1e (sign %+d; other sign %.1e); vorticity from velocity %.1e\n',dm,sgn,max(d),dom);
-assert(dm < 1e-10,'Cannot reproduce the stored velocities from the stored vorticity.');
+assert(dm < 1e-2,'Stored velocities and vorticity disagree by more than 1%%.');   % amendment: stored triple consistent only to ~1e-3; all twins start from omega-consistent states
 
 %% 1. Twin runs
-E = nan(numel(names),NS,numel(O)); Edata = nan(NS,numel(O)); Ttrue = cell(numel(O),1); runtime = [];
+E = nan(numel(names),NS,numel(O)); Edata = nan(NS,numel(O)); Eraw = Edata; Ttrue = cell(numel(O),1); runtime = [];
 for io = 1:numel(O)
-    o = O(io); s0 = diablo_restart('read',fileOf(o)); Qd = readQ3(root,s3(o+(1:NS)),op); Ttrue{io} = Qd;
+    o = O(io); sraw = diablo_restart('read',fileOf(o)); Qd = readQ3(root,s3(o+(1:NS)),op); Ttrue{io} = Qd;
+    s0 = sraw; [s0.u_hat,s0.w_hat] = velFromOmega(sraw.omega,op,sgn,sraw.u_hat(1,1),sraw.w_hat(1,1));   % consistent reference state
     t1 = tic; QA = runTwin(src,s0,NS,dc,op); runtime(end+1) = toc(t1); %#ok<SAGROW>
-    Edata(:,io) = (vecnorm(QA-Qd)./vecnorm(Qd))';
+    QR = runTwin(src,sraw,NS,dc,op); Edata(:,io) = (vecnorm(QR-Qd)./vecnorm(Qd))'; Eraw(:,io) = (vecnorm(QR-QA)./vecnorm(QA))';
     for t = 1:numel(names)
         s = s0;
         switch names(t)
@@ -39,7 +40,8 @@ for io = 1:numel(O)
         if names(t) ~= "A2", e0 = norm(vel(s)-vel(s0))/norm(vel(s0)); fprintf('  start %d %s: initial error %.2e\n',o,names(t),e0); end
         Q = runTwin(src,s,NS,dc,op); E(t,:,io) = vecnorm(Q-QA)./vecnorm(QA);
     end
-    fprintf('start %d done: A vs data at 1/10/40 saves %.2e / %.2e / %.2e; A2 vs A max %.1e; T200 at 1/5/10/20/40 %s (one solver run %.0f s; total %.0f s)\n', ...
+    fprintf('start %d: stored vs consistent start, after 1/10/40 saves %.2e / %.2e / %.2e\n',o,Eraw([1 10 40],io));
+    fprintf('start %d done: stored start vs data at 1/10/40 saves %.2e / %.2e / %.2e; A2 vs A max %.1e; T200 at 1/5/10/20/40 %s (one solver run %.0f s; total %.0f s)\n', ...
         o,Edata([1 10 40],io),max(E(1,:,io)),mat2str(E(5,[1 5 10 20 40],io),2),runtime(end),toc);
 end
 
@@ -65,7 +67,7 @@ end
 pt = first(mM); if isempty(pt), pt = NaN; end
 fprintf('%-22s error at t = 1, 2, 4, 8: %.2e %.2e %.2e %.2e | reaches 0.5 at t = %.1f\n',"Best model vs data",mM([5 10 20 40]),pt);
 fprintf('%-22s error at t = 1, 2, 4, 8: %.2e %.2e %.2e %.2e\n',"Solver A vs data",mD([5 10 20 40]));
-save(fullfile(out,'long_122_results.mat'),'E','Edata','Em','Eperf','O','names','lam','runtime','sgn','-v7');
+save(fullfile(out,'long_122_results.mat'),'E','Edata','Eraw','Em','Eperf','O','names','lam','runtime','sgn','-v7');
 
 f = figure('Color','w','Position',[50 50 1000 600],'Visible','off'); try, f.Theme = 'light'; catch, end; ax = axes(f); hold(ax,'on');
 c = {[0.6 0.6 0.6],[37 125 224]/255,[120 80 200]/255,[0 184 148]/255,[244 114 48]/255};

@@ -28,3 +28,12 @@ to put the data-driven models' errors in context.
 - Comparison with the best data-driven model (random-feature EDMD, rank 200, energy-weighted, Code 119), forecast
   from the same four starts, error against the saved data: is the model's error close to T200's (the exact
   equations started from the same 200 modes)?
+
+## Amendment (2026-12-16, before any solver run)
+
+The first launch stopped at the consistency check: the stored velocities differ from those recomputed from the
+stored vorticity by 7.2e-4 (relative; the vorticity recomputed from the stored velocities differs by 1.1e-3), so the
+solver's restart files are consistent only to about 1e-3. A perturbation of 1e-6 is meaningless against that. Change:
+every twin, including the reference A and the repeat A2, now starts from the vorticity-consistent state (stored
+vorticity, velocities recomputed from it). The stored, slightly inconsistent state is run once more as "Araw" and
+reported against A and against the saved data. The check's threshold is relaxed to 1e-2. Nothing else changes.
