@@ -17,14 +17,14 @@ for i = runsT
 end
 B1 = B{1}; B2 = B{2}; m0 = mean([B1 B2],2); bs = std([B1 B2],0,2); pre = bs/sqrt(mean(bs.^2)); n1 = size(B1,2); n2 = size(B2,2);
 U1 = (B1-m0)./bs; U2 = (B2-m0)./bs; Ut = [U1 U2];
-st.lo = min(Ut,[],2); st.hi = max(Ut,[],2); st.pre = pre; st.cap = max(vecnorm(pre.*Ut)); clear Ut
-fprintf('data ready (%.0f s); training energy-norm max %.2f\n',toc,st.cap);
+stb.lo = min(Ut,[],2); stb.hi = max(Ut,[],2); stb.pre = pre; stb.cap = max(vecnorm(pre.*Ut)); clear Ut
+fprintf('data ready (%.0f s); training energy-norm max %.2f\n',toc,stb.cap);
 
 %% 2. Part 1, selection on the run-2 hold-out (H = 40)
 Ms = fitN({U1,U2(:,1:n2-holdout)},r,pre,5000);
 ho = (n2-holdout+1):20:(n2-40); cand = ["clip","cap"]; hoQ = zeros(2,numel(ho));
 for c = 1:2
-    for j = 1:numel(ho), o = ho(j); X = B2(:,o+(1:40)); F = m0+bs.*relift(Ms,U2(:,o),40,cand(c),st); hoQ(c,j) = sqrt(sum((F-X).^2,'all')/sum(X.^2,'all')); end
+    for j = 1:numel(ho), o = ho(j); X = B2(:,o+(1:40)); F = m0+bs.*relift(Ms,U2(:,o),40,cand(c),stb); hoQ(c,j) = sqrt(sum((F-X).^2,'all')/sum(X.^2,'all')); end
     fprintf('hold-out %s: Q40 %.4f (%.0f s)\n',cand(c),mean(hoQ(c,:)),toc);
 end
 hm = mean(hoQ,2); ic = 1; if hm(2) < hm(1)*0.99, ic = 2; end; S = cand(ic); fprintf('chosen stabilizer: %s\n',S);
@@ -35,7 +35,7 @@ for i = runsT
     org = 51:ostride(i):numel(steps{i})-H; no = numel(org); err = zeros(3,H,no); fe = zeros(H,no); pe = fe; cl = fe;
     for j = 1:no
         o = org(j); X = B{i}(:,o+(1:H)); u0 = (B{i}(:,o)-m0)./bs; fe(:,j) = FE{i}(o+(1:H))'; pe(:,j) = max(fe(:,j)-sum(X.^2,1)',0); cl(:,j) = sum((m0-X).^2,1)';
-        F = {m0+bs.*rfRoll(Ms,u0,H), m0+bs.*relift(Ms,u0,H,"none",st), m0+bs.*relift(Ms,u0,H,S,st)};
+        F = {m0+bs.*rfRoll(Ms,u0,H), m0+bs.*relift(Ms,u0,H,"none",stb), m0+bs.*relift(Ms,u0,H,S,stb)};
         for t = 1:3, err(t,:,j) = sum((F{t}-X).^2,1); end
     end
     P1(i).curve = sqrt((sum(err,3)+sum(pe,2)')./sum(fe,2)'); P1(i).clim = sqrt(sum(cl+pe,2)./sum(fe,2))';
@@ -66,14 +66,14 @@ for i = runsT
     org = 51:20:numel(steps{i})-H; no = numel(org); err = zeros(4,H,no); fe = zeros(H,no); pe = fe;
     for j = 1:no
         o = org(j); X = B{i}(:,o+(1:H)); u0 = (B{i}(:,o)-m0)./bs; fe(:,j) = FE{i}(o+(1:H))'; pe(:,j) = max(fe(:,j)-sum(X.^2,1)',0);
-        for t = 1:3, err(t,:,j) = sum((m0+bs.*relift(Mv{t},u0,H,adopt,st)-X).^2,1); end
+        for t = 1:3, err(t,:,j) = sum((m0+bs.*relift(Mv{t},u0,H,adopt,stb)-X).^2,1); end
     end
     P2(i).err = err; P2(i).fe = fe; P2(i).pe = pe;
 end
 clear Mv; Mv10 = fitN({U1,U2},r,pre,10000); fprintf('N=10000 fits (%.0f s)\n',toc);
 for i = runsT
     org = 51:20:numel(steps{i})-H; err = P2(i).err; fe = P2(i).fe; pe = P2(i).pe;
-    for j = 1:numel(org), o = org(j); X = B{i}(:,o+(1:H)); err(4,:,j) = sum((m0+bs.*relift(Mv10,(B{i}(:,o)-m0)./bs,H,adopt,st)-X).^2,1); end
+    for j = 1:numel(org), o = org(j); X = B{i}(:,o+(1:H)); err(4,:,j) = sum((m0+bs.*relift(Mv10,(B{i}(:,o)-m0)./bs,H,adopt,stb)-X).^2,1); end
     for t = 1:4
         e = squeeze(err(t,:,:)); OQ{t,i} = sqrt((sum(e,1)+sum(pe,1))./sum(fe,1)); P2(i).Q20(t) = sqrt(sum(e+pe,'all')/sum(fe,'all'));
     end
@@ -94,15 +94,15 @@ fprintf('Code 126 finished (%.0f s).\n',toc);
 function Ms = fitN(segs,r,pre,N)
 Ms = cell(1,5); for q = 1:5, rf = rfMake(0.25,N,1:r,pre,q); [G,A] = rfGram(segs,rf); Ms{q} = rfSolve(G,A,1e-6,rf,r); clear G A, end
 end
-function U = relift(Ms,u0,H,stab,st)
+function U = relift(Ms,u0,H,stab,stb)
 r = numel(u0); U = zeros(r,H);
 for q = 1:numel(Ms)
     u = u0;
     for h = 1:H
         p = Ms{q}.K*[u; rfFeat(u,Ms{q}.rf)]; u = p(1:r);
         switch stab
-            case "clip", u = min(max(u,st.lo),st.hi);
-            case "cap", nr = norm(st.pre.*u); if nr > st.cap, u = u*(st.cap/nr); end
+            case "clip", u = min(max(u,stb.lo),stb.hi);
+            case "cap", nr = norm(stb.pre.*u); if nr > stb.cap, u = u*(stb.cap/nr); end
         end
         U(:,h) = U(:,h)+u/numel(Ms);
     end
