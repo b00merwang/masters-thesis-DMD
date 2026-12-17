@@ -35,3 +35,13 @@ first 250 saves (50 time units, about 15 Lyapunov times) of each run are discard
 - A model counts as "not bad" only if it also passes physical checks: it beats persistence and climatology at every
   horizon, its forecast energy spectrum and energy drift are reported against the truth, and a long free run stays
   on the attractor (mean energy and spectrum within a stated tolerance).
+
+## Addendum (2026-12-17, before any run 8-11 data was read)
+
+- **One job at a time.** At Brandon's request the four solver runs were paused (SIGSTOP) at about 30 saves each
+  while Codes 127a and 127 run, and resume automatically (SIGCONT) when they finish. Pausing changes nothing in the
+  solver's output.
+- **Computational cost, reported for every finished model in Code 129** (requested by the advisor), measured on an
+  otherwise idle Mac (no other job running): training wall-clock time, forecast time per 20-step forecast and per
+  step, peak memory, number of stored parameters, and the asymptotic cost (training and per-step forecast, in terms
+  of rank r, dictionary size N, number of snapshots n, and network sizes).
