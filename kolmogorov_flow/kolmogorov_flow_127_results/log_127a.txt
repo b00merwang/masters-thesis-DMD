@@ -1,0 +1,7 @@
+velocity from vorticity: relative difference 8.9e-04 (sign +1)
+start 1001: P2 error at t = 1, 2, 4, 8: 1.08e-02 1.59e-02 3.55e-02 1.19e-01; growth 0.342 per time unit (288 s)
+start 3001: P2 error at t = 1, 2, 4, 8: 1.43e-02 2.39e-02 4.37e-02 1.17e-01; growth 0.300 per time unit (669 s)
+start 5001: P2 error at t = 1, 2, 4, 8: 9.86e-03 1.17e-02 2.36e-02 5.82e-02; growth 0.254 per time unit (956 s)
+start 7001: P2 error at t = 1, 2, 4, 8: 1.02e-02 1.37e-02 1.90e-02 5.45e-02; growth 0.240 per time unit (1243 s)
+lambda_flow (run 1, mean curve, t = 1 to 8): 0.292 per time unit; per-start mean 0.284 (run 3, Code 122: 0.31)
+Code 127a finished (1243 s).

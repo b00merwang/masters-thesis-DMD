@@ -1,0 +1,46 @@
+lambda_flow from training run 1 (Code 127a): 0.292
+data ready (44 s)
+beta 0.0: model Lyapunov exponent -0.030 per time unit (seeds/starts range -0.038 to -0.026) (241 s)
+beta 0.1: model Lyapunov exponent -0.045 per time unit (seeds/starts range -0.085 to 0.006) (387 s)
+beta 0.2: model Lyapunov exponent -0.062 per time unit (seeds/starts range -0.123 to 0.013) (532 s)
+beta 0.3: model Lyapunov exponent -0.050 per time unit (seeds/starts range -0.097 to 0.027) (678 s)
+beta 0.4: model Lyapunov exponent -0.045 per time unit (seeds/starts range -0.077 to -0.018) (823 s)
+beta 0.5: model Lyapunov exponent -0.036 per time unit (seeds/starts range -0.071 to -0.014) (967 s)
+beta 0.6: model Lyapunov exponent -0.014 per time unit (seeds/starts range -0.043 to 0.007) (1112 s)
+beta 0.7: model Lyapunov exponent 0.003 per time unit (seeds/starts range -0.017 to 0.035) (1258 s)
+beta 0.8: model Lyapunov exponent 0.033 per time unit (seeds/starts range -0.021 to 0.141) (1403 s)
+beta 0.9: model Lyapunov exponent 0.081 per time unit (seeds/starts range -0.013 to 0.651) (1548 s)
+beta 1.0: model Lyapunov exponent 0.080 per time unit (seeds/starts range 0.004 to 0.367) (1692 s)
+rule: beta* = 1.0 (largest beta with lambda_model <= 0.29)
+hold-out Q40 by beta: 0.0:0.4184  0.1:0.4032  0.2:0.4036  0.3:0.4060  0.4:0.4086  0.5:0.4112  0.6:0.4136  0.7:0.4160  0.8:0.4183  0.9:0.4209  1.0:0.4237
+hold-out best beta 0.1; beta* is 9 grid steps away (2665 s)
+run 5 (122 origins) K^h       Q20 0.3963  Q40 0.4797  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.510/0.579/0.677
+run 5 (122 origins) R         Q20 0.3710  Q40 0.8682  runaways 8  useful horizon 35 saves  error at h = 20/40/80: 0.502/3.264/9e+05
+run 5 (122 origins) R+clip    Q20 0.3707  Q40 0.4759  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.501/0.605/0.715
+run 5 (122 origins) beta*=1   Q20 0.3710  Q40 0.8682  runaways 8  useful horizon 35 saves  error at h = 20/40/80: 0.502/3.264/9e+05
+  climatology 0.848 (4366 s)
+run 3 (116 origins) K^h       Q20 0.3888  Q40 0.4722  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.504/0.568/0.633
+run 3 (116 origins) R         Q20 0.3674  Q40 0.4820  runaways 3  useful horizon 57 saves  error at h = 20/40/80: 0.506/0.619/927
+run 3 (116 origins) R+clip    Q20 0.3673  Q40 0.4814  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.506/0.617/0.687
+run 3 (116 origins) beta*=1   Q20 0.3674  Q40 0.4820  runaways 3  useful horizon 57 saves  error at h = 20/40/80: 0.506/0.619/927
+  climatology 0.867 (6080 s)
+run 4 (116 origins) K^h       Q20 0.4470  Q40 0.5419  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.573/0.649/0.712
+run 4 (116 origins) R         Q20 0.4292  Q40 0.9738  runaways 16  useful horizon 34 saves  error at h = 20/40/80: 0.585/3.363/5.63e+05
+run 4 (116 origins) R+clip    Q20 0.4269  Q40 0.5543  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.580/0.700/0.769
+run 4 (116 origins) beta*=1   Q20 0.4292  Q40 0.9738  runaways 16  useful horizon 34 saves  error at h = 20/40/80: 0.585/3.363/5.63e+05
+  climatology 0.862 (7736 s)
+run 6 (23 origins) K^h       Q20 0.3528  Q40 0.4333  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.458/0.536/0.614
+run 6 (23 origins) R         Q20 0.3193  Q40 0.4145  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.432/0.538/0.612
+run 6 (23 origins) R+clip    Q20 0.3192  Q40 0.4144  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.432/0.538/0.611
+run 6 (23 origins) beta*=1   Q20 0.3193  Q40 0.4145  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.432/0.538/0.612
+  climatology 0.827 (8064 s)
+run 7 (8 origins) K^h       Q20 0.4271  Q40 0.5659  runaways 0  useful horizon NaN saves  error at h = 20/40/80: 0.574/0.756/0.861
+run 7 (8 origins) R         Q20 0.3816  Q40 0.5530  runaways 0  useful horizon 51 saves  error at h = 20/40/80: 0.540/0.784/0.952
+run 7 (8 origins) R+clip    Q20 0.3815  Q40 0.5531  runaways 0  useful horizon 51 saves  error at h = 20/40/80: 0.540/0.785/0.953
+run 7 (8 origins) beta*=1   Q20 0.3816  Q40 0.5530  runaways 0  useful horizon 51 saves  error at h = 20/40/80: 0.540/0.784/0.952
+  climatology 0.863 (8177 s)
+D1 beta* vs K^h (Q40), PRIMARY run 5: +11.7% [-3.1, +39.2] -> tie | development: run 3 +1.6% [-0.5, +3.3], run 4 +18.4% [-0.9, +26.6], runs 6+7 -3.9% [-7.8, -0.9]
+D2 beta* vs R+clip (Q40), PRIMARY run 5: +12.8% [+0.0, +37.7] -> hurts | development: run 3 +0.1% [+0.0, +0.2], run 4 +17.0% [+0.1, +24.7], runs 6+7 +0.0% [-0.0, +0.0]
+D3 beta* vs R (Q20), PRIMARY run 5: +0.0% [+0.0, +0.0] -> kept | development: run 3 +0.0% [+0.0, +0.0], run 4 +0.0% [+0.0, +0.0], runs 6+7 +0.0% [+0.0, +0.0]
+D4 stable on run 5 (zero runaways for beta*): 0; development runaways runs 3/4/6/7: [3 16 0 0]
+Code 127 finished (8178 s).

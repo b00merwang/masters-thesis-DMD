@@ -45,3 +45,22 @@ first 250 saves (50 time units, about 15 Lyapunov times) of each run are discard
   otherwise idle Mac (no other job running): training wall-clock time, forecast time per 20-step forecast and per
   step, peak memory, number of stored parameters, and the asymptotic cost (training and per-step forecast, in terms
   of rank r, dictionary size N, number of snapshots n, and network sizes).
+
+## Code 130 outcome (cost, 2026-12-17, otherwise idle Mac, 8 threads, run-1 origins only)
+
+Training snapshots n = 19,508, rank r = 200. One seed (ensembles of 5 seeds cost 5x).
+
+| Model | Fit (s) | Per step (ms) | 20-step forecast (ms) | Parameters | Fit / step complexity |
+|---|---|---|---|---|---|
+| Persistence | 0 | 0.0007 | 0.013 | 0 | - / O(r) |
+| Global DMD, rank 200 | 0.08 | 0.006 | 0.11 | 4.0e4 | O(n r^2 + r^3) / O(r^2) |
+| RF EDMD, N = 2500 (K^h / reprojected / beta = 0.5) | 2.5 | 2.5 / 2.7 / 2.7 | 50 / 54 / 55 | 7.3e6 | O(n m^2 + m^3), m = r+N / O(m^2) |
+| RF EDMD, N = 5000 | 9.6 | 8.4 / 8.8 / 8.9 | 169 / 177 / 177 | 2.7e7 | same |
+| RF EDMD, N = 10000 | 48.2 | 35.4 / 36.1 / 36.2 | 708 / 722 / 723 | 1.0e8 | same |
+| Stochastic RF ensemble, 20 members batched, N = 5000 | as RF | 11.8 | 236 | 2.7e7 | + O(n r) residual pool / O(M m^2) |
+| EDMD with NN, 5 seeds (Code 98) | log not found | 0.36 | 7.2 | 1.8e6 | network training / O(m^2) |
+| Snapshot NN, 5 seeds (Code 103) | log not found | 1.28 | 25.6 | 1.5e6 | network training / O(d r w) |
+
+Peak Gram memory 0.12 / 0.43 / 1.66 GB for N = 2500 / 5000 / 10000. Reprojection adds only 2-5% per step over K^h;
+per-step cost is dominated by the (r+N)^2 matrix-vector product. The neural-network training logs were not found on
+the Mac, so their training times will be measured when Code 129 retrains them.
