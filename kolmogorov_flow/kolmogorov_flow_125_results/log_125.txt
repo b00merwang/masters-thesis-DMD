@@ -1,0 +1,41 @@
+data ready (29 s)
+hold-out A(20): Q40 0.4401 (200 s)
+hold-out A(100): Q40 0.4264 (300 s)
+hold-out I(1): Q40 0.4165 (386 s)
+hold-out I(1.5): Q40 0.4173 (472 s)
+hold-out N(20): Q40 0.4349 (579 s)
+hold-out N(100): Q40 0.4204 (687 s)
+hold-out L(1): Q40 0.4160 (774 s)
+hold-out L(1.5): Q40 0.4219 (860 s)
+chosen: A(100), I(1), N(100), L(1)
+run 3 (116 origins) D       Q20 0.3674  Q40 0.4820  useful horizon 57 saves  spread/skill NaN  spread-error corr NaN
+run 3 (116 origins) A(100)  Q20 0.3677  Q40 0.4834  useful horizon 52 saves  spread/skill NaN  spread-error corr NaN
+run 3 (116 origins) I(1)    Q20 0.3685  Q40 0.4753  useful horizon 48 saves  spread/skill 0.98  spread-error corr 0.48
+run 3 (116 origins) N(100)  Q20 0.3681  Q40 0.4782  useful horizon 50 saves  spread/skill 0.90  spread-error corr 0.54
+run 3 (116 origins) L(1)    Q20 0.3689  Q40 0.4742  useful horizon 48 saves  spread/skill 1.15  spread-error corr 0.50
+  error at h = 10/20/40/80: D 0.362/0.506/0.619/926.954; A(100) 0.361/0.508/0.623/1495.351; I(1) 0.364/0.504/0.598/13908.359; N(100) 0.363/0.506/0.606/7534.098; L(1) 0.365/0.504/0.596/6460.500; climatology 0.868/0.866/0.867/0.866 (3168 s)
+run 4 (116 origins) D       Q20 0.4292  Q40 0.9738  useful horizon 34 saves  spread/skill NaN  spread-error corr NaN
+run 4 (116 origins) A(100)  Q20 0.4308  Q40 1.0466  useful horizon 33 saves  spread/skill NaN  spread-error corr NaN
+run 4 (116 origins) I(1)    Q20 0.4290  Q40 0.9307  useful horizon 34 saves  spread/skill 2.35  spread-error corr 0.99
+run 4 (116 origins) N(100)  Q20 0.4303  Q40 1.0996  useful horizon 33 saves  spread/skill 2.48  spread-error corr 0.97
+run 4 (116 origins) L(1)    Q20 0.4288  Q40 0.9077  useful horizon 34 saves  spread/skill 2.44  spread-error corr 0.99
+  error at h = 10/20/40/80: D 0.426/0.585/3.363/563416.679; A(100) 0.427/0.589/3.697/642445.244; I(1) 0.427/0.582/3.132/546745.769; N(100) 0.427/0.586/3.994/836549.538; L(1) 0.427/0.580/3.017/515524.133; climatology 0.858/0.859/0.862/0.861 (5426 s)
+run 6 (23 origins) D       Q20 0.3193  Q40 0.4145  useful horizon NaN saves  spread/skill NaN  spread-error corr NaN
+run 6 (23 origins) A(100)  Q20 0.3171  Q40 0.4201  useful horizon NaN saves  spread/skill NaN  spread-error corr NaN
+run 6 (23 origins) I(1)    Q20 0.3214  Q40 0.4123  useful horizon NaN saves  spread/skill 0.88  spread-error corr 0.37
+run 6 (23 origins) N(100)  Q20 0.3159  Q40 0.4127  useful horizon 70 saves  spread/skill 0.83  spread-error corr 0.22
+run 6 (23 origins) L(1)    Q20 0.3224  Q40 0.4114  useful horizon 73 saves  spread/skill 0.99  spread-error corr 0.38
+  error at h = 10/20/40/80: D 0.316/0.432/0.538/0.612; A(100) 0.312/0.433/0.556/0.618; I(1) 0.317/0.434/0.521/0.587; N(100) 0.311/0.431/0.533/11.649; L(1) 0.319/0.435/0.518/3.873; climatology 0.828/0.827/0.827/0.825 (5868 s)
+run 7 (8 origins) D       Q20 0.3816  Q40 0.5530  useful horizon 51 saves  spread/skill NaN  spread-error corr NaN
+run 7 (8 origins) A(100)  Q20 0.3767  Q40 0.5436  useful horizon 59 saves  spread/skill NaN  spread-error corr NaN
+run 7 (8 origins) I(1)    Q20 0.3792  Q40 0.5373  useful horizon 79 saves  spread/skill 0.72  spread-error corr -0.41
+run 7 (8 origins) N(100)  Q20 0.3738  Q40 0.5298  useful horizon 74 saves  spread/skill 0.71  spread-error corr -0.36
+run 7 (8 origins) L(1)    Q20 0.3790  Q40 0.5315  useful horizon 69 saves  spread/skill 0.78  spread-error corr -0.38
+  error at h = 10/20/40/80: D 0.378/0.540/0.784/0.952; A(100) 0.375/0.529/0.764/0.939; I(1) 0.378/0.531/0.747/0.886; N(100) 0.374/0.523/0.722/2.018; L(1) 0.378/0.529/0.736/0.920; climatology 0.846/0.848/0.863/0.882 (6022 s)
+A(100) vs D (Q40): run 3 +0.4% [-0.2, +1.0], run 4 +2.3% [+0.2, +2.9] -> tie; runs 6+7 +0.2% [-2.0, +1.8] -> not confirmed
+I(1) vs D (Q40): run 3 -1.3% [-1.8, -0.7], run 4 -3.4% [-5.7, -0.9] -> helps; runs 6+7 -1.4% [-2.0, -0.0] -> confirmed
+N(100) vs D (Q40): run 3 -0.7% [-1.3, +0.1], run 4 +0.6% [-3.6, +1.0] -> tie; runs 6+7 -1.8% [-3.5, -0.5] -> confirmed
+L(1) vs D (Q40): run 3 -1.5% [-2.1, -0.8], run 4 -3.9% [-6.1, -0.9] -> helps; runs 6+7 -1.8% [-2.7, -0.3] -> confirmed
+N(100) vs I(1) (Q40): run 3 +0.6% [-0.1, +1.4], run 4 +4.2% [+0.3, +4.8] -> tie; runs 6+7 -0.5% [-2.0, +0.3] -> not confirmed
+L(1) vs I(1) (Q40): run 3 -0.2% [-0.4, +0.1], run 4 -0.6% [-0.8, +0.2] -> tie; runs 6+7 -0.5% [-0.7, -0.2] -> confirmed
+Code 125 finished (6023 s).
