@@ -1,7 +1,7 @@
-# Code 129 protocol: sealed final comparison on runs 8 and 9 (DRAFT for Brandon's review)
+# Code 129 protocol: sealed final comparison on runs 8 and 9
 
-Status: DRAFT. Becomes binding when committed with the line "APPROVED" and the frozen code's git hash. Runs 8 and 9
-are not read before then (PROTOCOL_128).
+Status: **APPROVED** by Brandon (2026-12-17). Frozen code: `kolmogorov_flow_129_final_comparison.m` at commit
+**e9315e5**. Runs 8 and 9 had not been read by any code when this was committed (PROTOCOL_128).
 
 ## Data
 
@@ -50,3 +50,15 @@ reaching climatology), runaways (error > 2 at any h). Runs 8 and 9 pooled; 95% b
 
 Training wall-clock time for every model as fitted here (including the neural networks), forecast time per 20 steps,
 parameters, peak memory, asymptotic cost; measured with no other job running.
+
+## Implementation details fixed with the approval
+
+- Selection budget for model 8 is sequential: ridge chosen with K^h (3 settings), then the forecast rule at that
+  ridge (3 settings). Analog: 3 settings of k. Hold-out score: Q40 in POD coordinates, origins every 20 saves.
+- Normalization (mean, standard deviation, energy weights, clip ranges) from the training data of each stage
+  (selection: without the hold-out; final: all of runs 1, 2, 10, 11).
+- All forecasts are batched over origins (same arithmetic, faster). Ensembles: mean of 5 seeds' state forecasts.
+- C4b uses 20 evenly spaced origins of run 8; C4c uses seed 1 of the final model from training state run 1 save 1001.
+- **Dry run first:** with environment variable C129_DRY=1 the same script runs with tiny models (N = 300, one
+  epoch, 2 seeds) on development runs 6 and 7 instead of 8 and 9, into `long_129_dry`. It exists only to catch
+  crashes; its numbers are not results. The real run starts only if the dry run finishes.
