@@ -3,7 +3,9 @@
 clear; clc;
 root = fullfile(userpath,'drive_mirror'); addpath(fullfile(userpath,'masters-thesis-DMD','diablo_matlab'));
 dc = diablo_config('case1'); dop = diablo_operators(dc);
-out = fullfile(root,'long_129'); if ~isfolder(out), mkdir(out); end
+DRY = strcmp(getenv('C129_DRY'),'1'); TR = [8 9]; NS = 5; if DRY, TR = [6 7]; NS = 2; end
+out = fullfile(root,'long_129'); if DRY, out = fullfile(root,'long_129_dry'); end; if ~isfolder(out), mkdir(out); end
+if DRY, fprintf('DRY RUN: tiny models, development runs 6-7 stand in for the test\n'); end
 assert(~isfile(fullfile(out,'long_129_results.mat')),'Code 129 has already been run.');
 L = load(fullfile(root,'long_71','long_71_bases.mat'),'bases','Bs','cfg'); ri = find(L.cfg.ranks == 200); bas = L.bases{ri}; r = bas.r;
 st = @(i) stepsOf(root,i); H = 80; Hs = 40; holdout = 1000; batch = 50; cost = struct(); tic;
@@ -27,37 +29,37 @@ tic0 = toc; bkF = analogBank(segF,mF,sF,pF,H); clear bkS cost.analog_fit = toc-t
 tic0 = toc; A = dmdFit(segF,mF,sF); cost.dmd_fit = toc-tic0;
 
 %% 4. Random-feature EDMD, final version: ridge (K^h), then forecast rule, on the hold-out
-lams = [1e-7 1e-6 1e-5]; N = 10000; stS = bounds(segS,mS,sS); qL = zeros(3,1); U0 = (Bh(:,ho)-mS)./sS;
-for q = 1:5
+lams = [1e-7 1e-6 1e-5]; N = 10000; if DRY, N = 300; end stS = bounds(segS,mS,sS); qL = zeros(3,1); U0 = (Bh(:,ho)-mS)./sS;
+for q = 1:NS
     rf = rfMake(0.25,N,1:r,pS,q); [G,Am] = rfGram(cellfun(@(x) (x-mS)./sS,segS,'UniformOutput',false),rf);
-    for l = 1:3, M = rfSolve(G,Am,lams(l),rf,r); Y = mS+sS.*rfBatch(M,U0,Hs,0,false,stS); qL(l) = qL(l)+sum(arrayfun(@(j) hoQ(Y(:,:,j),ho(j)),1:numel(ho)))/5/numel(ho); end
+    for l = 1:3, M = rfSolve(G,Am,lams(l),rf,r); Y = mS+sS.*rfBatch(M,U0,Hs,0,false,stS); qL(l) = qL(l)+sum(arrayfun(@(j) hoQ(Y(:,:,j),ho(j)),1:numel(ho)))/NS/numel(ho); end
     clear G Am M
 end
 [~,l] = min(qL); lamF = lams(l); fprintf('RF final: hold-out Q40 by ridge %s -> %g (%.0f s)\n',mat2str(qL',4),lamF,toc);
 rules = {"K^h",0,false; "clipped reprojection",1,true; "relaxed beta = 0.1",0.1,false}; qR = zeros(3,1);
-for q = 1:5
+for q = 1:NS
     rf = rfMake(0.25,N,1:r,pS,q); [G,Am] = rfGram(cellfun(@(x) (x-mS)./sS,segS,'UniformOutput',false),rf); M = rfSolve(G,Am,lamF,rf,r); clear G Am
-    for k = 1:3, Y = mS+sS.*rfBatch(M,U0,Hs,rules{k,2},rules{k,3},stS); qR(k) = qR(k)+sum(arrayfun(@(j) hoQ(Y(:,:,j),ho(j)),1:numel(ho)))/5/numel(ho); end
+    for k = 1:3, Y = mS+sS.*rfBatch(M,U0,Hs,rules{k,2},rules{k,3},stS); qR(k) = qR(k)+sum(arrayfun(@(j) hoQ(Y(:,:,j),ho(j)),1:numel(ho)))/NS/numel(ho); end
     clear M
 end
 [~,kR] = min(qR); fprintf('RF final: hold-out Q40 by rule %s -> %s (%.0f s)\n',mat2str(qR',4),rules{kR,1},toc);
 
 %% 5. Neural networks, retrained on runs 1, 2, 10, 11 with their earlier settings (Codes 103 and 98)
-c103.d = 5; c103.width = 256; c103.Htr = 20; c103.lr_max = 1e-3; c103.lr_fallback = 3e-4; c103.batch = 5000; c103.epochs = 100; c103.l2 = 1e-6;
-[S0,T] = msSeqs(cellfun(@(x) (x-mF)./sF,segF,'UniformOutput',false),c103.d,c103.Htr); nets = cell(5,1); tic0 = toc;
-for q = 1:5
+c103.d = 5; c103.width = 256; c103.Htr = 20; c103.lr_max = 1e-3; c103.lr_fallback = 3e-4; c103.batch = 5000; c103.epochs = 100; c103.l2 = 1e-6; if DRY, c103.epochs = 1; end
+[S0,T] = msSeqs(cellfun(@(x) (x-mF)./sF,segF,'UniformOutput',false),c103.d,c103.Htr); nets = cell(NS,1); tic0 = toc;
+for q = 1:NS
     [net,~,ok] = trainMS(S0,T,r,c103,q,c103.lr_max); if ~ok, [net,~,ok] = trainMS(S0,T,r,c103,q,c103.lr_fallback); end
     nets{q} = net; fprintf('snapshot NN seed %d (finite %d), %.0f s\n',q,ok,toc-tic0);
 end
 cost.snapnn_fit = toc-tic0; clear S0 T
-c98.nfeat = 200; c98.hidden = [200 200 200 200]; c98.lambda = 1; c98.wd = 1e-6; c98.lr_max = 1e-3; c98.batch = 5000; c98.epochs = 300; c98.Htr = 20;
+c98.nfeat = 200; c98.hidden = [200 200 200 200]; c98.lambda = 1; c98.wd = 1e-6; c98.lr_max = 1e-3; c98.batch = 5000; c98.epochs = 300; c98.Htr = 20; if DRY, c98.epochs = 1; end
 cf = struct('name',"multistep",'const',0,'d',1,'multistep',1,'dmd',0); tic0 = toc;
-[mods98,R98] = trainConf(cf,segF,[],c98,1:5); cost.edmdnn_fit = toc-tic0; fprintf('EDMD with NN trained, %.0f s\n',cost.edmdnn_fit);
+[mods98,R98] = trainConf(cf,segF,[],c98,1:NS); cost.edmdnn_fit = toc-tic0; fprintf('EDMD with NN trained, %.0f s\n',cost.edmdnn_fit);
 save(fullfile(out,'models_129.mat'),'nets','mods98','R98','kA','lamF','kR','qL','qR','q4','-v7');
 
-%% 6. Test data (runs 8 and 9), read once
+%% 6. Test data (runs 8 and 9; runs 6 and 7 in a dry run), read once
 TD = struct();
-for i = [8 9]
+for i = TR
     s = st(i); n = numel(s); TD(i).B = zeros(r,n); TD(i).FE = zeros(1,n);
     for f = 1:batch:n, c = f:min(f+batch-1,n); Q = readQ(root,i,s(c),dop); TD(i).FE(c) = sum(Q.^2,1); TD(i).B(:,c) = projectQ(Q,bas); end
     TD(i).org = 51:20:n-H; fprintf('run %d: %d saves, %d origins (%.0f s)\n',i,n,numel(TD(i).org),toc);
@@ -67,7 +69,7 @@ end
 nm = ["Persistence","Climatology","Global DMD","Analog k="+kA,"Snapshot NN","EDMD with NN","RF thesis (N=5000, K^h)", ...
       "RF final ("+rules{kR,1}+")","RF final rule: K^h","RF final rule: clipped","RF final rule: beta=0.1"];
 F = cell(numel(nm),11); stF = bounds(segF,mF,sF);
-for i = [8 9]
+for i = TR
     X0 = TD(i).B(:,TD(i).org); no = numel(TD(i).org); U0 = (X0-mF)./sF;
     F{1,i} = repmat(reshape(X0,r,1,no),1,H,1); F{2,i} = repmat(mF,1,H,no);
     t0 = toc; Ud = zeros(r,H,no); u = U0; for h = 1:H, u = A*u; Ud(:,h,:) = reshape(u,r,1,no); end, F{3,i} = mF+sF.*Ud; cost.dmd_f20(i) = (toc-t0)/no/4;
@@ -76,26 +78,26 @@ for i = [8 9]
     t0 = toc; F{6,i} = edmdnnF(mods98,R98,X0,H); cost.edmdnn_f20(i) = (toc-t0)/no/4;
 end
 t0 = toc; Y8 = 0; Y9 = 0;
-for q = 1:5
-    rf = rfMake(0.25,5000,1:r,ones(r,1),q); [G,Am] = rfGram(cellfun(@(x) (x-mF)./sF,segF,'UniformOutput',false),rf); M = rfSolve(G,Am,1e-6,rf,r); clear G Am
-    Y8 = Y8+rfBatch(M,(TD(8).B(:,TD(8).org)-mF)./sF,H,0,false,stF)/5; Y9 = Y9+rfBatch(M,(TD(9).B(:,TD(9).org)-mF)./sF,H,0,false,stF)/5; clear M
+for q = 1:NS
+    Nt = 5000; if DRY, Nt = 300; end; rf = rfMake(0.25,Nt,1:r,ones(r,1),q); [G,Am] = rfGram(cellfun(@(x) (x-mF)./sF,segF,'UniformOutput',false),rf); M = rfSolve(G,Am,1e-6,rf,r); clear G Am
+    Y8 = Y8+rfBatch(M,(TD(TR(1)).B(:,TD(TR(1)).org)-mF)./sF,H,0,false,stF)/NS; Y9 = Y9+rfBatch(M,(TD(TR(2)).B(:,TD(TR(2)).org)-mF)./sF,H,0,false,stF)/NS; clear M
 end
-F{7,8} = mF+sF.*Y8; F{7,9} = mF+sF.*Y9; cost.rfthesis_total = toc-t0;
-Yr = cell(3,11); for k = 1:3, for i = [8 9], Yr{k,i} = 0; end, end; t0 = toc; tfit = 0; tfc = 0;
-for q = 1:5
+F{7,TR(1)} = mF+sF.*Y8; F{7,TR(2)} = mF+sF.*Y9; cost.rfthesis_total = toc-t0;
+Yr = cell(3,11); for k = 1:3, for i = TR, Yr{k,i} = 0; end, end; t0 = toc; tfit = 0; tfc = 0;
+for q = 1:NS
     t1 = toc; rf = rfMake(0.25,N,1:r,pF,q); [G,Am] = rfGram(cellfun(@(x) (x-mF)./sF,segF,'UniformOutput',false),rf); M = rfSolve(G,Am,lamF,rf,r); clear G Am; tfit = tfit+toc-t1;
-    for k = 1:3, for i = [8 9]
-        t1 = toc; Yr{k,i} = Yr{k,i}+rfBatch(M,(TD(i).B(:,TD(i).org)-mF)./sF,H,rules{k,2},rules{k,3},stF)/5; if k == kR, tfc = tfc+toc-t1; end
+    for k = 1:3, for i = TR
+        t1 = toc; Yr{k,i} = Yr{k,i}+rfBatch(M,(TD(i).B(:,TD(i).org)-mF)./sF,H,rules{k,2},rules{k,3},stF)/NS; if k == kR, tfc = tfc+toc-t1; end
     end, end
     if q == 1, M1 = M; end
     clear M
 end
-for i = [8 9], for k = 1:3, F{8+k,i} = mF+sF.*Yr{k,i}; end, F{8,i} = F{8+kR,i}; end
-cost.rffinal_fit_per_seed = tfit/5; cost.rffinal_f20 = tfc/(numel(TD(8).org)+numel(TD(9).org))/4; fprintf('all forecasts done (%.0f s)\n',toc);
+for i = TR, for k = 1:3, F{8+k,i} = mF+sF.*Yr{k,i}; end, F{8,i} = F{8+kR,i}; end
+cost.rffinal_fit_per_seed = tfit/NS; cost.rffinal_f20 = tfc/(numel(TD(TR(1)).org)+numel(TD(TR(2)).org))/4; fprintf('all forecasts done (%.0f s)\n',toc);
 
 %% 8. Scores
 S = struct();
-for i = [8 9]
+for i = TR
     no = numel(TD(i).org); fe = zeros(H,no); pe = fe; cl = fe;
     for j = 1:no, o = TD(i).org(j); X = TD(i).B(:,o+(1:H)); fe(:,j) = TD(i).FE(o+(1:H))'; pe(:,j) = max(fe(:,j)-sum(X.^2,1)',0); end
     for m = 1:numel(nm)
@@ -105,13 +107,13 @@ for i = [8 9]
     end
     S(1,i).pe = pe; S(1,i).fe = fe;
 end
-cv = @(m) sqrt((sum(S(m,8).e+S(1,8).pe,2)+sum(S(m,9).e+S(1,9).pe,2))./(sum(S(1,8).fe,2)+sum(S(1,9).fe,2)))';
-pq = @(m,f) [S(m,8).(f) S(m,9).(f)]; clim = cv(2);
+a1 = TR(1); a2 = TR(2); cv = @(m) sqrt((sum(S(m,a1).e+S(1,a1).pe,2)+sum(S(m,a2).e+S(1,a2).pe,2))./(sum(S(1,a1).fe,2)+sum(S(1,a2).fe,2)))';
+pq = @(m,f) [S(m,a1).(f) S(m,a2).(f)]; clim = cv(2);
 fprintf('\n%-34s %7s %7s %8s  error at h = 5/10/20/40/80      useful horizon\n','model (runs 8+9)','Q20','Q40','runaways');
 tab = zeros(numel(nm),9);
 for m = 1:numel(nm)
     c = cv(m); k = find(c >= clim,1,'first'); if isempty(k) || m == 2, k = NaN; end
-    tab(m,:) = [sqrt(mean(pq(m,'Q20').^2)) sqrt(mean(pq(m,'Q40').^2)) S(m,8).run+S(m,9).run c([5 10 20 40 80]) k];
+    tab(m,:) = [sqrt(mean(pq(m,'Q20').^2)) sqrt(mean(pq(m,'Q40').^2)) S(m,a1).run+S(m,a2).run c([5 10 20 40 80]) k];
     fprintf('%-34s %7.4f %7.4f %8d  %.3f/%.3f/%.3f/%.3f/%.3f  %g\n',nm(m),tab(m,:));
 end
 
@@ -126,12 +128,12 @@ for m = 1:7
 end
 fprintf('C3: RF final rules, Q40 runs 8+9: K^h %.4f, clipped %.4f, beta=0.1 %.4f (chosen on hold-out: %s)\n',tab(9,2),tab(10,2),tab(11,2),rules{kR,1});
 c8 = cv(8); c1 = cv(1); c4a = all(c8 < c1 & c8 < clim); fprintf('C4a: final beats persistence and climatology at every h <= 80: %d\n',c4a);
-[ek,ekP,ekT] = spectra(F{8,8},TD(8).B,TD(8).org,bas,root,st(8),dop); fprintf('C4b: energy in top 25%% of wavenumbers, forecast / truth at h = 20, 40: %.3f, %.3f; forecast / rank-200 truth: %.3f, %.3f\n',ek(1),ek(2),ekP(1),ekP(2));
-uf = (B{1}(:,1001)-mF)./sF; Ufr = rfBatch(M1,uf,5000,rules{kR,2},rules{kR,3},stF); Xfr = mF+sF.*Ufr; eRatio = mean(sum(Xfr(:,2501:end).^2,1))/mean(sum([segF{:}].^2,1));
+[ek,ekP,ekT] = spectra(F{8,a1},TD(a1).B,TD(a1).org,bas,root,st(a1),dop,a1); fprintf('C4b: energy in top 25%% of wavenumbers, forecast / truth at h = 20, 40: %.3f, %.3f; forecast / rank-200 truth: %.3f, %.3f\n',ek(1),ek(2),ekP(1),ekP(2));
+nfr = 5000; if DRY, nfr = 200; end; uf = (B{1}(:,1001)-mF)./sF; Ufr = rfBatch(M1,uf,nfr,rules{kR,2},rules{kR,3},stF); Xfr = mF+sF.*Ufr; eRatio = mean(sum(Xfr(:,round(nfr/2)+1:end).^2,1))/mean(sum([segF{:}].^2,1));
 c4c = abs(eRatio-1) <= 0.1; fprintf('C4c: free run (seed 1, 1000 time units) mean energy / training mean = %.3f -> within 10%%: %d\n',eRatio,c4c);
 fprintf('C5: final error at t = 1, 2, 4, 8: %.3f %.3f %.3f %.3f (T200, Code 122 run 3: 0.070 0.093 0.169 0.452)\n',c8([5 10 20 40]));
-fprintf('Cost: analog fit %.1f s; DMD fit %.2f s; snapshot NN training %.0f s (5 seeds); EDMD with NN training %.0f s (5 seeds); RF final fit %.0f s per seed\n',cost.analog_fit,cost.dmd_fit,cost.snapnn_fit,cost.edmdnn_fit,cost.rffinal_fit_per_seed);
-fprintf('Cost per 20-step forecast (ms, batched over origins): DMD %.3f, analog %.2f, snapshot NN %.2f, EDMD with NN %.2f, RF final %.2f (5 seeds)\n',1e3*mean(cost.dmd_f20(8:9)),1e3*mean(cost.analog_f20(8:9)),1e3*mean(cost.snapnn_f20(8:9)),1e3*mean(cost.edmdnn_f20(8:9)),1e3*cost.rffinal_f20);
+fprintf('Cost: analog fit %.1f s; DMD fit %.2f s; snapshot NN training %.0f s (%d seeds); EDMD with NN training %.0f s (%d seeds); RF final fit %.0f s per seed\n',cost.analog_fit,cost.dmd_fit,cost.snapnn_fit,NS,cost.edmdnn_fit,NS,cost.rffinal_fit_per_seed);
+fprintf('Cost per 20-step forecast (ms, batched over origins): DMD %.3f, analog %.2f, snapshot NN %.2f, EDMD with NN %.2f, RF final %.2f (%d seeds)\n',1e3*mean(cost.dmd_f20(TR)),1e3*mean(cost.analog_f20(TR)),1e3*mean(cost.snapnn_f20(TR)),1e3*mean(cost.edmdnn_f20(TR)),1e3*cost.rffinal_f20,NS);
 save(fullfile(out,'long_129_results.mat'),'tab','nm','G1','dec','c4a','ek','ekP','ekT','eRatio','c4c','cost','kA','lamF','kR','qL','qR','q4','-v7');
 fprintf('Code 129 finished (%.0f s).\n',toc);
 
@@ -181,12 +183,12 @@ for q = 1:numel(mods)
 end
 Fo = zeros(size(X0,1),H,no); for j = 1:no, Fo(:,:,j) = R.dec(U(:,:,j)); end
 end
-function [ek,ekP,ekT] = spectra(Fc,Bt,org,bas,root,s,dop)
+function [ek,ekP,ekT] = spectra(Fc,Bt,org,bas,root,s,dop,ir)
 hs = [20 40]; js = round(linspace(1,numel(org),20)); ek = zeros(1,2); ekP = ek; ekT = ek;
 for a = 1:2
     Ef = 0; Et = 0; Ep = 0;
     for j = js
-        o = org(j); h = hs(a); Ef = Ef+shell(recon(Fc(:,h,j),bas)); Ep = Ep+shell(recon(Bt(:,o+h),bas)); Et = Et+shell(readQ(root,8,s(o+h),dop));
+        o = org(j); h = hs(a); Ef = Ef+shell(recon(Fc(:,h,j),bas)); Ep = Ep+shell(recon(Bt(:,o+h),bas)); Et = Et+shell(readQ(root,ir,s(o+h),dop));
     end
     kc = numel(Et); top = round(0.75*kc):kc; ek(a) = sum(Ef(top))/sum(Et(top)); ekP(a) = sum(Ef(top))/sum(Ep(top)); ekT(a) = sum(Et(top));
 end
