@@ -1,0 +1,44 @@
+# Code 127 protocol: Lyapunov-matched relaxed reprojection
+
+Written and committed before `kolmogorov_flow_127_relaxed_reprojection.m` is run. Theory and notation:
+`notes/relaxed_reprojection_theory.md`. Goal: forecast the state accurately and for longer.
+
+## Model (no training beyond least squares)
+
+Random-feature EDMD as Code 126 "full" (rank 200, N = 5000, energy-weighted inputs, scale 0.25, ridge 1e-6 x mean
+diagonal, seeds 1-5, mean of the five state forecasts). Forecast with the relaxed map
+
+    psi_{k+1} = (1 - beta) K psi_k + beta Psi(P K psi_k),   beta in {0, 0.1, ..., 1}.
+
+beta = 0 is K^h; beta = 1 is coordinate reprojection (Code 123's re-lifting).
+
+## Step 1: the rule (training data only)
+
+For each beta and seed: run the map freely from three training states of run 1 (saves 1001, 4001, 7001) for 550
+steps with one tangent vector (Benettin method, renormalized every step, first 50 steps discarded) and take
+lambda_model = mean log growth per time unit (dt = 0.2). Average over the 3 starts and 5 seeds. A non-finite growth
+counts as +Inf.
+
+    beta* = the largest beta with mean lambda_model(beta) <= 0.31 (the flow's rate, Code 122).
+
+## Step 2: hold-out check (description only)
+
+Fits on runs 1-2 without the last 1000 saves of run 2; Q40 for every beta on the hold-out (origins every 20 saves).
+Reported: the hold-out-best beta and its distance from beta* in grid steps.
+
+## Step 3: test (final fits on all of runs 1-2)
+
+H = 80; origins every 40 saves on runs 3 and 4, every 20 on runs 6 and 7. Models: K^h (beta = 0), R (beta = 1),
+R+clip (beta = 1 with Code 126's coordinate clipping), and **beta***. Scores as Code 126: per-origin Q40, Q20,
+pooled error at h = 20, 40, 80, useful horizon, and **runaways**: origins whose relative error exceeds 2 at any
+h <= 80 (more than twice climatology; Code 126's threshold of 1 was too strict, since forecasts that have only lost
+the flow exceed 1).
+
+Decisions (95% block bootstrap, blocks of 5, 10,000 resamples, rng(1); "helps" if better by more than 1% with the
+interval below 0 on runs 3 and 4; "hurts" symmetric; otherwise "tie"; runs 6+7 pooled "confirmed" if the interval
+lies below 0):
+- D1: beta* vs K^h, Q40.
+- D2: beta* vs R+clip, Q40.
+- D3: beta* vs R, Q20 (does it keep reprojection's short-range gain? "kept" if within 1% on runs 3 and 4).
+- D4: stable = zero runaways for beta* on runs 3, 4, 6, 7.
+If beta* is 0 or 1 the rule has picked an existing protocol; that is reported as such, and D1 or D3 is then trivial.
