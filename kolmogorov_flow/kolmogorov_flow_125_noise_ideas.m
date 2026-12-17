@@ -55,9 +55,10 @@ for i = runsT
         k = find(R(i).curve(t,:) >= R(i).clim,1,'first'); if ~isempty(k), R(i).hstar(t) = k; end
         if Tm(t).M > 5, R(i).ss(t) = sqrt(mean(spr(t,:))/mean(e(Hs,:))); c = corrcoef(sqrt(spr(t,:)),sqrt(e(Hs,:))); R(i).cor(t) = c(1,2); end
         fprintf('run %d (%d origins) %-7s Q20 %.4f  Q40 %.4f  useful horizon %s saves  spread/skill %.2f  spread-error corr %.2f\n', ...
-            i,no,nm(t),R(i).Q20(t),sqrt(mean(R(i).Q40(t,:).^2)),num2str(R(i).hstar(t)),R(i).ss(t),R(i).cor(t));
+            i,no,nm(t),R(i).Q20(t),sqrt(sum(e(1:Hs,:)+pe(1:Hs,:),'all')/sum(fe(1:Hs,:),'all')),num2str(R(i).hstar(t)),R(i).ss(t),R(i).cor(t));
     end
-    fprintf('  error at h = 10/20/40/80: '); fprintf('%s %.3f/%.3f/%.3f/%.3f; ',[nm; num2cell(R(i).curve(:,[10 20 40 80]))']'); fprintf('climatology %.3f (%.0f s)\n',R(i).clim(40),toc);
+    fprintf('  error at h = 10/20/40/80:'); for t = 1:numel(Tm), fprintf(' %s %.3f/%.3f/%.3f/%.3f;',nm(t),R(i).curve(t,[10 20 40 80])); end
+    fprintf(' climatology %.3f/%.3f/%.3f/%.3f (%.0f s)\n',R(i).clim([10 20 40 80]),toc);
 end
 
 %% 4. Decisions
