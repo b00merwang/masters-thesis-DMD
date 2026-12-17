@@ -42,3 +42,18 @@ lies below 0):
 - D3: beta* vs R, Q20 (does it keep reprojection's short-range gain? "kept" if within 1% on runs 3 and 4).
 - D4: stable = zero runaways for beta* on runs 3, 4, 6, 7.
 If beta* is 0 or 1 the rule has picked an existing protocol; that is reported as such, and D1 or D3 is then trivial.
+
+## Amendment 1 (2026-12-17, before any result; the first launch was stopped after "data ready")
+
+Audit for leakage, at Brandon's request:
+1. **lambda_flow = 0.31 came from run 3**, a test run. Replaced by the same quantity measured on training run 1:
+   Code 127a runs the solver from four run-1 states (saves 1001, 3001, 5001, 7001), a reference and a 1e-2 twin each,
+   and sets lambda_flow = log(e(t=8)/e(t=1))/7 for the mean twin error curve (the Code 122 estimate, on training data).
+2. **The relaxed-reprojection idea was suggested by runs 3, 4, 6, 7** (Codes 125-126), so they cannot confirm it.
+   **Primary test: run 5** (saves after the first 250, as in Code 100), never read by any random-feature code
+   (only Codes 100 and 103 read it). Origins every 40 saves, H = 80. Decisions D1-D4 are taken on run 5 alone:
+   "helps" if better by more than 1% with the 95% interval below 0; "hurts" symmetric; otherwise "tie"; D3 "kept" if
+   within 1%; D4 stable = zero runaways on run 5. Runs 3, 4, 6, 7 are reported as development only.
+3. Unchanged and clean: the POD basis (runs 1-2 without the hold-out, Code 71); all hyperparameters (run-2 hold-out).
+   Minor, noted: the normalization and clip ranges use all of runs 1-2, including the hold-out; this affects only the
+   descriptive hold-out check of Step 2.

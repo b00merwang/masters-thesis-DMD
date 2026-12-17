@@ -6,8 +6,9 @@ out = fullfile(root,'long_127'); if ~isfolder(out), mkdir(out); end
 assert(~isfile(fullfile(out,'long_127_results.mat')),'Code 127 has already been run.');
 L = load(fullfile(root,'long_71','long_71_bases.mat'),'bases','Bs','steps','cfg'); ri = find(L.cfg.ranks == 200); bas = L.bases{ri}; r = bas.r;
 steps = L.steps(1:4);
-for ir = [6 7], dd = dir(fullfile(root,sprintf('long_run_%d',ir),'diablo.saved.*')); sv = sort(cellfun(@(x) str2double(x(end-6:end)),{dd.name})); steps{ir} = sv(251:end); end
-runsT = [3 4 6 7]; ostride = [0 0 40 40 0 20 20]; batch = 50; holdout = 1000; betas = 0:0.1:1; lamFlow = 0.31; dt = 0.2; tic;
+for ir = [5 6 7], dd = dir(fullfile(root,sprintf('long_run_%d',ir),'diablo.saved.*')); sv = sort(cellfun(@(x) str2double(x(end-6:end)),{dd.name})); steps{ir} = sv(251:end); end
+runsT = [5 3 4 6 7]; ostride = [0 0 40 40 40 20 20]; batch = 50; holdout = 1000; betas = 0:0.1:1;
+LF = load(fullfile(out,'lambda_flow_run1.mat'),'lamFlow'); lamFlow = LF.lamFlow; fprintf('lambda_flow from training run 1 (Code 127a): %.3f\n',lamFlow); dt = 0.2; tic;
 
 %% 1. Data
 B = cell(7,1); FE = cell(7,1); B{1} = L.Bs{ri,1}; B{2} = L.Bs{ri,2};
@@ -55,18 +56,18 @@ for i = runsT
     fprintf('  climatology %.3f (%.0f s)\n',T(i).clim(40),toc);
 end
 
-%% 5. Decisions
+%% 5. Decisions (primary: run 5, never read by a random-feature model; development: runs 3, 4, 6+7)
 D = struct('name',{"D1 beta* vs K^h (Q40)","D2 beta* vs R+clip (Q40)","D3 beta* vs R (Q20)"},'a',{4,4,4},'b',{1,3,2},'f',{"Q40","Q40","Q20o"});
 for d = 1:3
     a = D(d).a; b = D(d).b; f = D(d).f;
+    g5 = bootGain(T(5).(f)(a,:),T(5).(f)(b,:));
     g = [bootGain(T(3).(f)(a,:),T(3).(f)(b,:)); bootGain(T(4).(f)(a,:),T(4).(f)(b,:))]; g67 = bootGain([T(6).(f)(a,:) T(7).(f)(a,:)],[T(6).(f)(b,:) T(7).(f)(b,:)]);
-    if all(g(:,1) < -0.01) && all(g(:,3) < 0), v = "helps"; elseif all(g(:,1) > 0.01) && all(g(:,2) > 0), v = "hurts"; else, v = "tie"; end
-    if d == 3, v = "not kept"; if all(g(:,1) <= 0.01), v = "kept"; end, end
-    c = "not confirmed"; if g67(3) < 0, c = "confirmed"; end
-    fprintf('%s: run 3 %+.1f%% [%+.1f, %+.1f], run 4 %+.1f%% [%+.1f, %+.1f] -> %s; runs 6+7 %+.1f%% [%+.1f, %+.1f] -> %s\n',D(d).name,100*g',v,100*g67,c);
-    D(d).g = g; D(d).g67 = g67; D(d).v = v; D(d).c = c;
+    if g5(1) < -0.01 && g5(3) < 0, v = "helps"; elseif g5(1) > 0.01 && g5(2) > 0, v = "hurts"; else, v = "tie"; end
+    if d == 3, v = "not kept"; if g5(1) <= 0.01, v = "kept"; end, end
+    fprintf('%s, PRIMARY run 5: %+.1f%% [%+.1f, %+.1f] -> %s | development: run 3 %+.1f%% [%+.1f, %+.1f], run 4 %+.1f%% [%+.1f, %+.1f], runs 6+7 %+.1f%% [%+.1f, %+.1f]\n',D(d).name,100*g5,v,100*g',100*g67);
+    D(d).g5 = g5; D(d).g = g; D(d).g67 = g67; D(d).v = v;
 end
-stable = sum(arrayfun(@(i) T(i).run(4),runsT)) == 0; fprintf('D4 stable (zero runaways for beta*): %d\n',stable);
+stable = T(5).run(4) == 0; fprintf('D4 stable on run 5 (zero runaways for beta*): %d; development runaways runs 3/4/6/7: %s\n',stable,mat2str(arrayfun(@(i) T(i).run(4),[3 4 6 7])));
 save(fullfile(out,'long_127_results.mat'),'lam','lm','bstar','hoQ','T','D','stable','betas','-v7');
 fprintf('Code 127 finished (%.0f s).\n',toc);
 
