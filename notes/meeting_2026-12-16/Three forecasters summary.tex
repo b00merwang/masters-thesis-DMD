@@ -274,6 +274,44 @@ EDMD with NN vs snapshot NN & 3 & $-0.1$ & $[-0.9,\ +0.7]$ & 53 \\
 \textbf{In one line:} the two learned models (snapshot NN and EDMD with NN) are statistically tied; EDMD with 5,000 random features is 2--3\% better than both on every run except the 11-origin run 7, and a larger learned dictionary does not close the gap.
 
 
+\section{New Results (Codes 115--125)}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lcccc}
+\toprule
+$Q_{20}$ (lower is better) & Run 3 & Run 4 & Run 6 & Run 7 \\
+\midrule
+Random features, standardized inputs, $K^h$ & 0.415 & 0.474 & 0.381 & 0.486 \\
+Random features, energy-weighted inputs, $K^h$ & 0.388 & 0.449 & 0.352 & 0.440 \\
+Random features, energy-weighted, re-lifted & \textbf{0.363} & \textbf{0.427} & \textbf{0.319} & \textbf{0.401} \\
+\bottomrule
+\end{tabular}
+\caption{Energy-weighted inputs: $-6.3\%$, $-5.3\%$ (runs 3, 4), $-8.4\%$ (runs 6--7). Re-lifting $\psi$ at every step: a further $-6.5\%$, $-6.5\%$, $-9.7\%$. All intervals below zero; runs 6--7 read only after the models were fixed.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lp{0.55\textwidth}}
+\toprule
+Question & Answer \\
+\midrule
+More POD modes (300--2,000)? & No gain at 4 time units; 1,000 and 2,000 are 2--5\% worse. \\
+Jumps between snapshots (stride $s$)? & EDMD with NN gains 3\% at $s=4$; random features best at $s=1$. \\
+Re-lifting the learned dictionary? & 6--7\% worse (it was trained for $K^h$). \\
+Stochastic ensemble? & Energy score 26--29\% better; with noise $\times1.5$ spread/skill 0.82--0.95. Mean state unchanged. \\
+Nearest-state noise or correction? & No better than plain noise (Code 125). \\
+How chaotic is the flow? & Lyapunov time $\approx 3.2$ time units. \\
+Is 4 time units the flow's limit? & No: the exact equations from the same 200 modes have error 0.17 at 4 and 0.45 at 8 time units (model 0.47, 0.57). \\
+Open problem & Re-lifted forecasts blow up on a few starts beyond 4--8 time units. \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the pre-registered experiments since the last meeting.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{predictability.pdf}
+\caption{Run 3, four starts: error growth of solver twins (exact equations) and of the best data-driven model ($K^h$). The orange curve (exact equations started from 200 POD modes) is the target the models could, in principle, reach.}
+\end{figure}
+
 \bibliographystyle{plain}
 \small
 \bibliography{refs}
