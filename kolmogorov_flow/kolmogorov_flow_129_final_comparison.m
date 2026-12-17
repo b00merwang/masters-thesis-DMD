@@ -23,13 +23,13 @@ hoQ = @(F,o) sqrt(sum((F-Bh(:,o+(1:Hs))).^2,'all')/sum(Bh(:,o+(1:Hs)).^2,'all'))
 bkS = analogBank(segS,mS,sS,pS,H); q4 = zeros(3,1); kk = [1 5 20];
 for a = 1:3, q4(a) = mean(arrayfun(@(o) hoQ(analogF(bkS,(Bh(:,o)-mS)./sS.*pS,kk(a),Hs,mS,sS),o),ho)); end
 [~,a] = min(q4); kA = kk(a); fprintf('analog: hold-out Q40 %s -> k = %d\n',mat2str(q4',4),kA);
-tic0 = toc; bkF = analogBank(segF,mF,sF,pF,H); clear bkS cost.analog_fit = toc-tic0;
+tic0 = toc; bkF = analogBank(segF,mF,sF,pF,H); clear bkS; cost.analog_fit = toc-tic0;
 
 %% 3. Global DMD (rank 200)
 tic0 = toc; A = dmdFit(segF,mF,sF); cost.dmd_fit = toc-tic0;
 
 %% 4. Random-feature EDMD, final version: ridge (K^h), then forecast rule, on the hold-out
-lams = [1e-7 1e-6 1e-5]; N = 10000; if DRY, N = 300; end stS = bounds(segS,mS,sS); qL = zeros(3,1); U0 = (Bh(:,ho)-mS)./sS;
+lams = [1e-7 1e-6 1e-5]; N = 10000; if DRY, N = 300; end; stS = bounds(segS,mS,sS); qL = zeros(3,1); U0 = (Bh(:,ho)-mS)./sS;
 for q = 1:NS
     rf = rfMake(0.25,N,1:r,pS,q); [G,Am] = rfGram(cellfun(@(x) (x-mS)./sS,segS,'UniformOutput',false),rf);
     for l = 1:3, M = rfSolve(G,Am,lams(l),rf,r); Y = mS+sS.*rfBatch(M,U0,Hs,0,false,stS); qL(l) = qL(l)+sum(arrayfun(@(j) hoQ(Y(:,:,j),ho(j)),1:numel(ho)))/NS/numel(ho); end
