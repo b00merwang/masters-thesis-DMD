@@ -1,0 +1,19 @@
+data ready (31 s)
+hold-out iid x1: energy score 126.006, spread/skill 0.71 (266 s)
+hold-out iid x1.5: energy score 124.396, spread/skill 0.92 (446 s)
+hold-out iid x2: energy score 126.838, spread/skill 1.14 (627 s)
+hold-out block x1: energy score 123.224, spread/skill 0.85 (806 s)
+hold-out block x1.5: energy score 125.357, spread/skill 1.15 (985 s)
+chosen: iid x1.5
+iid x1, run 3: ES 137.008 | spread/skill 0.66 | ensemble-mean Q20 0.3642 | distance from mean 1.01 (1911 s)
+iid x1, run 4: ES 157.225 | spread/skill 0.73 | ensemble-mean Q20 0.4268 | distance from mean 1.03 (2774 s)
+iid x1, run 6: ES 119.082 | spread/skill 0.70 | ensemble-mean Q20 0.3183 | distance from mean 1.03 (2906 s)
+iid x1, run 7: ES 157.607 | spread/skill 0.64 | ensemble-mean Q20 0.4017 | distance from mean 1.03 (2945 s)
+iid x1.5, run 3: ES 134.080 | spread/skill 0.86 | ensemble-mean Q20 0.3655 | distance from mean 1.03 (3779 s)
+iid x1.5, run 4: ES 153.740 | spread/skill 0.88 | ensemble-mean Q20 0.4273 | distance from mean 1.05 (4606 s)
+iid x1.5, run 6: ES 116.582 | spread/skill 0.95 | ensemble-mean Q20 0.3190 | distance from mean 1.06 (4698 s)
+iid x1.5, run 7: ES 152.930 | spread/skill 0.82 | ensemble-mean Q20 0.4020 | distance from mean 1.06 (4737 s)
+
+iid x1.5 vs iid x1, energy score: run 3 -2.1% [-2.5, -1.7], run 4 -2.2% [-2.6, -1.8]; runs 6+7 -2.4% [-3.0, -1.4] -> confirmed
+Decision: calibration helps (iid x1.5)
+Code 124 finished (4737 s).
