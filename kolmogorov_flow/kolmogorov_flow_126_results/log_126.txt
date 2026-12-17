@@ -1,0 +1,35 @@
+data ready (29 s); training energy-norm max 21.75
+hold-out clip: Q40 0.4237 (159 s)
+hold-out cap: Q40 0.4237 (243 s)
+chosen stabilizer: clip
+run 3 (116 origins) K^h   Q20 0.3888  Q40 0.4722  blow-ups 5  useful horizon NaN saves  error at h = 20/40/80: 0.504/0.568/0.633
+run 3 (116 origins) R     Q20 0.3674  Q40 0.4820  blow-ups 19  useful horizon 57 saves  error at h = 20/40/80: 0.506/0.619/927
+run 3 (116 origins) clip  Q20 0.3673  Q40 0.4814  blow-ups 17  useful horizon NaN saves  error at h = 20/40/80: 0.506/0.617/0.687
+  climatology 0.867 (1493 s)
+run 4 (116 origins) K^h   Q20 0.4470  Q40 0.5419  blow-ups 13  useful horizon NaN saves  error at h = 20/40/80: 0.573/0.649/0.712
+run 4 (116 origins) R     Q20 0.4292  Q40 0.9738  blow-ups 38  useful horizon 34 saves  error at h = 20/40/80: 0.585/3.363/5.63e+05
+run 4 (116 origins) clip  Q20 0.4269  Q40 0.5543  blow-ups 33  useful horizon NaN saves  error at h = 20/40/80: 0.580/0.700/0.769
+  climatology 0.862 (2699 s)
+run 6 (23 origins) K^h   Q20 0.3528  Q40 0.4333  blow-ups 0  useful horizon NaN saves  error at h = 20/40/80: 0.458/0.536/0.614
+run 6 (23 origins) R     Q20 0.3193  Q40 0.4145  blow-ups 1  useful horizon NaN saves  error at h = 20/40/80: 0.432/0.538/0.612
+run 6 (23 origins) clip  Q20 0.3192  Q40 0.4144  blow-ups 1  useful horizon NaN saves  error at h = 20/40/80: 0.432/0.538/0.611
+  climatology 0.827 (2938 s)
+run 7 (8 origins) K^h   Q20 0.4271  Q40 0.5659  blow-ups 2  useful horizon NaN saves  error at h = 20/40/80: 0.574/0.756/0.861
+run 7 (8 origins) R     Q20 0.3816  Q40 0.5530  blow-ups 3  useful horizon 51 saves  error at h = 20/40/80: 0.540/0.784/0.952
+run 7 (8 origins) clip  Q20 0.3815  Q40 0.5531  blow-ups 3  useful horizon 51 saves  error at h = 20/40/80: 0.540/0.785/0.953
+  climatology 0.863 (3021 s)
+clip vs R (Q40): run 3 -0.1% [-0.2, -0.0], run 4 -14.5% [-19.8, -0.1] -> tie; runs 6+7 -0.0% [-0.0, +0.0] -> not confirmed
+stable: 0; guard (Q20 within 1% of R): 1
+Part 1 decision: adopted stabilizer = none
+half-data fits (3051 s)
+N=2500 fits (3062 s)
+N=10000 fits (4504 s)
+run 3 (235 origins) Q20: full (N=5000) 0.3634 | half data 0.3922 | N=2500 0.3784 | N=10000 0.3501 (5511 s)
+run 4 (234 origins) Q20: full (N=5000) 0.4268 | half data 0.4638 | N=2500 0.4441 | N=10000 0.4176 (6511 s)
+run 6 (26 origins) Q20: full (N=5000) 0.3189 | half data 0.3605 | N=2500 0.3346 | N=10000 0.3060 (6618 s)
+run 7 (11 origins) Q20: full (N=5000) 0.4013 | half data 0.4319 | N=2500 0.4238 | N=10000 0.3999 (6659 s)
+half data vs full (Q20): run 3 +8.1% [+7.0, +9.3], run 4 +9.2% [+7.8, +11.2], runs 6+7 +12.0% [+9.5, +16.2]
+N=2500 vs full (Q20): run 3 +4.2% [+3.5, +4.9], run 4 +4.0% [+3.0, +4.8], runs 6+7 +5.9% [+4.8, +8.1]
+N=10000 vs full (Q20): run 3 -3.9% [-4.5, -3.2], run 4 -2.7% [-3.4, -2.1], runs 6+7 -3.0% [-5.2, -1.9]
+Part 2 reading: data-limited = 1; feature-limited = 1
+Code 126 finished (6660 s).
