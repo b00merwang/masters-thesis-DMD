@@ -80,5 +80,5 @@ about six time units K^h is more accurate than either re-lifted forecast (h = 40
 - N = 2500 vs full: +4.2%, +4.0%; runs 6+7 +5.9% (size curve).
 
 Reading: both levers still pay at 4 time units, and data more strongly: halving the training data costs 8-12%, while
-doubling the features gains 3-4%. The ridge was not re-tuned for these variants, so both effects are conservative in
-the sense that each variant used a ridge chosen for N = 5000 on full data.
+doubling the features gains 3-4%. The ridge was not re-tuned for these variants (each used the ridge chosen for
+N = 5000 on full data), so the sizes of both effects carry that caveat.
