@@ -25,7 +25,7 @@ for ib = 1:numel(betas)
     for q = 1:5, for s = 1:3, lam(ib,q,s) = lyap(Ms{q},U1(:,starts(s)),betas(ib),550,50,dt,100*q+s); end, end
     fprintf('beta %.1f: model Lyapunov exponent %.3f per time unit (seeds/starts range %.3f to %.3f) (%.0f s)\n',betas(ib),mean(lam(ib,:,:),'all'),min(lam(ib,:,:),[],'all'),max(lam(ib,:,:),[],'all'),toc);
 end
-lm = mean(lam,[2 3]); ok = find(lm <= lamFlow); bstar = betas(max(ok)); fprintf('rule: beta* = %.1f (largest beta with lambda_model <= %.2f)\n',bstar,lamFlow);
+lm = mean(lam,[2 3]); ok = find(lm <= lamFlow); if isempty(ok), ok = 1; fprintf('no beta meets the rule; beta* set to 0 (K^h)\n'); end; bstar = betas(max(ok)); fprintf('rule: beta* = %.1f (largest beta with lambda_model <= %.2f)\n',bstar,lamFlow);
 
 %% 3. Step 2: hold-out check (description)
 Mh = fitN({U1,U2(:,1:n2-holdout)},r,pre,5000); ho = (n2-holdout+1):20:(n2-40); hoQ = zeros(numel(betas),numel(ho));
