@@ -36,7 +36,9 @@ only on runs 8+9. The same procedure is applied to rank 200 (its groups are the 
 
 ## Calibration B (description only): spectral amplitude matching
 
-Each group's forecast anomaly is rescaled so its energy equals the training mean energy of that group (phases kept).
+For each group and lead, one factor b_{g,h} = sqrt(training mean energy of the group / mean forecast energy of the
+group at lead h on the calibration runs) restores the energy the forecast loses on average, phases and sample-to-sample
+variation kept.
 This restores realistic small-scale energy by construction and must raise the squared error at long leads (the
 "double penalty"), so it is reported, not decided: AMSE (Subich et al. 2025, computed per group: amplitude term plus
 2 max(P_f, P_t)(1 - coherence)), the energy ratio by scale at h = 5, 20, 40, and Q20.
@@ -73,3 +75,10 @@ so runs could in principle synchronize. Checked on runs 8 vs 9 and 10 vs 11 (ran
 the distance between the two runs at equal relative time (1.365, 1.529, in units of the rms state) equals the distance
 with a 137-save shift (1.379, 1.507), close to the independent value 1.41; correlations 0.04 vs 0.02 and -0.20 vs -0.17.
 The shared noise does not make runs similar, so test runs are independent of training and calibration runs.
+
+## Amendment 1 (2026-12-18, before the real run): calibration B made lead-dependent
+
+The dry run showed that rescaling every forecast to the training mean energy (the first wording of calibration B) also
+distorts accurate short-lead forecasts whose true energy differs from the mean. Calibration B is now one factor per
+group and lead fitted on the calibration runs (above), restoring only the average lost energy. Calibration B decides
+nothing; the decisions and calibration A are unchanged. Dry run repeated.

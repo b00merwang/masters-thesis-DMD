@@ -56,20 +56,21 @@ for a = 1:2
     clear Z
 end
 %% 4. Calibration A: one factor per group and lead, fitted on the calibration runs
-C = cell(1,2); tA = zeros(1,2);
+C = cell(1,2); MPf = cell(1,2); tA = zeros(1,2);
 for a = 1:2
-    tic; ng = max(P(a).g); num = zeros(ng,H); den = zeros(ng,H);
+    tic; ng = max(P(a).g); num = zeros(ng,H); den = zeros(ng,H); ncal = 0;
     for i = CAL
         for j = 1:numel(org{i})
             Fa = P(a).s.*Y{a,i}(:,:,j); Ta = X{i}(P(a).rows,org{i}(j)+(1:H))-P(a).m;
-            num = num+accum(P(a).g,Fa.*Ta,ng); den = den+accum(P(a).g,Fa.^2,ng);
+            num = num+accum(P(a).g,Fa.*Ta,ng); den = den+accum(P(a).g,Fa.^2,ng); ncal = ncal+1;
         end
     end
-    C{a} = num./max(den,eps); tA(a) = toc;
+    C{a} = num./max(den,eps); MPf{a} = den/ncal; tA(a) = toc;
     fprintf('calibration A, rank %d: factors at h = 1, 5, 20, 40 range %s\n',rk(a),mat2str([min(C{a}(:,[1 5 20 40]));max(C{a}(:,[1 5 20 40]))],3));
 end
 Eg = cell(1,2); for a = 1:2, A0 = [X{TRN}]; A0 = A0(P(a).rows,:)-P(a).m; Eg{a} = accumarray(P(a).g,sum(A0.^2,2),[max(P(a).g) 1])/size(A0,2); clear A0; end
-save(fullfile(out,'calibration_137.mat'),'C','Eg','-v7');
+Bf = cell(1,2); for a = 1:2, Bf{a} = sqrt(Eg{a}./max(MPf{a},eps)); end
+save(fullfile(out,'calibration_137.mat'),'C','Eg','Bf','-v7');
 %% 5. Sealed test: read run 18 once (dry run: runs 6-7)
 tp = zeros(2,NS);
 for i = TE
@@ -94,7 +95,7 @@ for i = TE
         tic;
         for j = 1:no
             o = org{i}(j); T = X{i}(P(a).rows,o+(1:H)); Ta = T-P(a).m; Fa = P(a).s.*Y{a,i}(:,:,j);
-            FA = cal(Fa,C{a},P(a).g); FB = Fa.*sqrt(Eg{a}(P(a).g,:)./max(accumExpand(P(a).g,Fa.^2,ng),eps));
+            FA = cal(Fa,C{a},P(a).g); FB = cal(Fa,Bf{a},P(a).g);
             Fs = {Fa,FA,FB}; pe(:,j) = max(fe(:,j)-sum(T.^2,1)',0);
             for v = 1:3, e(:,j,v) = sum((Fs{v}-Ta).^2,1)'; am(:,j,v) = amse(Fs{v},Ta,P(a).g,ng); end
             if a == 2, sm = isSmall; es(:,j,1) = sum((Fa(sm,:)-Ta(sm,:)).^2,1)'; es(:,j,2) = sum((FA(sm,:)-Ta(sm,:)).^2,1)'; ec(:,j) = sum(Ta(sm,:).^2,1)';
@@ -130,7 +131,6 @@ save(fullfile(out,nm2),'R','C','d1','d2','g200','-v7'); fprintf('Code 137 finish
 % ============================================================== helpers
 function s = pf(b), if b, s = "PASS"; else, s = "FAIL"; end, end
 function S = accum(g,V,ng), S = zeros(ng,size(V,2)); for c = 1:size(V,2), S(:,c) = accumarray(g,V(:,c),[ng 1]); end, end
-function E = accumExpand(g,V,ng), S = accum(g,V,ng); E = S(g,:); end
 function FA = cal(Fa,C,g), FA = Fa.*C(g,1:size(Fa,2)); end
 function a = amse(F,T,g,ng)
 pf_ = accum(g,F.^2,ng); pt = accum(g,T.^2,ng); cr = accum(g,F.*T,ng); coh = cr./max(sqrt(pf_.*pt),eps);
