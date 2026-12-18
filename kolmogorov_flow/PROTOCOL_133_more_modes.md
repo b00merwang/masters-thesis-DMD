@@ -47,3 +47,5 @@ small-scale state the large scales determine; model 2's measures how much of the
 The first run (03:03-03:08) crashed in a consistency check after projecting the data and before any fit or score:
 the load of the Code 71 basis file omitted the field `Bs`. Fixed by loading it; nothing else changed. Because the
 Code 134 simulations started at 03:08 (one job at a time), the rerun is queued to start when they finish.
+Update (2026-12-18 10:15): the rerun runs on the Windows PC (same script, `userpath` = Documents\MATLAB there), queued
+by `queue_133.ps1` to start when the runs 12-16 solvers exit; log in `log_133_win.txt`.
