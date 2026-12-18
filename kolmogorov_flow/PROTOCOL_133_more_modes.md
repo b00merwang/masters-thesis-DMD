@@ -41,3 +41,9 @@ misses the small-scale dynamics. Added, as description: for models 2 and 3, the 
 climatology and the relative error on modes 1-200, each at h = 1, 2, 5, 10, 20, 40 saves (runs 8+9). Model 3's small
 scales are a function of its large scales by construction, so its small-scale skill measures how much of the
 small-scale state the large scales determine; model 2's measures how much of the small-scale dynamics it forecasts.
+
+## Amendment 3 (2026-12-18): crash fix, rerun queued after the Code 134 simulations
+
+The first run (03:03-03:08) crashed in a consistency check after projecting the data and before any fit or score:
+the load of the Code 71 basis file omitted the field `Bs`. Fixed by loading it; nothing else changed. Because the
+Code 134 simulations started at 03:08 (one job at a time), the rerun is queued to start when they finish.

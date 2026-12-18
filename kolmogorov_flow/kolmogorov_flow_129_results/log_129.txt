@@ -1,0 +1,68 @@
+training saves: [9755 9755 9011 9004] (selection drops the last 1000 of run 2) (49 s)
+analog: hold-out Q40 [0.5611 0.531 0.4558] -> k = 20
+RF final: hold-out Q40 by ridge [0.3995 0.3959 0.4049] -> 1e-06 (1134 s)
+RF final: hold-out Q40 by rule [0.3959 0.3886 0.3803] -> relaxed beta = 0.1 (1841 s)
+    seed 1 epoch 50 loss 0.7815
+    seed 1 epoch 100 loss 0.7681
+snapshot NN seed 1 (finite 1), 1260 s
+    seed 2 epoch 50 loss 0.7821
+    seed 2 epoch 100 loss 0.7682
+snapshot NN seed 2 (finite 1), 2530 s
+    seed 3 epoch 50 loss 0.7809
+    seed 3 epoch 100 loss 0.7673
+snapshot NN seed 3 (finite 1), 3867 s
+    seed 4 epoch 50 loss 0.7810
+    seed 4 epoch 100 loss 0.7673
+snapshot NN seed 4 (finite 1), 5198 s
+    seed 5 epoch 50 loss 0.7812
+    seed 5 epoch 100 loss 0.7676
+snapshot NN seed 5 (finite 1), 6436 s
+  multistep seed 1 epoch 100 loss 0.9393
+  multistep seed 1 epoch 200 loss 0.9025
+  multistep seed 1 epoch 300 loss 0.8926
+  multistep seed 2 epoch 100 loss 0.9355
+  multistep seed 2 epoch 200 loss 0.9009
+  multistep seed 2 epoch 300 loss 0.8908
+  multistep seed 3 epoch 100 loss 0.9344
+  multistep seed 3 epoch 200 loss 0.8970
+  multistep seed 3 epoch 300 loss 0.8918
+  multistep seed 4 epoch 100 loss 0.9407
+  multistep seed 4 epoch 200 loss 0.8967
+  multistep seed 4 epoch 300 loss 0.8922
+  multistep seed 5 epoch 100 loss 0.9337
+  multistep seed 5 epoch 200 loss 0.9029
+  multistep seed 5 epoch 300 loss 0.8917
+EDMD with NN trained, 9682 s
+run 8: 5003 saves, 244 origins (17977 s)
+run 9: 5011 saves, 245 origins (17991 s)
+all forecasts done (19258 s)
+
+model (runs 8+9)                       Q20     Q40 runaways  error at h = 5/10/20/40/80      useful horizon
+Persistence                         0.5058  0.6063        0  0.366/0.516/0.646/0.722/0.822  NaN
+Climatology                         0.8563  0.8569        0  0.858/0.858/0.858/0.858/0.859  NaN
+Global DMD                          0.4642  0.5473        0  0.346/0.481/0.583/0.638/0.707  NaN
+Analog k=20                         0.4631  0.5355        0  0.402/0.455/0.536/0.640/0.781  NaN
+Snapshot NN                         0.4092  0.4866        0  0.317/0.426/0.507/0.583/0.677  NaN
+EDMD with NN                        0.4196  0.4978        0  0.320/0.435/0.524/0.589/0.674  NaN
+RF thesis (N=5000, K^h)             0.4107  0.4911        0  0.308/0.425/0.517/0.585/0.676  NaN
+RF final (relaxed beta = 0.1)       0.3533  0.4501        0  0.242/0.361/0.465/0.569/0.718  NaN
+RF final rule: K^h                  0.3753  0.4669        0  0.252/0.385/0.491/0.572/0.668  NaN
+RF final rule: clipped              0.3232  0.4458        0  0.207/0.315/0.451/0.591/0.711  NaN
+RF final rule: beta=0.1             0.3533  0.4501        0  0.242/0.361/0.465/0.569/0.718  NaN
+
+C1/C2: final model vs each model (per-origin, runs 8+9 pooled; negative = final better)
+  vs Persistence                    Q40 -26.1% [-27.1, -25.1] better | Q20 -30.2% [-31.1, -29.3] better
+  vs Climatology                    Q40 -49.2% [-51.3, -46.9] better | Q20 -60.0% [-61.5, -58.2] better
+  vs Global DMD                     Q40 -18.1% [-18.9, -17.2] better | Q20 -23.9% [-24.7, -23.2] better
+  vs Analog k=20                    Q40 -15.7% [-16.8, -14.5] better | Q20 -23.4% [-24.3, -22.4] better
+  vs Snapshot NN                    Q40 -7.8% [-8.7, -7.0] better | Q20 -13.8% [-14.5, -13.1] better
+  vs EDMD with NN                   Q40 -9.9% [-10.7, -9.0] better | Q20 -15.8% [-16.5, -15.1] better
+  vs RF thesis (N=5000, K^h)        Q40 -8.7% [-9.5, -7.9] better | Q20 -14.0% [-14.7, -13.3] better
+C3: RF final rules, Q40 runs 8+9: K^h 0.4669, clipped 0.4458, beta=0.1 0.4501 (chosen on hold-out: relaxed beta = 0.1)
+C4a: final beats persistence and climatology at every h <= 80: 1
+C4b: energy in top 25% of wavenumbers, forecast / truth at h = 20, 40: 0.000, 0.000; forecast / rank-200 truth: 0.217, 0.143
+C4c: free run (seed 1, 1000 time units) mean energy / training mean = 0.992 -> within 10%: 1
+C5: final error at t = 1, 2, 4, 8: 0.242 0.361 0.465 0.569 (T200, Code 122 run 3: 0.070 0.093 0.169 0.452)
+Cost: analog fit 0.0 s; DMD fit 0.11 s; snapshot NN training 6436 s (5 seeds); EDMD with NN training 9682 s (5 seeds); RF final fit 110 s per seed
+Cost per 20-step forecast (ms, batched over origins): DMD 0.018, analog 0.89, snapshot NN 1.17, EDMD with NN 0.29, RF final 99.45 (5 seeds)
+Code 129 finished (19449 s).

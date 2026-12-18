@@ -1,0 +1,17 @@
+rank 200: 9 wavenumber blocks, training energy captured 0.9960 (missing 0.0040, rms fraction 0.064) (94 s)
+rank 1000: 20 wavenumber blocks, training energy captured 0.9997 (missing 0.0003, rms fraction 0.016) (94 s)
+rank-1000 coordinates beyond the rank-200 modes: 800; rank-200 rows mapped: 200 (94 s)
+run 1 projected (9755 saves) (123 s)
+run 2 projected (9755 saves) (153 s)
+run 10 projected (9011 saves) (180 s)
+run 11 projected (9004 saves) (207 s)
+run 3 projected (4766 saves) (222 s)
+run 4 projected (4749 saves) (236 s)
+run 8 projected (5003 saves) (251 s)
+run 9 projected (5011 saves) (266 s)
+{Unrecognized field name "Bs".
+
+Error in kolmogorov_flow_133_more_modes (line 48)
+assert(max(abs(X{1,1}-L.Bs{ri0(L),1}),[],'all') < 1e-8,'rank-200 projection differs from Code 71');
+                      ^^^^^^^^^^^^^^
+} 

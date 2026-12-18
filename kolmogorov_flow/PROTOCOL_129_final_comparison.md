@@ -62,3 +62,49 @@ parameters, peak memory, asymptotic cost; measured with no other job running.
 - **Dry run first:** with environment variable C129_DRY=1 the same script runs with tiny models (N = 300, one
   epoch, 2 seeds) on development runs 6 and 7 instead of 8 and 9, into `long_129_dry`. It exists only to catch
   crashes; its numbers are not results. The real run starts only if the dry run finishes.
+
+## Outcome (recorded after the run, 2026-12-18)
+
+Ran on the Mac in 5.4 hours (frozen code e9315e5; dry run passed first). Runs 8 and 9: 244 + 245 origins.
+
+**Hold-out choices:** analog k = 20 (Q40 0.561 / 0.531 / 0.456 for k = 1, 5, 20); ridge 1e-6 (0.3995 / 0.3959 /
+0.4049); forecast rule **relaxed beta = 0.1** (K^h 0.3959, clipped reprojection 0.3886, beta = 0.1 0.3803).
+
+| Model (runs 8+9) | Q20 | Q40 | Runaways | Error at h = 5 / 10 / 20 / 40 / 80 |
+|---|---|---|---|---|
+| Persistence | 0.506 | 0.606 | 0 | 0.366 / 0.516 / 0.646 / 0.722 / 0.822 |
+| Climatology | 0.856 | 0.857 | 0 | 0.858 / 0.858 / 0.858 / 0.858 / 0.859 |
+| Global DMD | 0.464 | 0.547 | 0 | 0.346 / 0.481 / 0.583 / 0.638 / 0.707 |
+| Analog, k = 20 | 0.463 | 0.536 | 0 | 0.402 / 0.455 / 0.536 / 0.640 / 0.781 |
+| Snapshot NN | 0.409 | 0.487 | 0 | 0.317 / 0.426 / 0.507 / 0.583 / 0.677 |
+| EDMD with NN | 0.420 | 0.498 | 0 | 0.320 / 0.435 / 0.524 / 0.589 / 0.674 |
+| RF thesis (N = 5000, K^h) | 0.411 | 0.491 | 0 | 0.308 / 0.425 / 0.517 / 0.585 / 0.676 |
+| **RF final (beta = 0.1)** | **0.353** | **0.450** | 0 | 0.242 / 0.361 / 0.465 / 0.569 / 0.718 |
+| RF final rule: K^h | 0.375 | 0.467 | 0 | 0.252 / 0.385 / 0.491 / 0.572 / 0.668 |
+| RF final rule: clipped | 0.323 | 0.446 | 0 | 0.207 / 0.315 / 0.451 / 0.591 / 0.711 |
+
+**C1/C2 (final model vs each, per-origin, 95% intervals): better than every model on both Q40 and Q20.**
+Q40: persistence -26.1%, climatology -49.2%, global DMD -18.1%, analog -15.7%, snapshot NN -7.8% [-8.7, -7.0],
+EDMD with NN -9.9% [-10.7, -9.0], **RF thesis -8.7% [-9.5, -7.9]**. Q20: -30.2, -60.0, -23.9, -23.4, -13.8, -15.8,
+**-14.0%** respectively; all intervals below zero.
+
+**C3 (description):** on runs 8+9 clipped reprojection has the lowest Q40 (0.446) and Q20 (0.323), slightly ahead of
+the hold-out choice beta = 0.1 (0.450, 0.353); K^h is best at h = 80 (0.668). The hold-out ranking (beta = 0.1 first)
+did not carry over exactly; the three rules are within 5% of one another at Q40.
+
+**C4 (not a bad model):** (a) beats persistence and climatology at every h <= 80: yes. (b) energy in the top 25% of
+resolved wavenumbers, forecast / full truth = 0.000 at h = 20 and 40 (the rank-200 basis carries none there);
+forecast / rank-200 truth = 0.217 and 0.143: even within the 200 modes the forecast keeps only 14-22% of the
+small-scale energy (the forecasts are smooth). (c) free run of 1000 time units: mean energy / training mean = 0.992,
+within 10%: yes.
+
+**C5:** final error at t = 1, 2, 4, 8 = 0.242, 0.361, 0.465, 0.569 vs the T200 bound (run 3) 0.070, 0.093, 0.169,
+0.452: the gap to the exact-equation bound remains about 3x at short range.
+
+**Cost (otherwise idle Mac):** training 110 s per seed for RF final (N = 10000), 6,436 s for the snapshot NN and
+9,682 s for EDMD with NN (5 seeds each), 0.1 s for global DMD, analog none. Forecast per 20 steps (batched over
+origins, 5 seeds): RF final 99 ms, snapshot NN 1.2 ms, EDMD with NN 0.29 ms, analog 0.89 ms, DMD 0.02 ms.
+The random-feature model trains 60-90x faster than the networks and forecasts about 100x slower.
+
+Note: Code 133 (queued next) crashed after reading data, before fitting or scoring anything (missing field in a load
+call); see PROTOCOL_133 amendment 3.

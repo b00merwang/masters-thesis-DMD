@@ -4,7 +4,7 @@ clear; clc;
 root = fullfile(userpath,'drive_mirror'); addpath(fullfile(userpath,'masters-thesis-DMD','diablo_matlab'));
 dc = diablo_config('case1'); dop = diablo_operators(dc); out = fullfile(root,'long_133'); if ~isfolder(out), mkdir(out); end
 assert(~isfile(fullfile(out,'long_133_results.mat')),'Code 133 has already been run.');
-L = load(fullfile(root,'long_71','long_71_bases.mat'),'bases','steps','cfg'); steps = L.steps; cfg.holdout = 1000;
+L = load(fullfile(root,'long_71','long_71_bases.mat'),'bases','Bs','steps','cfg'); steps = L.steps; cfg.holdout = 1000;
 M129 = load(fullfile(root,'long_129','models_129.mat'),'lamF','kR'); rules = {"K^h",0,false; "clipped reprojection",1,true; "relaxed beta = 0.1",0.1,false}; rl = rules(M129.kR,:);
 ranks = [200 1000]; nR = 2; H = 40; N = 10000;
 k = 256; nq = k/2+1; fw = 2*ones(nq,1); fw([1 end]) = 1; batch = 50; tic;
