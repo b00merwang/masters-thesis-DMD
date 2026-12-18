@@ -1,7 +1,7 @@
 # Code 137 protocol: scale-by-scale calibration of 1,000-mode Koopman forecasts
 
-DRAFT (self-checked three times against: can a bad model pass, is the test run untouched, are baselines treated
-equally, is the point forecast the best estimate, are limitations stated), awaiting Brandon's approval. Not run.
+Status: **APPROVED** by Brandon (2026-12-18 14:55), after a fourth check focused on leakage (below). Code:
+`kolmogorov_flow_137_calibration.m`. Not run.
 
 Why: Code 133 showed the rank-1000 random-feature EDMD forecast loses accuracy on the large scales and lets the small
 scales die out. Weather models fix the analogous problems by post-processing forecasts per lead time (model output

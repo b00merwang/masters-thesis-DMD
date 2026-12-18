@@ -90,3 +90,7 @@ so runs could in principle synchronize. Checked on runs 8 vs 9 and 10 vs 11 (ran
 the distance between the two runs at equal relative time (1.365, 1.529, in units of the rms state) equals the distance
 with a 137-save shift (1.379, 1.507), close to the independent value 1.41; correlations 0.04 vs 0.02 and -0.20 vs -0.17.
 The shared noise does not make runs similar, so test runs are independent of training and calibration runs.
+
+Dry run: first attempt stopped when reading the stand-in test runs (an anonymous function held the data from before
+they were read); fixed (commit 822deee), second attempt passed 15:00 (`long_136_dry`; numbers not results).
+**Frozen code: commit 822deee.**
