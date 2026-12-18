@@ -1,0 +1,67 @@
+# Code 137 protocol: scale-by-scale calibration of 1,000-mode Koopman forecasts
+
+DRAFT (self-checked three times against: can a bad model pass, is the test run untouched, are baselines treated
+equally, is the point forecast the best estimate, are limitations stated), awaiting Brandon's approval. Not run.
+
+Why: Code 133 showed the rank-1000 random-feature EDMD forecast loses accuracy on the large scales and lets the small
+scales die out. Weather models fix the analogous problems by post-processing forecasts per lead time (model output
+statistics) and by correcting spectral amplitude (Subich et al. 2025, AMSE). Calibrating a Koopman/EDMD forecast scale
+by scale and lead by lead was not found in the literature check of 2026-12-18.
+
+## New sealed test run
+
+Run 18 (started 2026-12-18 14:55): Code 62 save at step 250000 (unused; neighbours used at 240000 and 270000; the first 250 saves of every run are
+discarded, 25 time units, about 8 Lyapunov times), same binary and inputs as run 17, 5,251 saves. Sealed until this
+code is frozen and dry-run: only save count and file sizes are looked at.
+
+## Data
+
+Training: runs 1, 2, 10-15. Calibration (fitting the factors below) and every choice: runs 8+9. Test: run 18, once.
+Basis: the rank-1000 basis of Codes 133/135/136 (first 200 modes = Code 71's rank-200 basis).
+
+## Base models (refitted on the 8 training runs, Code 129 settings: energy-weighted inputs, N = 10000, ridge 1e-6,
+relaxed beta = 0.1, 5 seeds, forecast = seed mean)
+
+- Rank 1000 in one model (the 1,000-mode model of Code 133).
+- Rank 200 (the thesis' best model).
+
+## Calibration A (decision): per-scale, per-lead scaling toward climatology
+
+Coordinates are grouped by wavenumber block of the basis and, within a block, into the first-200 (large) and
+beyond-200 (small) modes: at most 40 groups g. For each group and lead h = 1..40, one factor
+c_{g,h} = sum <F'_g, T'_g> / sum <F'_g, F'_g> over all calibration origins (runs 8+9, every 20 saves),
+where F' and T' are the forecast and the truth minus the training mean. Calibrated forecast: m + c_{g,h} F'_g.
+This is the mean-square-optimal rescaling for each group and lead (it can shrink toward the mean or amplify), fitted
+only on runs 8+9. The same procedure is applied to rank 200 (its groups are the first-200 parts).
+
+## Calibration B (description only): spectral amplitude matching
+
+Each group's forecast anomaly is rescaled so its energy equals the training mean energy of that group (phases kept).
+This restores realistic small-scale energy by construction and must raise the squared error at long leads (the
+"double penalty"), so it is reported, not decided: AMSE (Subich et al. 2025, computed per group: amplitude term plus
+2 max(P_f, P_t)(1 - coherence)), the energy ratio by scale at h = 5, 20, 40, and Q20.
+
+## Decisions on run 18
+
+1. **Calibration helps the 1,000-mode model:** calibrated rank-1000 Q20 lower than uncalibrated rank-1000 Q20 by more
+   than 1%, 95% block-bootstrap interval below 0.
+2. **1,000 modes without losing accuracy:** calibrated rank-1000 Q20 not worse than calibrated rank-200 Q20 by more
+   than 1% (upper end of the interval below +1%). Calibrated against calibrated, so rank 200 gets the same help.
+
+Reported: Q2, Q5, Q40 for all four (two models, with and without A); small-scale skill against climatology at
+h = 1, 2, 5, 10, 20, 40 with and without A; the factors c_{g,h} (how much each scale is shrunk or amplified per lead);
+Calibration B as above; cost of the calibration (fit and apply).
+
+## Self-check notes
+
+- A bad model cannot pass decision 1 by construction: the factors come from runs 8+9 and are tested on run 18; if the
+  base forecast's scale errors are not systematic, calibration does nothing or hurts. Decision 1 alone is a weak bar
+  (uncalibrated rank 1000 is 5% worse than rank 200 in Code 133), so decision 2 is the real test.
+- Calibration B passes energy checks by construction; that is why it decides nothing.
+- Limitations: one test run (about 245 autocorrelated origins); runs 8+9 are used for fitting a fourth time
+  (Codes 129, 133, 135); about 1,600 factors per model fitted from about 490 origins x many coordinates per group.
+
+Dry run first (runs 6-7 stand in for run 18, runs 3-4 for the calibration runs, tiny settings), frozen commit
+recorded here, then the real run, one job at a time, after Code 136.
+
+Not allowed: any change after run 18 is read, a second look, any fitting on run 18.
