@@ -60,3 +60,23 @@ This makes "first 200 modes = the rank-200 basis" exact on any machine. No data 
 Update (2026-12-18 10:47): the queue started Code 133 at 10:34 (it saw no solver running after the interruption in
 PROTOCOL_134 amendment 2) with the script from before amendment 4; it was stopped by hand during data projection, before
 any fit or score, because it would have failed the rank-200 check. Requeued (`queue_133_135.ps1`) behind runs 12-15.
+
+## Outcome (rerun on the Windows PC, 2026-12-18 12:35-13:18, 2548 s)
+
+**Decision 1: rank 200 stays.** Rank 1000 is worse on the full field: Q20 0.3698 vs 0.3529 (+4.9% [+4.5, +5.3] on runs
+8+9; +4.1% [+3.7, +4.6] on runs 3+4); Q5 +10.0%, Q40 +2.6%. Its large scales are also worse (relative error on modes
+1-200 at h = 5 saves 0.258 vs 0.234): fitting 800 extra coordinates costs accuracy on the energetic ones.
+
+**Decision 2: the slaved small scales do not help** (Q20 -0.0%, Q5 -0.4%). Small-scale skill of the slaved closure is
+at most 0.07: the large scales determine little of the small-scale state.
+
+Small scales (modes 201-1000), rank 1000, runs 8+9: skill against climatology 0.672, 0.286, -0.006, 0.000, 0.005, 0.002
+at h = 1, 2, 5, 10, 20, 40 saves, so above 0.1 for 2 saves (0.4 time units, about 1/8 of a Lyapunov time). Skill
+against persistence 0.09-0.49 (the forecast relaxes to the mean, which beats persistence later).
+
+Dynamics capture (free run, seed 1): large-scale energy ratio 0.992 (200 + slaved) and 0.949 (rank 1000); small-scale
+energy ratio 0.034 and 0.012. In the model's own dynamics the small scales die out almost completely.
+
+Reading: with this model and data the extra modes are forecast for about 0.4 time units and are not sustained as
+dynamics. Code 135 (more data, scale-aware weighting, more features) tests whether that changes; its frozen dynamics
+criteria (small-scale skill at h = 5 above 0, small-scale energy ratio 0.8-1.2) are demanding given these numbers.
