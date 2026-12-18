@@ -1,7 +1,6 @@
 # Code 136 protocol: a 1,000-mode model built in two scales, with a stochastic small-scale closure
 
-DRAFT v3 (self-checked: can a bad model pass, is run 17 untouched, are baselines equal, is the point forecast the
-best estimate, are limitations stated), awaiting Brandon's approval. Not run. Written after Code 133 (rank 1000 in one model: large scales worse, small
+Status: **APPROVED** by Brandon (2026-12-18 14:39), v3. Not run. Code: `kolmogorov_flow_136_two_scale.m`. Written after Code 133 (rank 1000 in one model: large scales worse, small
 scales forecastable for about 2 saves, small-scale energy dies out in a free run) and before Code 135's result.
 
 Goal (Brandon): keep 1,000 POD modes; capture the small-scale dynamics, then forecast them.
@@ -73,3 +72,13 @@ Dry run first (runs 6-7 stand in for run 17, tiny settings), then frozen commit 
 job at a time (after Code 135 and run 17 finish).
 
 Not allowed: any change after run 17 is read, a second look, any tuning on run 17.
+
+## Details fixed in the code before the dry run (no data beyond training and hold-out read)
+
+- phi uses the same construction as the large-scale model: W = 0.25 randn(N_s, 200)/sqrt(200) acting on the
+  energy-weighted large state, b uniform on [0, 2 pi], seed 1.
+- The delay choice (first step) uses the middle ridge 1e-4; the ridge is then chosen at the chosen d.
+- "Grows without bound": non-finite, or mean small-scale energy over the last 100 free-run steps above 100 times the
+  training mean.
+- The 200 + slaved baseline is Code 133's model 3 refitted on the 8 runs; rank 1000 in one model uses Code 129's
+  settings (energy-weighted, N = 10000, ridge 1e-6, relaxed beta = 0.1).
