@@ -33,3 +33,11 @@ run 1 save 1001, with the mean energy of the large scales (modes 1-200) and of t
 its second half, divided by the training means. A ratio near 1 means the model keeps the right amount of energy at
 each scale; near 0 means the small scales die out. Together with the small-scale skill curve this says whether the
 extra modes carry real dynamics or only noise. Codes 131 and 132 were dropped from the queue at Brandon's request.
+
+## Amendment 2 (2026-12-17, before the run): scale-by-scale scores
+
+Brandon's point: the full-field error is dominated by the energetic large eddies, so it can rate a model well while it
+misses the small-scale dynamics. Added, as description: for models 2 and 3, the skill on modes 201-1000 against
+climatology and the relative error on modes 1-200, each at h = 1, 2, 5, 10, 20, 40 saves (runs 8+9). Model 3's small
+scales are a function of its large scales by construction, so its small-scale skill measures how much of the
+small-scale state the large scales determine; model 2's measures how much of the small-scale dynamics it forecasts.

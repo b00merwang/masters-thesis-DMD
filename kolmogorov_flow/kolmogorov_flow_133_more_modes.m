@@ -75,23 +75,26 @@ for iR = 1:nR
         clear M; fprintf('rank %d seed %d (%.0f s)\n',r,q,toc);
     end
     for i = tr
-        no = numel(org{i}); e = zeros(H,no); fe = e; pe = e; es = e; ep = e; ec = e;
+        no = numel(org{i}); e = zeros(H,no); fe = e; pe = e; es = e; ep = e; ec = e; eb = e; nb = e;
         for j = 1:no
             o = org{i}(j); Xt = X{iR,i}(:,o+(1:H)); Fc = mF+sF.*Y{i}(:,:,j); e(:,j) = sum((Fc-Xt).^2,1)'; fe(:,j) = FE{i}(o+(1:H))'; pe(:,j) = max(fe(:,j)-sum(Xt.^2,1)',0);
-            if iR == 2, es(:,j) = sum((Fc(small,:)-Xt(small,:)).^2,1)'; ep(:,j) = sum((X{iR,i}(small,o)-Xt(small,:)).^2,1)'; ec(:,j) = sum((mF(small)-Xt(small,:)).^2,1)'; end
+            if iR == 2, eb(:,j) = sum((Fc(big,:)-Xt(big,:)).^2,1)'; nb(:,j) = sum(Xt(big,:).^2,1)'; es(:,j) = sum((Fc(small,:)-Xt(small,:)).^2,1)'; ep(:,j) = sum((X{iR,i}(small,o)-Xt(small,:)).^2,1)'; ec(:,j) = sum((mF(small)-Xt(small,:)).^2,1)'; end
         end
         if iR == 1
-            e3 = zeros(H,no); pe3 = e3;
+            e3 = zeros(H,no); pe3 = e3; es3 = e3; ec3 = e3; eb3 = e3; nb3 = e3;
             for j = 1:no
                 o = org{i}(j); Xt = X{2,i}(:,o+(1:H)); F3 = zeros(1000,H); F3(big,:) = mF+sF.*Y{i}(:,:,j); F3(small,:) = Ysl{i}(:,:,j);
                 e3(:,j) = sum((F3-Xt).^2,1)'; pe3(:,j) = max(fe(:,j)-sum(Xt.^2,1)',0);
+                es3(:,j) = sum((F3(small,:)-Xt(small,:)).^2,1)'; ec3(:,j) = sum((msm-Xt(small,:)).^2,1)';
+                eb3(:,j) = sum((F3(big,:)-Xt(big,:)).^2,1)'; nb3(:,j) = sum(Xt(big,:).^2,1)';
             end
             Res(3,i).Q5 = sqrt((sum(e3(1:5,:),1)+sum(pe3(1:5,:),1))./sum(fe(1:5,:),1)); Res(3,i).Q20 = sqrt((sum(e3(1:20,:),1)+sum(pe3(1:20,:),1))./sum(fe(1:20,:),1));
             Res(3,i).Q40 = sqrt((sum(e3,1)+sum(pe3,1))./sum(fe,1)); Res(3,i).curve = sqrt(sum(e3+pe3,2)./sum(fe,2))';
+            Res(3,i).skillC = 1-sum(es3,2)'./sum(ec3,2)'; Res(3,i).bigErr = sqrt(sum(eb3,2)'./sum(nb3,2)');
         end
         Res(iR,i).Q5 = sqrt((sum(e(1:5,:),1)+sum(pe(1:5,:),1))./sum(fe(1:5,:),1)); Res(iR,i).Q20 = sqrt((sum(e(1:20,:),1)+sum(pe(1:20,:),1))./sum(fe(1:20,:),1));
         Res(iR,i).Q40 = sqrt((sum(e,1)+sum(pe,1))./sum(fe,1)); Res(iR,i).curve = sqrt(sum(e+pe,2)./sum(fe,2))';
-        if iR == 2, Res(iR,i).skillC = 1-sum(es,2)'./sum(ec,2)'; Res(iR,i).skillP = 1-sum(es,2)'./sum(ep,2)'; end
+        if iR == 2, Res(iR,i).skillC = 1-sum(es,2)'./sum(ec,2)'; Res(iR,i).skillP = 1-sum(es,2)'./sum(ep,2)'; Res(iR,i).bigErr = sqrt(sum(eb,2)'./sum(nb,2)'); end
     end
 end
 pool = @(iR,f,a,b) [Res(iR,a).(f) Res(iR,b).(f)];
@@ -111,12 +114,15 @@ v3 = "slaved small scales do not help"; if G3(1) < -0.01 && G3(3) < 0, v3 = "sla
 sk = mean([Res(2,8).skillC; Res(2,9).skillC],1); skp = mean([Res(2,8).skillP; Res(2,9).skillP],1);
 fprintf('small-scale skill (modes 201-1000) vs climatology at h = 1, 2, 5, 10, 20, 40 saves: %s\n',mat2str(sk([1 2 5 10 20 40]),3));
 fprintf('small-scale skill vs persistence at the same h: %s\n',mat2str(skp([1 2 5 10 20 40]),3));
+sk3 = mean([Res(3,8).skillC; Res(3,9).skillC],1); b2 = mean([Res(2,8).bigErr; Res(2,9).bigErr],1); b3 = mean([Res(3,8).bigErr; Res(3,9).bigErr],1);
+fprintf('scale by scale, runs 8+9, h = 1, 2, 5, 10, 20, 40 saves:\n  small-scale skill vs climatology: rank 1000 %s | 200 + slaved %s\n',mat2str(sk([1 2 5 10 20 40]),3),mat2str(sk3([1 2 5 10 20 40]),3));
+fprintf('  large-scale relative error (modes 1-200): rank 1000 %s | 200 + slaved (= rank 200) %s\n',mat2str(b2([1 2 5 10 20 40]),3),mat2str(b3([1 2 5 10 20 40]),3));
 k0 = find(sk < 0.1,1,'first'); fprintf('small scales: skill above 0.1 for %d saves (%.1f time units)\n',k0-1,(k0-1)*0.2);
 Etr = [X{2,1} X{2,2} X{2,10} X{2,11}]; Et = [mean(sum(Etr(big,:).^2,1)) mean(sum(Etr(small,:).^2,1))]; clear Etr
 fprintf('Dynamics capture, free run (seed 1, steps 1001-2000), mean energy / training mean: large scales (modes 1-200) and small scales (201-1000)\n');
 fprintf('  rank 200 + slaved small scales: %.3f, %.3f\n',Efree(1,1)/Et(1),Efree(1,2)/Et(2));
 fprintf('  rank 1000:                      %.3f, %.3f\n',Efree(2,1)/Et(1),Efree(2,2)/Et(2));
-save(fullfile(out,'long_133_results.mat'),'Efree','Et','Res','v','G20','v3','G3','sk','skp','small','-v7'); fprintf('Code 133 finished (%.0f s).\n',toc);
+save(fullfile(out,'long_133_results.mat'),'sk3','b2','b3','Efree','Et','Res','v','G20','v3','G3','sk','skp','small','-v7'); fprintf('Code 133 finished (%.0f s).\n',toc);
 
 function k = ri0(L), k = find(L.cfg.ranks == 200); end
 
