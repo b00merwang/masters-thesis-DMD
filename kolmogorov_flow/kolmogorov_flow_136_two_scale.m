@@ -37,7 +37,7 @@ big = bigRows(bases); assert(numel(small) == 800 && numel(big) == 200); fprintf(
 X = cell(1,17); FE = cell(1,17);
 for i = [TRN HO], [X{i},FE{i}] = projRun(root,i,steps,bases{2},dop,batch,maxTr); fprintf('run %d projected (%d saves) (%.0f s)\n',i,size(X{i},2),toc(T0)); end
 assert(max(abs(X{1}(big,:)-L.Bs{L.cfg.ranks == 200,1}(:,1:size(X{1},2))),[],'all') < 1e-8,'rank-200 coordinates differ from Code 71');
-Xl = @(i) X{i}(big,:); Xs = @(i) X{i}(small,:);
+Xl = @(i) X{i}(big,:); Xs = @(i) X{i}(small,:); % captures X as projected so far: training and hold-out runs only
 [mL,sL,pL] = stats(cellfun(Xl,num2cell(TRN),'UniformOutput',false)); stL = bounds(cellfun(Xl,num2cell(TRN),'UniformOutput',false),mL,sL);
 [mS,sS] = stats(cellfun(Xs,num2cell(TRN),'UniformOutput',false));
 U = cell(1,17); Sg = cell(1,17); for i = [TRN HO], U{i} = (Xl(i)-mL)./sL; Sg{i} = (Xs(i)-mS)./sS; end
@@ -63,7 +63,7 @@ a1 = arFit(Sg,TRN); Sar = arNoise(Sg,TRN,a1);
 save(fullfile(out,'choices_136.mat'),'best','clog','-v7');
 %% 5. Sealed test: read run 17 once (dry run: runs 6-7)
 for i = TE
-    [X{i},FE{i}] = projRun(root,i,[],bases{2},dop,batch,Inf); U{i} = (Xl(i)-mL)./sL; Sg{i} = (Xs(i)-mS)./sS; org{i} = 51:20:size(X{i},2)-H;
+    [X{i},FE{i}] = projRun(root,i,[],bases{2},dop,batch,Inf); U{i} = (X{i}(big,:)-mL)./sL; Sg{i} = (X{i}(small,:)-mS)./sS; org{i} = 51:20:size(X{i},2)-H;
     fprintf('test run %d projected (%d saves, %d origins) (%.0f s)\n',i,size(X{i},2),numel(org{i}),toc(T0));
 end
 for i = TE, Yl{i} = 0; end; tpL = zeros(NS,1);
