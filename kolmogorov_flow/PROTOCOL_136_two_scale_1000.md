@@ -82,3 +82,11 @@ Not allowed: any change after run 17 is read, a second look, any tuning on run 1
   training mean.
 - The 200 + slaved baseline is Code 133's model 3 refitted on the 8 runs; rank 1000 in one model uses Code 129's
   settings (energy-weighted, N = 10000, ridge 1e-6, relaxed beta = 0.1).
+
+## Leakage check (2026-12-18 15:00, training and hold-out runs only)
+
+All runs use the same random-phase forcing sequence counted from each run's start (the solver's default random seed),
+so runs could in principle synchronize. Checked on runs 8 vs 9 and 10 vs 11 (rank-200 coordinates every 100 saves):
+the distance between the two runs at equal relative time (1.365, 1.529, in units of the rms state) equals the distance
+with a 137-save shift (1.379, 1.507), close to the independent value 1.41; correlations 0.04 vs 0.02 and -0.20 vs -0.17.
+The shared noise does not make runs similar, so test runs are independent of training and calibration runs.
