@@ -35,3 +35,10 @@ Run 16 reached its target (5,251 saves) at about 10:30. At 10:32 the MATLAB sess
 restarted and took the solvers with it (Ctrl-C in their logs, `run_win_part1.log`); they stopped at 5235, 5269, 5234
 and 5248 saves, every file full size. Restarted at 10:47 from their last saves exactly as in amendment 1 (rewritten
 restart files identical to the originals, difference 0), now as detached processes that do not depend on MATLAB.
+
+## Amendment 3 (2026-12-18): third interruption
+
+At 12:12 the Claude desktop app restarted and took the solvers (runs 12-15 at 8658, 8709, 8653, 8631 saves, all files
+full size) and the queue with it. Restarted at 12:24 from their last saves as before (rewritten restart files identical,
+difference 0), this time launched through the Windows shell (`START_RUNS.bat`) so they no longer depend on the Claude
+app or MATLAB.
