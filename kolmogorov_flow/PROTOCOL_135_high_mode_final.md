@@ -58,3 +58,5 @@ Not allowed: any change after run 16 is read, any second look at run 16, any tun
 The first dry run stopped at the check that the rank-200 coordinates equal Code 71's: eigenvector signs/phases differ
 on the Windows PC. Fixed as PROTOCOL_133 amendment 4 (first modes of each block = Code 71's stored vectors, the rest
 orthogonalized to them). Dry run repeated.
+Second dry run passed (10:36-10:41, `long_135_dry`; numbers not results). **Frozen code: commit ad20f74.** The real run
+is queued in `queue_133_135.ps1` to start when Code 133 exits.

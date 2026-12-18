@@ -57,3 +57,6 @@ coordinates: the eigenvectors come out with different signs/phases on a differen
 has the same consistency check and would have stopped there. Fix (both scripts): within each wavenumber block the first
 modes are Code 71's stored rank-200 vectors and the remaining modes are the rebuilt eigenvectors orthogonalized to them.
 This makes "first 200 modes = the rank-200 basis" exact on any machine. No data beyond runs 1-2 was read.
+Update (2026-12-18 10:47): the queue started Code 133 at 10:34 (it saw no solver running after the interruption in
+PROTOCOL_134 amendment 2) with the script from before amendment 4; it was stopped by hand during data projection, before
+any fit or score, because it would have failed the rank-200 check. Requeued (`queue_133_135.ps1`) behind runs 12-15.

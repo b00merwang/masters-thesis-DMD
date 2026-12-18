@@ -28,3 +28,10 @@ save; the rewritten file is identical to the Mac file (difference 0) for all fiv
 new phases after the restart, so the continuation is a statistically identical, not bitwise identical, trajectory.
 Started 10:08; first saves look like the Mac saves (relative change per save 0.21 vs 0.20, |omega| 3.2 vs 3.3, run 12).
 Run 16 was read only for these checks on its restart file and save count (no forecasting use).
+
+## Amendment 2 (2026-12-18, before any run was read for modelling): second interruption
+
+Run 16 reached its target (5,251 saves) at about 10:30. At 10:32 the MATLAB session that had launched runs 12-15
+restarted and took the solvers with it (Ctrl-C in their logs, `run_win_part1.log`); they stopped at 5235, 5269, 5234
+and 5248 saves, every file full size. Restarted at 10:47 from their last saves exactly as in amendment 1 (rewritten
+restart files identical to the originals, difference 0), now as detached processes that do not depend on MATLAB.
