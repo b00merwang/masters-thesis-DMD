@@ -82,3 +82,5 @@ The dry run showed that rescaling every forecast to the training mean energy (th
 distorts accurate short-lead forecasts whose true energy differs from the mean. Calibration B is now one factor per
 group and lead fitted on the calibration runs (above), restoring only the average lost energy. Calibration B decides
 nothing; the decisions and calibration A are unchanged. Dry run repeated.
+Second dry run passed (15:08-15:22, `long_137_dry`; numbers not results). **Frozen code: commit 6f02f6b.** The real run
+is queued in `queue_136_137.ps1` to start when run 18 is complete and Code 136 has exited.
