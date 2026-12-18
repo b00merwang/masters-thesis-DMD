@@ -4,36 +4,48 @@ DRAFT, awaiting Brandon's approval. Not run. Code is written, dry-run on runs 6-
 here) before the real run, as in PROTOCOL_129.
 
 Goal (Brandon): capture the small-scale nonlinear dynamics with many POD modes (1000+), then forecast them
-accurately. So dynamics capture is scored first, accuracy second, cost third.
+accurately. So dynamics capture is decided first, accuracy second, cost third.
 
 ## Data (fixed now)
 
-- Training: runs 1, 2, 10, 11, 12, 13, 14, 15 (first 250 saves of each discarded; last 1000 saves of run 2 kept out
-  as in Code 71 for the basis only). About 4x the Code 129 training data.
+- Training: runs 1, 2, 10, 11, 12, 13, 14, 15 (first 250 saves of each discarded). About 4x the Code 129 data.
 - Hold-out (all choices below): runs 8+9 (already read by Codes 129 and 133).
 - **Sealed test: run 16**, read once, by the frozen code, after every choice is fixed.
-- Basis: the rank-1000 basis of Code 133 (first 200 modes = the rank-200 basis), not rebuilt.
+- Basis: the rank-1000 basis built as in Code 133 (runs 1-2 without the hold-out; first 200 modes = the rank-200
+  basis). Deterministic, so rebuilt identically.
 
-## Model
+## Models
 
-Random-feature EDMD with energy-weighted inputs, as Code 129, on the basis chosen by Code 133's Decision 1 (rank 1000
-if adopted; otherwise rank 1000 still fitted, as the dynamics-capture model, and reported beside rank 200).
-Choices made on the hold-out only (Q20, runs 8+9, origins every 20 saves), at most 3 settings each:
-1. Input weighting: energy-weighted (Code 129) vs scale-aware (each POD shell rescaled to equal energy, so small
-   scales are not drowned by the large eddies).
-2. Number of features N: 10000, 15000, 20000 (largest that fits in 30 GB with r = 1000).
-3. Ridge: 3 settings around Code 129's value.
+1. **High-mode model (rank 1000, tuned).** Random-feature EDMD, 5 seeds, forecast = seed mean. Always rank 1000.
+2. **Rank 1000, untuned:** Code 129's settings (energy-weighted inputs, N = 10000, ridge 1e-6, relaxed beta = 0.1).
+   Separates the gain from more modes from the gain from tuning.
+3. **Rank 200 final model (Code 129 settings),** refitted on the same 8 training runs.
+4. Persistence and climatology (floors).
+
+## Choices for model 1 (hold-out Q20, runs 8+9, origins every 20 saves)
+
+Chosen one at a time in this fixed order, each step keeping the winners of the earlier steps (12 fits in total, no
+grid):
+1. Input weighting: energy-weighted (Code 129) vs scale-aware (each POD shell rescaled to equal energy).
+2. Number of features N: 10000, 15000, 20000.
+3. Ridge: 1e-7, 1e-6, 1e-5.
 4. Forecast rule: K^h, clipped reprojection, relaxed beta = 0.1.
-Five seeds; the forecast is the seed mean.
 
-## Scores on run 16 (in this order)
+## Decisions on run 16 (model 1 vs model 3)
 
-1. **Dynamics capture (description):** free-run energy ratio by scale (modes 1-200 and 201-1000, second half of a
-   2000-step free run, divided by training means), as PROTOCOL_133 amendment 1; small-scale skill vs climatology at
-   h = 1, 2, 5, 10, 20, 40 saves and the time it stays above 0.1.
-2. **Accuracy (decision):** per-origin Q20 and Q40 (full field, truncation charged), block bootstrap as Code 129.
-   The high-mode model "wins" if its Q20 is lower than the Code 129 rank-200 final model (frozen, refitted on the same
-   training runs) by more than 1% with the 95% interval below 0. Persistence and climatology reported as floors.
-3. **Cost:** fit time and per-forecast time per seed, memory, as Code 130.
+1. **Dynamics capture.** Passes if both hold:
+   (a) small-scale skill (modes 201-1000) against climatology at h = 5 saves is above 0, 95% block-bootstrap interval
+   above 0 (run 16);
+   (b) free-run energy ratio of the small scales (modes 201-1000, second half of a 2000-step free run of seed 1 from
+   training state run 1 save 1001, divided by the training mean) is between 0.8 and 1.2. This check starts from a
+   training state and does not use run 16.
+2. **Accuracy.** Model 1 wins if its per-origin Q20 (full field, truncation charged) is lower than model 3's by more
+   than 1% with the 95% interval below 0 (block bootstrap as Code 129). Q40 reported likewise.
+3. **Cost (description):** fit time, per-forecast time per seed and peak memory, as Code 130.
+
+Descriptions: small-scale skill at h = 1, 2, 5, 10, 20, 40 and the time it stays above 0.1; large-scale error at the
+same h; free-run energy ratio of the large scales; all for models 1-3.
+
+Limitation: one test run (about 245 origins, autocorrelated) gives wider intervals than runs 8+9 did.
 
 Not allowed: any change after run 16 is read, any second look at run 16, any tuning on run 16.
