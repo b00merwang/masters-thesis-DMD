@@ -1,7 +1,9 @@
 # Code 135 protocol: high-mode model on all training data, tested once on sealed run 16
 
-DRAFT, awaiting Brandon's approval. Not run. Code is written, dry-run on runs 6-7 and frozen (commit hash recorded
-here) before the real run, as in PROTOCOL_129.
+Status: **APPROVED** by Brandon (2026-12-18 10:14). Code: `kolmogorov_flow_135_high_mode_final.m`. Dry run first
+(C135_DRY=1: N = 300/450/600, 2 seeds, 600 saves per training run, runs 6-7 stand in for run 16, into `long_135_dry`;
+only to catch crashes, its numbers are not results). The real run starts only if the dry run finishes, queued after
+Code 133. Frozen commit recorded below before the real run.
 
 Goal (Brandon): capture the small-scale nonlinear dynamics with many POD modes (1000+), then forecast them
 accurately. So dynamics capture is decided first, accuracy second, cost third.
@@ -26,7 +28,8 @@ accurately. So dynamics capture is decided first, accuracy second, cost third.
 
 Chosen one at a time in this fixed order, each step keeping the winners of the earlier steps (12 fits in total, no
 grid):
-1. Input weighting: energy-weighted (Code 129) vs scale-aware (each POD shell rescaled to equal energy).
+1. Input weighting: energy-weighted (Code 129) vs scale-aware (the coordinates of each x-wavenumber block of the
+   rank-1000 basis rescaled to equal total energy, relative weights kept within a block).
 2. Number of features N: 10000, 15000, 20000.
 3. Ridge: 1e-7, 1e-6, 1e-5.
 4. Forecast rule: K^h, clipped reprojection, relaxed beta = 0.1.
