@@ -16,3 +16,15 @@ discarded. Targets: 9,251 saves for runs 12-15, 5,251 for run 16. Five runs in p
 - Runs 12-15: training data (with runs 1, 2, 10, 11 this roughly doubles the training data again).
 - **Run 16: new sealed test run** (runs 8-9 were read by Code 129 and Code 133). Not read beyond save count and file
   size until a protocol for the high-rank comparison is committed with frozen code, as in PROTOCOL_128.
+
+## Amendment 1 (2026-12-18, before any run was read): move from the MacBook to a Windows PC
+
+The Mac runs were stopped at 08:30 (runs 12-16 at 3815, 3817, 3807, 3816, 3816 saves; every file full size) and
+copied to a Windows PC (Ryzen 9 7940HS). Each run continues from its last Mac save with the same sources, edits and
+input files, rebuilt with MSYS2 gfortran (`diablo_matlab/fortran_check/build_windows.sh`; the deterministic build
+matches the MATLAB port to 3.5e-16 after 20 steps). Only N_TIME_STEPS changed, set so each run stops by itself at its
+target (9,251 or 5,251 saves); the Mac input is kept as `input_mac.dat`. On restart the solver rewrites the last Mac
+save; the rewritten file is identical to the Mac file (difference 0) for all five runs. The random-phase forcing draws
+new phases after the restart, so the continuation is a statistically identical, not bitwise identical, trajectory.
+Started 10:08; first saves look like the Mac saves (relative change per save 0.21 vs 0.20, |omega| 3.2 vs 3.3, run 12).
+Run 16 was read only for these checks on its restart file and save count (no forecasting use).
