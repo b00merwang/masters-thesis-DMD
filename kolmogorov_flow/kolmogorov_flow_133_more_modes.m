@@ -48,7 +48,7 @@ end
 assert(max(abs(X{1,1}-L.Bs{ri0(L),1}),[],'all') < 1e-8,'rank-200 projection differs from Code 71');
 assert(max(abs(X{2,1}(big,:)-X{1,1}),[],'all') < 1e-8,'rank-200 rows not nested in rank 1000');
 tr = [3 4 8 9]; org = cell(1,11); for i = tr, org{i} = 51:20:size(X{1,i},2)-H; end
-Res = struct();
+Res = struct(); Efree = zeros(2,2);
 for iR = 1:nR
     segF = {X{iR,1},X{iR,2},X{iR,10},X{iR,11}}; [mF,sF,pF] = stats(segF); stF = bounds(segF,mF,sF); r = ranks(iR); Y = cell(1,11); Ysl = Y; for i = tr, Y{i} = 0; Ysl{i} = 0; end
     if iR == 1, msm = mean([X{2,1}(small,:) X{2,2}(small,:) X{2,10}(small,:) X{2,11}(small,:)],2); end
@@ -62,6 +62,15 @@ for iR = 1:nR
         for i = tr
             Yq = rfBatch(M,(X{iR,i}(:,org{i})-mF)./sF,H,rl{2},rl{3},stF); Y{i} = Y{i}+Yq/5;
             if iR == 1, Sq = zeros(numel(small),H,size(Yq,3)); for h = 1:H, U2 = squeeze(Yq(:,h,:)); Sq(:,h,:) = reshape(msm+Ws*[U2; rfFeat(U2,rf)],numel(small),1,[]); end, Ysl{i} = Ysl{i}+Sq/5; end
+        end
+        if q == 1
+            nfr = 2000; Ufr = rfBatch(M,(X{iR,1}(:,1001)-mF)./sF,nfr,rl{2},rl{3},stF); Xfr = mF+sF.*Ufr; Xfr = Xfr(:,nfr/2+1:end);
+            if iR == 1
+                Sfr = msm+Ws*[Ufr(:,nfr/2+1:end); rfFeat(Ufr(:,nfr/2+1:end),rf)];
+                Efree(1,:) = [mean(sum(Xfr.^2,1)) mean(sum(Sfr.^2,1))];
+            else
+                Efree(2,:) = [mean(sum(Xfr(big,:).^2,1)) mean(sum(Xfr(small,:).^2,1))];
+            end
         end
         clear M; fprintf('rank %d seed %d (%.0f s)\n',r,q,toc);
     end
@@ -103,7 +112,11 @@ sk = mean([Res(2,8).skillC; Res(2,9).skillC],1); skp = mean([Res(2,8).skillP; Re
 fprintf('small-scale skill (modes 201-1000) vs climatology at h = 1, 2, 5, 10, 20, 40 saves: %s\n',mat2str(sk([1 2 5 10 20 40]),3));
 fprintf('small-scale skill vs persistence at the same h: %s\n',mat2str(skp([1 2 5 10 20 40]),3));
 k0 = find(sk < 0.1,1,'first'); fprintf('small scales: skill above 0.1 for %d saves (%.1f time units)\n',k0-1,(k0-1)*0.2);
-save(fullfile(out,'long_133_results.mat'),'Res','v','G20','v3','G3','sk','skp','small','-v7'); fprintf('Code 133 finished (%.0f s).\n',toc);
+Etr = [X{2,1} X{2,2} X{2,10} X{2,11}]; Et = [mean(sum(Etr(big,:).^2,1)) mean(sum(Etr(small,:).^2,1))]; clear Etr
+fprintf('Dynamics capture, free run (seed 1, steps 1001-2000), mean energy / training mean: large scales (modes 1-200) and small scales (201-1000)\n');
+fprintf('  rank 200 + slaved small scales: %.3f, %.3f\n',Efree(1,1)/Et(1),Efree(1,2)/Et(2));
+fprintf('  rank 1000:                      %.3f, %.3f\n',Efree(2,1)/Et(1),Efree(2,2)/Et(2));
+save(fullfile(out,'long_133_results.mat'),'Efree','Et','Res','v','G20','v3','G3','sk','skp','small','-v7'); fprintf('Code 133 finished (%.0f s).\n',toc);
 
 function k = ri0(L), k = find(L.cfg.ranks == 200); end
 

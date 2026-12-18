@@ -24,3 +24,12 @@ Per-origin Q5, Q20, Q40 against the full field (truncation charged), block boots
   interval below 0 on runs 8+9.
 - Description: skill of rank 1000 on modes 201-1000 against climatology and persistence at h = 1, 2, 5, 10, 20, 40
   saves, and how long it stays above 0.1 (how long the subtle changes are predictable).
+
+## Amendment 1 (2026-12-17, before the run): dynamics capture first
+
+Brandon's priority: capture the dynamics with more modes first, then worry about forecast accuracy. Added, as
+description (no decision): for models 2 and 3, a free run of 2000 steps (400 time units) of seed 1 from training state
+run 1 save 1001, with the mean energy of the large scales (modes 1-200) and of the small scales (modes 201-1000) over
+its second half, divided by the training means. A ratio near 1 means the model keeps the right amount of energy at
+each scale; near 0 means the small scales die out. Together with the small-scale skill curve this says whether the
+extra modes carry real dynamics or only noise. Codes 131 and 132 were dropped from the queue at Brandon's request.
