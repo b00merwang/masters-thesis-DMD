@@ -1,0 +1,12 @@
+  run 3: read 50 of 4766
+  run 3: read 1050 of 4766
+  run 3: read 2050 of 4766
+  run 3: read 3050 of 4766
+  run 3: read 4050 of 4766
+  run 4: read 50 of 4749
+  run 4: read 1050 of 4749
+  run 4: read 2050 of 4749
+  run 4: read 3050 of 4749
+  run 4: read 4050 of 4749
+
+grid16_every25 tuning (run 3): Koopman KF (20-step model) 0.543; NN EnKF (20-step NN) 0.570; Koopman EnKF (20-step) 0.553; Global DMD KF 0.611; Static (held) 0.581; Static (decaying) 0.570; NN EnKF (20-step NN, N = 200) 0.556; Koopman KF (one-step model) 0.549; NN EnKF (one-step NN) 0.613; NN ETKF (20-step NN) 0.572; NN ETKF (one-step NN) 0.589

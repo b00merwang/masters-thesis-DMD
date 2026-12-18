@@ -1,0 +1,22 @@
+    seed 1 epoch 50 loss 0.7821
+    seed 1 epoch 100 loss 0.7613
+    seed 2 epoch 50 loss 0.7826
+    seed 2 epoch 100 loss 0.7629
+base       holdout 20-step error / persistence = 0.9002 (972 s)
+    seed 1 epoch 50 loss 0.7050
+    seed 1 epoch 100 loss 0.6712
+    seed 2 epoch 50 loss 0.7049
+    seed 2 epoch 100 loss 0.6716
+wide       holdout 20-step error / persistence = 0.9222 (2637 s)
+    seed 1 epoch 50 loss 0.7798
+    seed 1 epoch 100 loss 0.7544
+    seed 2 epoch 50 loss 0.7806
+    seed 2 epoch 100 loss 0.7547
+deep2      holdout 20-step error / persistence = 0.9043 (3833 s)
+    seed 1 epoch 50 loss 0.8191
+    seed 1 epoch 100 loss 0.7919
+    seed 2 epoch 50 loss 0.8175
+    seed 2 epoch 100 loss 0.7912
+deep3gelu  holdout 20-step error / persistence = 0.9294 (5619 s)
+Selected: base
+no bigger architecture beats the base NN on the holdout; Koopman-matches-NN stands

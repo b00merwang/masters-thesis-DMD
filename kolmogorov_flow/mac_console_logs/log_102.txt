@@ -1,0 +1,7 @@
+235 origins on run 3
+Spearman with Koopman 20-step error: innovation (lifted) 0.587 [0.469, 0.698]; innovation (state part) 0.420; energy -0.240; tendency 0.559
+Indicator minus best baseline: 0.029, 95% interval [-0.017, 0.079]
+Spearman of innovation with NN 20-step error (secondary): 0.580
+Mean Koopman error, top fifth of innovation 915.5 vs bottom fifth 556.3 (ratio 1.65)
+Rule 1 (indicator > 0): 1. Rule 2 (beats baselines): 0. H2 holds: 0
+Code 102 finished. Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_102

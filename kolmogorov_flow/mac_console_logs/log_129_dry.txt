@@ -1,0 +1,41 @@
+DRY RUN: tiny models, development runs 6-7 stand in for the test
+training saves: [9755 9755 9011 9004] (selection drops the last 1000 of run 2) (53 s)
+analog: hold-out Q40 [0.5611 0.531 0.4558] -> k = 20
+RF final: hold-out Q40 by ridge [0.4367 0.4373 0.4544] -> 1e-07 (55 s)
+RF final: hold-out Q40 by rule [0.4367 0.5316 0.4373] -> K^h (55 s)
+snapshot NN seed 1 (finite 1), 20 s
+snapshot NN seed 2 (finite 1), 36 s
+EDMD with NN trained, 17 s
+run 6: 580 saves, 23 origins (114 s)
+run 7: 290 saves, 8 origins (115 s)
+all forecasts done (117 s)
+
+model (runs 8+9)                       Q20     Q40 runaways  error at h = 5/10/20/40/80      useful horizon
+Persistence                         0.5078  0.6236        0  0.366/0.513/0.659/0.767/0.861  77
+Climatology                         0.8482  0.8492        0  0.849/0.850/0.849/0.851/0.853  NaN
+Global DMD                          0.4661  0.5564        0  0.344/0.479/0.592/0.659/0.719  NaN
+Analog k=20                         0.4523  0.5339        0  0.391/0.440/0.543/0.643/0.745  NaN
+Snapshot NN                         0.4549  0.5363        0  0.347/0.469/0.570/0.633/0.709  NaN
+EDMD with NN                        0.4609  0.5471        0  0.343/0.475/0.582/0.645/0.712  NaN
+RF thesis (N=5000, K^h)             0.4554  0.5439        0  0.340/0.469/0.577/0.647/0.709  NaN
+RF final (K^h)                      0.4234  0.5157        0  0.309/0.434/0.546/0.629/0.695  NaN
+RF final rule: K^h                  0.4234  0.5157        0  0.309/0.434/0.546/0.629/0.695  NaN
+RF final rule: clipped              0.4456  0.5998        1  0.309/0.445/0.603/0.826/1.141  44
+RF final rule: beta=0.1             0.4221  0.5196        0  0.308/0.432/0.546/0.648/0.737  NaN
+
+C1/C2: final model vs each model (per-origin, runs 8+9 pooled; negative = final better)
+  vs Persistence                    Q40 -17.5% [-20.9, -14.6] better | Q20 -16.5% [-18.0, -14.3] better
+  vs Climatology                    Q40 -40.5% [-47.0, -34.9] better | Q20 -51.2% [-56.4, -47.3] better
+  vs Global DMD                     Q40 -7.5% [-9.1, -5.7] better | Q20 -9.1% [-10.3, -6.6] better
+  vs Analog k=20                    Q40 -3.2% [-8.0, +2.0] not better | Q20 -6.2% [-9.0, -2.3] better
+  vs Snapshot NN                    Q40 -3.8% [-5.9, -1.8] better | Q20 -6.8% [-7.9, -4.9] better
+  vs EDMD with NN                   Q40 -6.0% [-7.6, -4.1] better | Q20 -8.1% [-9.5, -5.4] better
+  vs RF thesis (N=5000, K^h)        Q40 -5.5% [-7.1, -3.9] better | Q20 -7.2% [-8.2, -5.0] better
+C3: RF final rules, Q40 runs 8+9: K^h 0.5157, clipped 0.5998, beta=0.1 0.5196 (chosen on hold-out: K^h)
+C4a: final beats persistence and climatology at every h <= 80: 1
+C4b: energy in top 25% of wavenumbers, forecast / truth at h = 20, 40: 0.000, 0.000; forecast / rank-200 truth: 0.170, 0.088
+C4c: free run (seed 1, 1000 time units) mean energy / training mean = 0.439 -> within 10%: 0
+C5: final error at t = 1, 2, 4, 8: 0.309 0.434 0.546 0.629 (T200, Code 122 run 3: 0.070 0.093 0.169 0.452)
+Cost: analog fit 0.0 s; DMD fit 0.19 s; snapshot NN training 36 s (2 seeds); EDMD with NN training 17 s (2 seeds); RF final fit 0 s per seed
+Cost per 20-step forecast (ms, batched over origins): DMD 0.053, analog 0.74, snapshot NN 5.23, EDMD with NN 2.11, RF final 0.11 (2 seeds)
+Code 129 finished (117 s).

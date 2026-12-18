@@ -1,0 +1,5 @@
+Median relative error at h = 20: Koopman 0.542, NN 0.564, global DMD 0.597, persistence 0.673
+Energy ratio at h = 20 / 100 / 500: Koopman 0.77 0.38 0.02; NN 0.80 0.60 0.19
+Eigenfunction 20-step correlations: 0.89 0.07 0.88 (|lambda| 0.996 0.965 0.995)
+Observable residual median: h = 1 0.336, h = 20 1.030
+Code 101 finished. Figures in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_101

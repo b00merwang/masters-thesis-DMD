@@ -1,0 +1,9 @@
+start index 2011, time 402.2
+random-feature fits done (43 s)
+200 POD modes (best possible)  finite at all steps: 1
+Koopman, 20-step loss          finite at all steps: 1
+NN, 20-step loss               finite at all steps: 1
+random features (5,000)        finite at all steps: 1
+global DMD                     finite at all steps: 1
+20-step score at this start: Koopman 0.3855 (Code 111: 0.3855), NN 0.3860 (Code 111: 0.3860)
+figures done

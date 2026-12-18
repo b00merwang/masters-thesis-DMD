@@ -1,0 +1,64 @@
+rms velocity 1.0656, sensor noise sigma 0.1066; reconstruction check 555.4 vs 555.4
+one-step residual variance: Koopman psi 22.3, global DMD 1.48e+03, NN 21.2
+  run 3: read 50 of 4766
+  run 3: read 1050 of 4766
+  run 3: read 2050 of 4766
+  run 3: read 3050 of 4766
+  run 3: read 4050 of 4766
+run 3 re-projection matches Code 71: max diff 0.00e+00
+  run 4: read 50 of 4749
+  run 4: read 1050 of 4749
+  run 4: read 2050 of 4749
+  run 4: read 3050 of 4749
+  run 4: read 4050 of 4749
+
+Readings every 10 saves (2 time units), S = 16 sensors
+         filter          alpha    inflation    run3_dev    run4_all    run4_at_obs    run4_between
+    _________________    _____    _________    ________    ________    ___________    ____________
+
+    "Koopman KF"          0.5          1       0.50408     0.53864       0.46427        0.54628   
+    "NN EnKF"             0.5        1.1       0.57086     0.62783       0.58549        0.63237   
+    "Koopman EnKF"        0.5          1        0.5312     0.56268       0.49693        0.56952   
+    "Global DMD KF"         4          1       0.66898     0.62869       0.55959        0.63591   
+    "Static estimate"       1          1       0.51212     0.54376        0.4564        0.55263   
+
+
+Readings every 10 saves (2 time units), S = 64 sensors
+         filter          alpha    inflation    run3_dev    run4_all    run4_at_obs    run4_between
+    _________________    _____    _________    ________    ________    ___________    ____________
+
+    "Koopman KF"          0.5          1        0.4055      0.4265       0.23637        0.44263   
+    "NN EnKF"             0.5       1.05       0.45712     0.48687       0.37089        0.49811   
+    "Koopman EnKF"        0.5          1       0.43194     0.45656       0.30137        0.47067   
+    "Global DMD KF"         1          1       0.42889     0.44586       0.24282        0.46297   
+    "Static estimate"       1          1       0.43237     0.45005       0.22177        0.46861   
+
+
+Readings every 25 saves (5 time units), S = 16 sensors
+         filter          alpha    inflation    run3_dev    run4_all    run4_at_obs    run4_between
+    _________________    _____    _________    ________    ________    ___________    ____________
+
+    "Koopman KF"          0.5         1        0.59073     0.63508       0.46686        0.64113   
+    "NN EnKF"             0.5         1        0.62632     0.65716       0.53799        0.66166   
+    "Koopman EnKF"        0.5         1        0.60109     0.64672       0.48857        0.65248   
+    "Global DMD KF"       0.5         1        0.73922     0.72921       0.58021        0.73476   
+    "Static estimate"       1         1        0.63616      0.6782       0.46356        0.68569   
+
+
+Readings every 25 saves (5 time units), S = 64 sensors
+         filter          alpha    inflation    run3_dev    run4_all    run4_at_obs    run4_between
+    _________________    _____    _________    ________    ________    ___________    ____________
+
+    "Koopman KF"          0.5         1        0.54752     0.58709       0.22704         0.5974   
+    "NN EnKF"             0.5         1        0.56173     0.59879       0.36059        0.60669   
+    "Koopman EnKF"        0.5         1        0.56387     0.60265       0.27742        0.61246   
+    "Global DMD KF"       0.5         1        0.58485     0.61672       0.24697        0.62742   
+    "Static estimate"       1         1        0.62901     0.66658       0.22103        0.67883   
+
+every 10, S = 16: Koopman KF vs static: 0.9% [0.4%, 1.6%]; vs NN EnKF: 14.2% [12.4%, 16.0%]
+every 10, S = 64: Koopman KF vs static: 5.2% [4.6%, 5.8%]; vs NN EnKF: 12.4% [11.3%, 13.4%]
+every 25, S = 16: Koopman KF vs static: 6.4% [5.5%, 7.1%]; vs NN EnKF: 3.4% [2.3%, 4.4%]
+every 25, S = 64: Koopman KF vs static: 11.9% [10.9%, 12.8%]; vs NN EnKF: 2.0% [1.0%, 2.9%]
+
+Primary decision (run 4, readings every 25 saves, S = 16, Koopman KF vs static): dynamics add information
+Code 105 finished. Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_105

@@ -1,0 +1,47 @@
+N =  2000: best holdout ratio 0.8794 with tanh, scale 0.50, ridge 1e-03 (51 s)
+N =  5000: best holdout ratio 0.8716 with fourier, scale 0.25, ridge 1e-06 (474 s)
+N =  8000: best holdout ratio 0.8675 with fourier, scale 0.25, ridge 1e-06 (1956 s)
+final fits N = 2000 done (1964 s)
+final fits N = 5000 done (2018 s)
+final fits N = 8000 done (2207 s)
+  run 3 origin 50 of 235
+  run 3 origin 100 of 235
+  run 3 origin 150 of 235
+  run 3 origin 200 of 235
+
+Run 3 (235 origins)
+                      forecast                      standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20
+    ____________________________________________    ____________    ____________    _____________    _____________
+
+    "Learned dictionary, 20-step loss (Code 98)"      0.10886         0.24011          0.33539            0.425   
+    "Snapshot NN, 20-step loss (Code 103)"            0.10828         0.24181          0.33763           0.4246   
+    "Random features, N = 2000"                       0.10952         0.24151           0.3379          0.42869   
+    "Random features, N = 5000"                       0.10599         0.23151          0.32415          0.41454   
+    "Random features, N = 8000"                       0.10483             Inf              Inf              Inf   
+    "Persistence"                                     0.10487         0.27078          0.38815          0.51064   
+
+Random N =  2000 vs learned Koopman: +0.9% [+0.3%, +1.5%]; vs NN: +1.0% [+0.1%, +1.5%] (negative = random better)
+Random N =  5000 vs learned Koopman: -2.5% [-3.0%, -1.9%]; vs NN: -2.4% [-3.2%, -1.9%] (negative = random better)
+Random N =  8000 vs learned Koopman: +Inf% [+Inf%, +Inf%]; vs NN: +Inf% [+Inf%, +Inf%] (negative = random better)
+  run 4 origin 50 of 234
+  run 4 origin 100 of 234
+  run 4 origin 150 of 234
+  run 4 origin 200 of 234
+
+Run 4 (234 origins)
+                      forecast                      standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20
+    ____________________________________________    ____________    ____________    _____________    _____________
+
+    "Learned dictionary, 20-step loss (Code 98)"      0.12082         0.27082          0.38018          0.48664   
+    "Snapshot NN, 20-step loss (Code 103)"            0.11927         0.27072          0.38087          0.48464   
+    "Random features, N = 2000"                       0.12277          0.2724          0.38032          0.48514   
+    "Random features, N = 5000"                       0.12078         0.26479          0.36893           0.4741   
+    "Random features, N = 8000"                       0.12027             Inf              Inf              Inf   
+    "Persistence"                                      0.1161         0.29842          0.42985          0.57122   
+
+Random N =  2000 vs learned Koopman: -0.3% [-0.7%, +0.5%]; vs NN: +0.1% [-0.8%, +0.8%] (negative = random better)
+Random N =  5000 vs learned Koopman: -2.6% [-3.3%, -2.0%]; vs NN: -2.2% [-3.3%, -1.8%] (negative = random better)
+Random N =  8000 vs learned Koopman: +Inf% [+Inf%, +Inf%]; vs NN: +Inf% [+Inf%, +Inf%] (negative = random better)
+
+Decision (N = 8000 vs learned 20-step Koopman, runs 3 and 4): learned 20-step Koopman model beats random features (N = 8000)
+Code 110 finished.

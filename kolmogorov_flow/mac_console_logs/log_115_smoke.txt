@@ -1,0 +1,3 @@
+Code 98 configuration: multistep, hidden [200 200 200 200], epochs 300, batch 5000, lr 1e-03
+smoke: 1000 features, 2 epochs in 39 s -> about 1.6 h per seed at 300 epochs; K size 1200; finite 1
+smoke: 2000 features, 2 epochs in 113 s -> about 4.7 h per seed at 300 epochs; K size 2200; finite 1

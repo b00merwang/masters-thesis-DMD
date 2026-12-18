@@ -1,0 +1,13 @@
+origin 50 of 235
+origin 100 of 235
+origin 150 of 235
+origin 200 of 235
+Persistence                step-20 error 0.648, 20-step score 0.508
+Global DMD                 step-20 error 0.585, 20-step score 0.469
+NN, one-step loss          step-20 error 0.546, 20-step score 0.441
+NN, 20-step loss           step-20 error 0.521, 20-step score 0.425
+Koopman, one-step loss     step-20 error 0.549, 20-step score 0.440
+Koopman, 20-step loss      step-20 error 0.527, 20-step score 0.425
+Random features (2,000)    step-20 error 0.528, 20-step score 0.428
+Code 98 (Koopman, 20-step loss) did not save training curves; not plotted.
+Code 111 finished. Figures in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_111

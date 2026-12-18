@@ -1,0 +1,1575 @@
+Retrieving notices: - done
+Channels:
+ - conda-forge
+Platform: osx-arm64
+Collecting package metadata (repodata.json): | / - \ | / - \ | / - \ done
+Solving environment: / - done
+
+## Package Plan ##
+
+  environment location: /opt/anaconda3/envs/diablo
+
+  added / updated specs:
+    - gfortran
+    - make
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    _openmp_mutex-4.5          |       8_kmp_llvm           8 KB  conda-forge
+    ca-certificates-2026.11.20 |       hbd8a1cb_0         121 KB  conda-forge
+    cctools-1030.6.3           |llvm23_1_h54b4f4b_7          24 KB  conda-forge
+    cctools_impl_osx-arm64-1030.6.3|llvm23_1_hf5e010b_7         742 KB  conda-forge
+    cctools_osx-arm64-1030.6.3 |llvm23_1_h54b4f4b_7          23 KB  conda-forge
+    clang-23.1.7               |default_cfg_h1bc2699_0          31 KB  conda-forge
+    clang-23-23.1.7            |default_h920a4c1_0         933 KB  conda-forge
+    clang_impl_osx-arm64-23.1.7|default_h4132f09_0          31 KB  conda-forge
+    compiler-rt-23.1.7         |       hce30654_0          16 KB  conda-forge
+    compiler-rt23-23.1.7       |       ha11b98b_0          99 KB  conda-forge
+    compiler-rt23_osx-arm64-23.1.7|       hf777676_0        10.3 MB  conda-forge
+    compiler-rt_osx-arm64-23.1.7|       hce30654_0          16 KB  conda-forge
+    conda-gcc-specs-16.2.0     |       hff6d3be_7         101 KB  conda-forge
+    gcc-16.2.0                 |       h500d687_7          98 KB  conda-forge
+    gcc_impl_osx-arm64-16.2.0  |       hff32234_7        48.7 MB  conda-forge
+    gfortran-16.2.0            |       h500d687_7          98 KB  conda-forge
+    gfortran_impl_osx-arm64-16.2.0|       h9997696_7        13.0 MB  conda-forge
+    ld64-956.6                 |llvm23_1_hd841b0c_7          21 KB  conda-forge
+    ld64_osx-arm64-956.6       |llvm23_1_hc8058f9_7         961 KB  conda-forge
+    libclang-cpp23.1-23.1.7    |default_h4132f09_0        15.8 MB  conda-forge
+    libcompiler-rt-23.1.7      |       ha11b98b_0         1.3 MB  conda-forge
+    libcxx-23.1.7              |       hc645fd0_0         554 KB  conda-forge
+    libgcc-16.2.0              |       h3cf6597_7         357 KB  conda-forge
+    libgcc-devel_osx-arm64-16.2.0|     ha15413b_107         2.0 MB  conda-forge
+    libgfortran5-16.2.0        |       hdb7a957_7         542 KB  conda-forge
+    libiconv-1.18              |       he4c29f2_3         733 KB  conda-forge
+    libllvm23-23.1.7           |       hf2e99a3_0        30.1 MB  conda-forge
+    liblzma-5.8.5              |       hd9a3630_0          91 KB  conda-forge
+    libsigtool-0.1.3           |       h98dc951_1          36 KB  conda-forge
+    libxml2-2.15.4             |       hbf2ecac_2          40 KB  conda-forge
+    libxml2-16-2.15.4          |       h01de95e_2         459 KB  conda-forge
+    libzlib-1.3.2              |       hd9a3630_4          48 KB  conda-forge
+    llvm-openmp-23.1.7         |       ha11b98b_0         281 KB  conda-forge
+    llvm-tools-23.1.7          |       ha11b98b_0          51 KB  conda-forge
+    llvm-tools-23-23.1.7       |       hdfa3884_0        17.6 MB  conda-forge
+    make-4.4.1                 |       h63fc045_4         289 KB  conda-forge
+    ncurses-6.6                |       he64c551_1         785 KB  conda-forge
+    openssl-3.6.5              |       h55eecbc_0         3.0 MB  conda-forge
+    sigtool-codesign-0.1.3     |       h98dc951_1         112 KB  conda-forge
+    tapi-1600.0.11.8           |       hb561403_4         197 KB  conda-forge
+    zstd-1.6.0                 |       hc9dc16f_0         380 KB  conda-forge
+    ------------------------------------------------------------
+                                           Total:       149.8 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/osx-arm64::_openmp_mutex-4.5-8_kmp_llvm 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.11.20-hbd8a1cb_0 
+  cctools            conda-forge/osx-arm64::cctools-1030.6.3-llvm23_1_h54b4f4b_7 
+  cctools_impl_osx-~ conda-forge/osx-arm64::cctools_impl_osx-arm64-1030.6.3-llvm23_1_hf5e010b_7 
+  cctools_osx-arm64  conda-forge/osx-arm64::cctools_osx-arm64-1030.6.3-llvm23_1_h54b4f4b_7 
+  clang              conda-forge/osx-arm64::clang-23.1.7-default_cfg_h1bc2699_0 
+  clang-23           conda-forge/osx-arm64::clang-23-23.1.7-default_h920a4c1_0 
+  clang_impl_osx-ar~ conda-forge/osx-arm64::clang_impl_osx-arm64-23.1.7-default_h4132f09_0 
+  compiler-rt        conda-forge/osx-arm64::compiler-rt-23.1.7-hce30654_0 
+  compiler-rt23      conda-forge/osx-arm64::compiler-rt23-23.1.7-ha11b98b_0 
+  compiler-rt23_osx~ conda-forge/noarch::compiler-rt23_osx-arm64-23.1.7-hf777676_0 
+  compiler-rt_osx-a~ conda-forge/noarch::compiler-rt_osx-arm64-23.1.7-hce30654_0 
+  conda-gcc-specs    conda-forge/osx-arm64::conda-gcc-specs-16.2.0-hff6d3be_7 
+  gcc                conda-forge/osx-arm64::gcc-16.2.0-h500d687_7 
+  gcc_impl_osx-arm64 conda-forge/osx-arm64::gcc_impl_osx-arm64-16.2.0-hff32234_7 
+  gfortran           conda-forge/osx-arm64::gfortran-16.2.0-h500d687_7 
+  gfortran_impl_osx~ conda-forge/osx-arm64::gfortran_impl_osx-arm64-16.2.0-h9997696_7 
+  ld64               conda-forge/osx-arm64::ld64-956.6-llvm23_1_hd841b0c_7 
+  ld64_osx-arm64     conda-forge/osx-arm64::ld64_osx-arm64-956.6-llvm23_1_hc8058f9_7 
+  libclang-cpp23.1   conda-forge/osx-arm64::libclang-cpp23.1-23.1.7-default_h4132f09_0 
+  libcompiler-rt     conda-forge/osx-arm64::libcompiler-rt-23.1.7-ha11b98b_0 
+  libcxx             conda-forge/osx-arm64::libcxx-23.1.7-hc645fd0_0 
+  libgcc             conda-forge/osx-arm64::libgcc-16.2.0-h3cf6597_7 
+  libgcc-devel_osx-~ conda-forge/noarch::libgcc-devel_osx-arm64-16.2.0-ha15413b_107 
+  libgfortran5       conda-forge/osx-arm64::libgfortran5-16.2.0-hdb7a957_7 
+  libiconv           conda-forge/osx-arm64::libiconv-1.18-he4c29f2_3 
+  libllvm23          conda-forge/osx-arm64::libllvm23-23.1.7-hf2e99a3_0 
+  liblzma            conda-forge/osx-arm64::liblzma-5.8.5-hd9a3630_0 
+  libsigtool         conda-forge/osx-arm64::libsigtool-0.1.3-h98dc951_1 
+  libxml2            conda-forge/osx-arm64::libxml2-2.15.4-hbf2ecac_2 
+  libxml2-16         conda-forge/osx-arm64::libxml2-16-2.15.4-h01de95e_2 
+  libzlib            conda-forge/osx-arm64::libzlib-1.3.2-hd9a3630_4 
+  llvm-openmp        conda-forge/osx-arm64::llvm-openmp-23.1.7-ha11b98b_0 
+  llvm-tools         conda-forge/osx-arm64::llvm-tools-23.1.7-ha11b98b_0 
+  llvm-tools-23      conda-forge/osx-arm64::llvm-tools-23-23.1.7-hdfa3884_0 
+  make               conda-forge/osx-arm64::make-4.4.1-h63fc045_4 
+  ncurses            conda-forge/osx-arm64::ncurses-6.6-he64c551_1 
+  openssl            conda-forge/osx-arm64::openssl-3.6.5-h55eecbc_0 
+  sigtool-codesign   conda-forge/osx-arm64::sigtool-codesign-0.1.3-h98dc951_1 
+  tapi               conda-forge/osx-arm64::tapi-1600.0.11.8-hb561403_4 
+  zstd               conda-forge/osx-arm64::zstd-1.6.0-hc9dc16f_0 
+
+
+
+Downloading and Extracting Packages: ...working...gcc_impl_osx-arm64-1 | 48.7 MB   |            |   0% 
+libllvm23-23.1.7     | 30.1 MB   |            |   0% [A
+
+llvm-tools-23-23.1.7 | 17.6 MB   |            |   0% [A[A
+
+
+libclang-cpp23.1-23. | 15.8 MB   |            |   0% [A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   |            |   0% [A[A[A[A
+
+
+
+
+compiler-rt23_osx-ar | 10.3 MB   |            |   0% [A[A[A[A[A
+
+
+
+
+
+openssl-3.6.5        | 3.0 MB    |            |   0% [A[A[A[A[A[A
+
+
+
+
+
+
+libgcc-devel_osx-arm | 2.0 MB    |            |   0% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcompiler-rt-23.1. | 1.3 MB    |            |   0% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+ld64_osx-arm64-956.6 | 961 KB    |            |   0% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+clang-23-23.1.7      | 933 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+ncurses-6.6          | 785 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+cctools_impl_osx-arm | 742 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+libiconv-1.18        | 733 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcxx-23.1.7        | 554 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgfortran5-16.2.0  | 542 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libxml2-16-2.15.4    | 459 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+zstd-1.6.0           | 380 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgcc-16.2.0        | 357 KB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+llvm-tools-23-23.1.7 | 17.6 MB   |            |   0% [A[Agcc_impl_osx-arm64-1 | 48.7 MB   |            |   0% 
+
+
+libclang-cpp23.1-23. | 15.8 MB   |            |   0% [A[A[A
+libllvm23-23.1.7     | 30.1 MB   |            |   0% [A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   |            |   0% [A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | 2          |   2% 
+
+
+libclang-cpp23.1-23. | 15.8 MB   | 6          |   6% [A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | 3          |   3% [A[A[A[A
+
+llvm-tools-23-23.1.7 | 17.6 MB   | 7          |   7% [A[A
+libllvm23-23.1.7     | 30.1 MB   | 2          |   3% [A
+
+
+libclang-cpp23.1-23. | 15.8 MB   | #4         |  15% [A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | 5          |   6% 
+libllvm23-23.1.7     | 30.1 MB   | 8          |   8% [A
+
+llvm-tools-23-23.1.7 | 17.6 MB   | #6         |  16% [A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | 8          |   8% [A[A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | #2         |  12% [A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | 8          |   9% 
+
+llvm-tools-23-23.1.7 | 17.6 MB   | ##4        |  24% [A[A
+
+
+libclang-cpp23.1-23. | 15.8 MB   | ##1        |  22% [A[A[A
+libllvm23-23.1.7     | 30.1 MB   | #5         |  16% [Agcc_impl_osx-arm64-1 | 48.7 MB   | #4         |  15% 
+
+llvm-tools-23-23.1.7 | 17.6 MB   | ###6       |  37% [A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | #8         |  18% [A[A[A[A
+
+
+libclang-cpp23.1-23. | 15.8 MB   | ###5       |  36% [A[A[A
+libllvm23-23.1.7     | 30.1 MB   | ##9        |  30% [A
+
+
+libclang-cpp23.1-23. | 15.8 MB   | ####4      |  44% [A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ##2        |  22% [A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | #8         |  18% 
+
+llvm-tools-23-23.1.7 | 17.6 MB   | ####7      |  48% [A[A
+libllvm23-23.1.7     | 30.1 MB   | ###9       |  39% [Agcc_impl_osx-arm64-1 | 48.7 MB   | ##1        |  22% 
+
+llvm-tools-23-23.1.7 | 17.6 MB   | #####7     |  57% [A[A
+
+
+libclang-cpp23.1-23. | 15.8 MB   | #####2     |  53% [A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ##6        |  27% [A[A[A[A
+libllvm23-23.1.7     | 30.1 MB   | #####      |  50% [Agcc_impl_osx-arm64-1 | 48.7 MB   | ##5        |  25% 
+
+llvm-tools-23-23.1.7 | 17.6 MB   | ######7    |  67% [A[A
+
+
+libclang-cpp23.1-23. | 15.8 MB   | ######3    |  63% [A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ###        |  31% [A[A[A[A
+libllvm23-23.1.7     | 30.1 MB   | #####8     |  59% [A
+
+llvm-tools-23-23.1.7 | 17.6 MB   | #######6   |  77% [A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ##8        |  29% 
+
+
+libclang-cpp23.1-23. | 15.8 MB   | #######2   |  72% [A[A[A
+libllvm23-23.1.7     | 30.1 MB   | ######7    |  68% [A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ###4       |  34% [A[A[A[A
+
+llvm-tools-23-23.1.7 | 17.6 MB   | ########6  |  86% [A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ###2       |  32% 
+
+
+libclang-cpp23.1-23. | 15.8 MB   | ########   |  81% [A[A[A
+libllvm23-23.1.7     | 30.1 MB   | #######6   |  76% [A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ###7       |  38% [A[A[A[A
+
+llvm-tools-23-23.1.7 | 17.6 MB   | #########5 |  95% [A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ###5       |  35% 
+
+
+libclang-cpp23.1-23. | 15.8 MB   | ########8  |  89% [A[A[A
+libllvm23-23.1.7     | 30.1 MB   | ########4  |  85% [A
+
+llvm-tools-23-23.1.7 | 17.6 MB   | ########## | 100% [A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ####1      |  41% [A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ###8       |  39% 
+libllvm23-23.1.7     | 30.1 MB   | #########5 |  96% [A
+
+
+
+
+compiler-rt23_osx-ar | 10.3 MB   |            |   0% [A[A[A[A[A
+
+
+libclang-cpp23.1-23. | 15.8 MB   | ########## | 100% [A[A[A
+
+
+libclang-cpp23.1-23. | 15.8 MB   | ########## | 100% [A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ####4      |  45% [A[A[A[A
+
+
+
+
+
+openssl-3.6.5        | 3.0 MB    |            |   1% [A[A[A[A[A[A
+libllvm23-23.1.7     | 30.1 MB   | ########## | 100% [Agcc_impl_osx-arm64-1 | 48.7 MB   | ####3      |  44% 
+
+
+
+
+compiler-rt23_osx-ar | 10.3 MB   | ###        |  30% [A[A[A[A[A
+
+
+
+
+
+
+libgcc-devel_osx-arm | 2.0 MB    |            |   1% [A[A[A[A[A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ####9      |  50% [A[A[A[A
+
+
+
+
+
+openssl-3.6.5        | 3.0 MB    | #####7     |  58% [A[A[A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ####7      |  48% 
+
+
+
+
+
+
+libgcc-devel_osx-arm | 2.0 MB    | ########## | 100% [A[A[A[A[A[A[A
+
+
+
+
+compiler-rt23_osx-ar | 10.3 MB   | #####2     |  53% [A[A[A[A[A
+
+
+libclang-cpp23.1-23. | 15.8 MB   | ########## | 100% [A[A[A
+
+
+
+
+
+openssl-3.6.5        | 3.0 MB    | ########## | 100% [A[A[A[A[A[A
+
+
+
+
+
+
+
+libcompiler-rt-23.1. | 1.3 MB    | 1          |   1% [A[A[A[A[A[A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | #####3     |  53% [A[A[A[A
+
+llvm-tools-23-23.1.7 | 17.6 MB   | ########## | 100% [A[Agcc_impl_osx-arm64-1 | 48.7 MB   | #####2     |  52% 
+
+
+
+
+
+
+
+libcompiler-rt-23.1. | 1.3 MB    | ########## | 100% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libgcc-devel_osx-arm | 2.0 MB    | ########## | 100% [A[A[A[A[A[A[A
+
+
+
+
+
+
+libgcc-devel_osx-arm | 2.0 MB    | ########## | 100% [A[A[A[A[A[A[A
+
+
+
+
+compiler-rt23_osx-ar | 10.3 MB   | #######8   |  78% [A[A[A[A[A
+
+
+
+
+
+
+
+
+ld64_osx-arm64-956.6 | 961 KB    | 1          |   2% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcompiler-rt-23.1. | 1.3 MB    | ########## | 100% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+clang-23-23.1.7      | 933 KB    | 1          |   2% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+openssl-3.6.5        | 3.0 MB    | ########## | 100% [A[A[A[A[A[A
+
+
+
+
+
+openssl-3.6.5        | 3.0 MB    | ########## | 100% [A[A[A[A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | #####7     |  58% [A[A[A[A
+
+
+
+
+
+
+
+
+ld64_osx-arm64-956.6 | 961 KB    | ########## | 100% [A[A[A[A[A[A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | #####7     |  58% 
+
+
+
+
+
+
+
+
+ld64_osx-arm64-956.6 | 961 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+clang-23-23.1.7      | 933 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+compiler-rt23_osx-ar | 10.3 MB   | ########## | 100% [A[A[A[A[A
+
+
+
+
+compiler-rt23_osx-ar | 10.3 MB   | ########## | 100% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+cctools_impl_osx-arm | 742 KB    | 2          |   2% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+ncurses-6.6          | 785 KB    | 2          |   2% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+cctools_impl_osx-arm | 742 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ######3    |  63% [A[A[A[A
+
+
+
+
+
+
+
+
+
+
+ncurses-6.6          | 785 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ######4    |  64% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcxx-23.1.7        | 554 KB    | 2          |   3% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+libiconv-1.18        | 733 KB    | 2          |   2% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgfortran5-16.2.0  | 542 KB    | 2          |   3% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcxx-23.1.7        | 554 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+clang-23-23.1.7      | 933 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+clang-23-23.1.7      | 933 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+libiconv-1.18        | 733 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgfortran5-16.2.0  | 542 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libxml2-16-2.15.4    | 459 KB    | 3          |   3% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+zstd-1.6.0           | 380 KB    | 4          |   4% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ######7    |  68% [A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgcc-16.2.0        | 357 KB    | 4          |   4% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libxml2-16-2.15.4    | 459 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+cctools_impl_osx-arm | 742 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+cctools_impl_osx-arm | 742 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ######9    |  70% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+zstd-1.6.0           | 380 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgcc-16.2.0        | 357 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+libllvm23-23.1.7     | 30.1 MB   | ########## | 100% [A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcxx-23.1.7        | 554 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+libcxx-23.1.7        | 554 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | #######3   |  73% [A[A[A[A
+
+
+
+
+compiler-rt23_osx-ar | 10.3 MB   | ########## | 100% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+libiconv-1.18        | 733 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+libiconv-1.18        | 733 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | #######7   |  77% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libxml2-16-2.15.4    | 459 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libxml2-16-2.15.4    | 459 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgfortran5-16.2.0  | 542 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgfortran5-16.2.0  | 542 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+zstd-1.6.0           | 380 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+zstd-1.6.0           | 380 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgcc-16.2.0        | 357 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libgcc-16.2.0        | 357 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | #######9   |  80% [A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ########4  |  85% 
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ########8  |  88% [A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | #########3 |  93% 
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ########## | 100% [A[A[A[A
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ########## | 100% [A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ########## | 100% 
+
+
+
+gfortran_impl_osx-ar | 13.0 MB   | ########## | 100% [A[A[A[A
+
+
+
+
+
+
+
+
+
+
+ncurses-6.6          | 785 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+ncurses-6.6          | 785 KB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[Agcc_impl_osx-arm64-1 | 48.7 MB   | ########## | 100% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                      [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A                                                     
+                                                     [A
+
+                                                     [A[A
+
+
+                                                     [A[A[A
+
+
+
+                                                     [A[A[A[A
+
+
+
+
+                                                     [A[A[A[A[A
+
+
+
+
+
+                                                     [A[A[A[A[A[A
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A done
+Preparing transaction: | done
+Verifying transaction: - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ done
+Executing transaction: / - \ | / - \ | / - \ done
+#
+# To activate this environment, use
+#
+#     $ conda activate diablo
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+

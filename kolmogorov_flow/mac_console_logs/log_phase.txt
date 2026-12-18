@@ -1,0 +1,12 @@
+random features seed 1 fitted
+random features seed 2 fitted
+random features seed 3 fitted
+random features seed 4 fitted
+random features seed 5 fitted
+plane: POD coordinates 62 and 46 (variance 1.78e+04, 1.71e+04)
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+figures done

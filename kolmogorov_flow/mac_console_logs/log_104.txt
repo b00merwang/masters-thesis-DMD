@@ -1,0 +1,52 @@
+rms velocity 1.0656, sensor noise sigma 0.1066; reconstruction check 555.4 vs 555.4
+one-step residual variance: Koopman psi 22.3, global DMD 1.48e+03, NN 21.2
+  run 3: read 50 of 4766
+  run 3: read 1050 of 4766
+  run 3: read 2050 of 4766
+  run 3: read 3050 of 4766
+  run 3: read 4050 of 4766
+run 3 re-projection matches Code 71: max diff 0.00e+00
+  run 4: read 50 of 4749
+  run 4: read 1050 of 4749
+  run 4: read 2050 of 4749
+  run 4: read 3050 of 4749
+  run 4: read 4050 of 4749
+run 3, S = 16, Koopman KF      alpha 1.0 inflation 1.00: tuning 0.434, development 0.461 (119 s)
+run 3, S = 16, NN EnKF         alpha 0.5 inflation 1.00: tuning 0.512, development 0.898 (164 s)
+run 3, S = 16, Koopman EnKF    alpha 0.5 inflation 1.00: tuning 0.467, development 0.512 (120 s)
+run 3, S = 16, Global DMD KF   alpha 4.0 inflation 1.00: tuning 0.506, development 0.632 (6 s)
+run 3, S = 16, Static estimate alpha 1.0 inflation 1.00: tuning 0.434, development 0.458 (0 s)
+run 3, S = 64, Koopman KF      alpha 1.0 inflation 1.00: tuning 0.276, development 0.301 (134 s)
+run 3, S = 64, NN EnKF         alpha 0.5 inflation 1.05: tuning 0.359, development 0.398 (171 s)
+run 3, S = 64, Koopman EnKF    alpha 0.5 inflation 1.10: tuning 0.324, development 0.356 (159 s)
+run 3, S = 64, Global DMD KF   alpha 2.0 inflation 1.00: tuning 0.294, development 0.321 (6 s)
+run 3, S = 64, Static estimate alpha 1.0 inflation 1.00: tuning 0.280, development 0.305 (0 s)
+
+Run 4, S = 16 sensors (32 observations every 5 saves)
+         filter          alpha    inflation     E_all     E_at_obs    E_between
+    _________________    _____    _________    _______    ________    _________
+
+    "Koopman KF"            1         1        0.49219    0.46353       0.4991 
+    "NN EnKF"             0.5         1         4.0926     4.0841       4.0947 
+    "Koopman EnKF"        0.5         1        0.52964     0.5046      0.53572 
+    "Global DMD KF"         4         1         0.5907     0.5651      0.59694 
+    "Static estimate"       1         1         0.4854    0.45656      0.49236 
+
+
+Run 4, S = 64 sensors (128 observations every 5 saves)
+         filter          alpha    inflation     E_all     E_at_obs    E_between
+    _________________    _____    _________    _______    ________    _________
+
+    "Koopman KF"            1          1       0.31505    0.22929      0.33306 
+    "NN EnKF"             0.5       1.05       0.42181     0.3703      0.43374 
+    "Koopman EnKF"        0.5        1.1       0.37426    0.30543      0.38958 
+    "Global DMD KF"         2          1         0.332    0.23833      0.35155 
+    "Static estimate"       1          1       0.31626    0.22158      0.33579 
+
+S = 16: Koopman KF vs NN EnKF gain 88.0%, 95% interval [85.1%, 89.6%]
+S = 16: same filter (EnKF), Koopman vs NN model: gain 87.1%; Koopman KF vs static estimate: gain -1.4%
+S = 64: Koopman KF vs NN EnKF gain 25.3%, 95% interval [23.7%, 26.7%]
+S = 64: same filter (EnKF), Koopman vs NN model: gain 11.3%; Koopman KF vs static estimate: gain 0.4%
+
+Primary decision (run 4, S = 16): linear advantage holds on turbulence
+Code 104 finished. Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_104

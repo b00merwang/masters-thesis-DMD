@@ -1,0 +1,68 @@
+19462 training windows
+    seed 1 epoch 50 loss 0.7827
+    seed 1 epoch 100 loss 0.7625
+  seed 1 done (finite 1), final loss 0.7625, 549 s elapsed
+    seed 2 epoch 50 loss 0.7832
+    seed 2 epoch 100 loss 0.7635
+  seed 2 done (finite 1), final loss 0.7635, 1080 s elapsed
+    seed 3 epoch 50 loss 0.7826
+    seed 3 epoch 100 loss 0.7630
+  seed 3 done (finite 1), final loss 0.7630, 1564 s elapsed
+    seed 4 epoch 50 loss 0.7830
+    seed 4 epoch 100 loss 0.7628
+  seed 4 done (finite 1), final loss 0.7628, 2024 s elapsed
+    seed 5 epoch 50 loss 0.7828
+    seed 5 epoch 100 loss 0.7622
+  seed 5 done (finite 1), final loss 0.7622, 2493 s elapsed
+Loss drop over the last 10 epochs per seed: [0.104 0.0656 0.127 0.119 0.0988]; flagged possibly undertrained: 0
+  run 3 origin 50 of 235
+  run 3 origin 100 of 235
+  run 3 origin 150 of 235
+  run 3 origin 200 of 235
+
+Run 3 (235 origins)
+                   forecast                   standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20
+    ______________________________________    ____________    ____________    _____________    _____________
+
+    "Koopman, multi-step loss (Code 98)"         0.10886        0.24011          0.33539            0.425   
+    "Snapshot NN, multi-step loss (new)"         0.10828        0.24181          0.33763           0.4246   
+    "Snapshot NN, one-step loss (Code 77)"      0.096952        0.23189          0.34009          0.44054   
+    "Persistence"                                0.10487        0.27078          0.38815          0.51064   
+
+Koopman vs NN-ms at 20 steps: gain -0.1%, Koopman better at 124 of 235 origins, 95% interval [-0.7%, 0.9%]
+NN-ms vs one-step NN at 20 steps: gain 3.6%
+  run 4 origin 50 of 234
+  run 4 origin 100 of 234
+  run 4 origin 150 of 234
+  run 4 origin 200 of 234
+
+Run 4 (234 origins)
+                   forecast                   standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20
+    ______________________________________    ____________    ____________    _____________    _____________
+
+    "Koopman, multi-step loss (Code 98)"        0.12082         0.27082          0.38018          0.48664   
+    "Snapshot NN, multi-step loss (new)"        0.11927         0.27072          0.38087          0.48464   
+    "Snapshot NN, one-step loss (Code 77)"      0.10799         0.26114          0.38182          0.49764   
+    "Persistence"                                0.1161         0.29842          0.42985          0.57122   
+
+Koopman vs NN-ms at 20 steps: gain -0.4%, Koopman better at 116 of 234 origins, 95% interval [-0.9%, 0.8%]
+NN-ms vs one-step NN at 20 steps: gain 2.6%
+  run 5 origin 50 of 247
+  run 5 origin 100 of 247
+  run 5 origin 150 of 247
+  run 5 origin 200 of 247
+
+Run 5 (247 origins)
+                   forecast                   standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20
+    ______________________________________    ____________    ____________    _____________    _____________
+
+    "Koopman, multi-step loss (Code 98)"          0.1112        0.24541          0.34222          0.43353   
+    "Snapshot NN, multi-step loss (new)"          0.1104        0.24637          0.34331          0.43199   
+    "Snapshot NN, one-step loss (Code 77)"      0.098759        0.23602          0.34516          0.44462   
+    "Persistence"                                0.10632          0.272          0.38837          0.51358   
+
+Koopman vs NN-ms at 20 steps: gain -0.4%, Koopman better at 128 of 247 origins, 95% interval [-1.0%, 0.7%]
+NN-ms vs one-step NN at 20 steps: gain 2.8%
+
+Primary decision (run 5): tie: earlier gain attributed to the training loss
+Code 103 finished. Results in /Users/brandonwang/Documents/MATLAB/drive_mirror/long_103

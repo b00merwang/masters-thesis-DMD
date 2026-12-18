@@ -1,0 +1,26 @@
+run 1 save 36000->36100: Fortran stepped 3.57e-04 | MATLAB port 9.41e-03 | persistence 0.228 | fake 1.253
+run 1 save 279400->279500: Fortran stepped 2.05e-04 | MATLAB port 2.75e-03 | persistence 0.237 | fake 1.402
+run 1 save 522800->522900: Fortran stepped 3.79e-04 | MATLAB port 1.98e-02 | persistence 0.326 | fake 1.275
+run 1 save 766100->766200: Fortran stepped 4.05e-04 | MATLAB port 1.97e-04 | persistence 0.211 | fake 1.274
+run 1 save 1009500->1009600: Fortran stepped 2.53e-04 | MATLAB port 9.25e-03 | persistence 0.251 | fake 1.625
+run 2 save 76000->76100: Fortran stepped 7.56e-04 | MATLAB port 1.43e-02 | persistence 0.297 | fake 1.590
+run 2 save 319400->319500: Fortran stepped 2.75e-04 | MATLAB port 3.46e-03 | persistence 0.206 | fake 1.256
+run 2 save 562800->562900: Fortran stepped 3.04e-04 | MATLAB port 1.06e-02 | persistence 0.352 | fake 1.297
+run 2 save 806100->806200: Fortran stepped 6.57e-05 | MATLAB port 2.56e-02 | persistence 0.275 | fake 1.463
+run 2 save 1049500->1049600: Fortran stepped 2.74e-04 | MATLAB port 2.16e-02 | persistence 0.193 | fake 1.009
+run 3 save 116000->116100: Fortran stepped 4.87e-04 | MATLAB port 7.27e-03 | persistence 0.188 | fake 1.580
+run 3 save 234700->234800: Fortran stepped 4.07e-04 | MATLAB port 1.14e-03 | persistence 0.174 | fake 1.129
+run 3 save 353300->353400: Fortran stepped 1.36e-04 | MATLAB port 1.11e-02 | persistence 0.349 | fake 1.355
+run 3 save 472000->472100: Fortran stepped 2.39e-04 | MATLAB port 8.10e-03 | persistence 0.231 | fake 1.524
+run 3 save 590600->590700: Fortran stepped 1.15e-04 | MATLAB port 1.96e-02 | persistence 0.234 | fake 1.626
+run 4 save 156000->156100: Fortran stepped 3.36e-04 | MATLAB port 7.94e-03 | persistence 0.318 | fake 1.378
+run 4 save 274200->274300: Fortran stepped 3.62e-04 | MATLAB port 8.20e-03 | persistence 0.280 | fake 1.673
+run 4 save 392500->392600: Fortran stepped 3.32e-04 | MATLAB port 6.81e-03 | persistence 0.165 | fake 1.213
+run 4 save 510700->510800: Fortran stepped 1.33e-04 | MATLAB port 1.65e-02 | persistence 0.341 | fake 1.345
+run 4 save 628900->629000: Fortran stepped 1.01e-04 | MATLAB port 2.12e-03 | persistence 0.306 | fake 1.443
+run 5 save 195900->196000: Fortran stepped 2.75e-04 | MATLAB port 1.37e-02 | persistence 0.205 | fake 1.300
+run 5 save 320400->320500: Fortran stepped 2.14e-04 | MATLAB port 8.36e-03 | persistence 0.215 | fake 1.793
+run 5 save 445000->445100: Fortran stepped 9.98e-04 | MATLAB port 1.08e-02 | persistence 0.332 | fake 1.100
+run 5 save 569500->569600: Fortran stepped 7.67e-04 | MATLAB port 6.18e-03 | persistence 0.173 | fake 1.322
+run 5 save 694000->694100: Fortran stepped 4.87e-04 | MATLAB port 5.50e-03 | persistence 0.179 | fake 1.483
+pairs passing (Fortran stepped < 1% of persistence): 25 of 25

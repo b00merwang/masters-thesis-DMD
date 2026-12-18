@@ -1,0 +1,44 @@
+N =  200: holdout ratio by type x scale = [0.9456 0.9471 0.9507;0.9466 0.9476 0.9558]; selected tanh, scale 0.5 (4 s)
+N = 1000: holdout ratio by type x scale = [0.9246 0.9258 0.9279;0.9205 0.9237 0.9345]; selected fourier, scale 0.5 (35 s)
+N = 2000: holdout ratio by type x scale = [0.8862 0.8903 0.8954;0.9034 0.9083 0.9168]; selected tanh, scale 0.5 (145 s)
+  run 3 origin 50 of 235
+  run 3 origin 100 of 235
+  run 3 origin 150 of 235
+  run 3 origin 200 of 235
+
+Run 3 (235 origins)
+                      forecast                       standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20
+    _____________________________________________    ____________    ____________    _____________    _____________
+
+    "Learned dictionary, one-step loss (Code 90)"      0.10699         0.24001          0.34223          0.44041   
+    "Learned dictionary, 20-step loss (Code 98)"       0.10886         0.24011          0.33539            0.425   
+    "Random features, N = 200"                         0.11168         0.25253          0.35871          0.46016   
+    "Random features, N = 1000"                        0.11002         0.24533          0.34448          0.43702   
+    "Random features, N = 2000"                        0.11005         0.24244          0.33795          0.42786   
+    "Persistence"                                      0.10487         0.27078          0.38815          0.51064   
+
+Random N =  200 vs learned (one-step): +4.5% [+4.0%, +4.9%] (positive = random worse)
+Random N = 1000 vs learned (one-step): -0.8% [-1.2%, -0.2%] (positive = random worse)
+Random N = 2000 vs learned (one-step): -2.8% [-3.3%, -2.2%] (positive = random worse)
+  run 4 origin 50 of 234
+  run 4 origin 100 of 234
+  run 4 origin 150 of 234
+  run 4 origin 200 of 234
+
+Run 4 (234 origins)
+                      forecast                       standard_Q_1    standard_Q_5    standard_Q_10    standard_Q_20
+    _____________________________________________    ____________    ____________    _____________    _____________
+
+    "Learned dictionary, one-step loss (Code 90)"      0.11975         0.27151          0.38564          0.49896   
+    "Learned dictionary, 20-step loss (Code 98)"       0.12082         0.27082          0.38018          0.48664   
+    "Random features, N = 200"                          0.1228          0.2809          0.40035          0.51926   
+    "Random features, N = 1000"                        0.12253          0.2759          0.38702          0.49489   
+    "Random features, N = 2000"                        0.12403         0.27564          0.38321          0.48597   
+    "Persistence"                                       0.1161         0.29842          0.42985          0.57122   
+
+Random N =  200 vs learned (one-step): +4.1% [+3.4%, +4.4%] (positive = random worse)
+Random N = 1000 vs learned (one-step): -0.8% [-1.4%, -0.4%] (positive = random worse)
+Random N = 2000 vs learned (one-step): -2.6% [-3.2%, -1.9%] (positive = random worse)
+
+Decision (N = 2000, runs 3 and 4): random features better
+Code 109 finished.
