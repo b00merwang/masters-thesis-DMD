@@ -84,3 +84,11 @@ group and lead fitted on the calibration runs (above), restoring only the averag
 nothing; the decisions and calibration A are unchanged. Dry run repeated.
 Second dry run passed (15:08-15:22, `long_137_dry`; numbers not results). **Frozen code: commit 6f02f6b.** The real run
 is queued in `queue_136_137.ps1` to start when run 18 is complete and Code 136 has exited.
+
+## Sources of the calibration ideas
+
+- Calibration A, per lead time and fitted on past forecasts: model output statistics, Glahn & Lowry (1972), J. Appl.
+  Meteor. 11, 1203-1211. Per spatial scale: the "optimal blurring" verification of GraphCast, Lam et al. (2023),
+  Science 382, 1416-1421 (as discussed by Subich et al. 2025).
+- Calibration B and the AMSE score: Subich, Husain, Separovic & Yang (2025), ICML, PMLR 267, 57191-57211.
+- Applying these to EDMD/Koopman forecasts of a turbulent flow was not found in the literature check of 2026-12-18.
