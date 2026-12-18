@@ -49,3 +49,11 @@ the load of the Code 71 basis file omitted the field `Bs`. Fixed by loading it; 
 Code 134 simulations started at 03:08 (one job at a time), the rerun is queued to start when they finish.
 Update (2026-12-18 10:15): the rerun runs on the Windows PC (same script, `userpath` = Documents\MATLAB there), queued
 by `queue_133.ps1` to start when the runs 12-16 solvers exit; log in `log_133_win.txt`.
+
+## Amendment 4 (2026-12-18, before the rerun): platform fix for the basis
+
+The Code 135 dry run on the Windows PC showed that the rebuilt rank-200 basis no longer reproduces Code 71's
+coordinates: the eigenvectors come out with different signs/phases on a different platform (same subspaces). Code 133
+has the same consistency check and would have stopped there. Fix (both scripts): within each wavenumber block the first
+modes are Code 71's stored rank-200 vectors and the remaining modes are the rebuilt eigenvectors orthogonalized to them.
+This makes "first 200 modes = the rank-200 basis" exact on any machine. No data beyond runs 1-2 was read.

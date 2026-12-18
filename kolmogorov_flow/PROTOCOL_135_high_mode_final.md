@@ -52,3 +52,9 @@ same h; free-run energy ratio of the large scales; all for models 1-3.
 Limitation: one test run (about 245 origins, autocorrelated) gives wider intervals than runs 8+9 did.
 
 Not allowed: any change after run 16 is read, any second look at run 16, any tuning on run 16.
+
+## Amendment 1 (2026-12-18, before the real run): dry run caught a platform issue
+
+The first dry run stopped at the check that the rank-200 coordinates equal Code 71's: eigenvector signs/phases differ
+on the Windows PC. Fixed as PROTOCOL_133 amendment 4 (first modes of each block = Code 71's stored vectors, the rest
+orthogonalized to them). Dry run repeated.

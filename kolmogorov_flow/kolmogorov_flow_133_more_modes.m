@@ -19,6 +19,8 @@ end
 sv = cell(nq,1); vec = cell(nq,1);
 for j = 1:nq, [Ev,D] = eig((Cov{j}+Cov{j}')/2,'vector'); [D,o] = sort(real(D),'descend'); keep = 1:min(max(ranks),numel(D)); sv{j} = sqrt(max(D(keep),0)); vec{j} = Ev(:,o(keep)); end
 clear Cov
+B71 = L.bases{L.cfg.ranks == 200}; % platform fix: first modes of each block are Code 71's stored vectors, the rest orthogonalized to them
+for t = 1:numel(B71.blocks), b = B71.blocks{t}; R = vec{b.f}(:,b.m+1:end); R = R-b.U*(b.U'*R); [R,~] = qr(R,0); vec{b.f} = [b.U R]; end
 bases = cell(nR,1); capt = zeros(nR,1);
 for iR = 1:nR
     counts = allocateRanks(sv,fw,ranks(iR)); bl = {}; next = 1; en = 0;
